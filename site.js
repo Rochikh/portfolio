@@ -70,9 +70,14 @@
     navEl.addEventListener('focusout', (e) => {
       if (e.relatedTarget && !navEl.contains(e.relatedTarget)) fermer();
     });
+    // En phase de capture : le clic qui referme le menu n'active rien dessous
     document.addEventListener('click', (e) => {
-      if (navEl.classList.contains('menu-open') && !navEl.contains(e.target)) fermer();
-    });
+      if (navEl.classList.contains('menu-open') && !navEl.contains(e.target)) {
+        e.preventDefault();
+        e.stopPropagation();
+        fermer();
+      }
+    }, true);
   }
   }
 
@@ -417,6 +422,9 @@
         // sans détail technique dans le fil
         if (loader.parentNode) els.messages.removeChild(loader);
         addMsg("L'assistant est momentanément indisponible. Réessayez dans un instant.", 'ai', els);
+        // La question non aboutie sort de l'historique et revient dans le champ
+        if (history.length && history[history.length - 1].role === 'user') history.pop();
+        els.input.value = text;
       } finally {
         sending = false;
         if (els.send) els.send.disabled = false;
@@ -553,6 +561,12 @@
         },
         'cf-message': { valueMissing: 'Décrivez votre projet en quelques mots.' }
       };
+      // Une adresse sans point dans le domaine (nom@domaine) est refusée
+      function controler(c) {
+        if (c.type !== 'email') return;
+        var v = c.value.trim();
+        c.setCustomValidity(v && !/^[^@\s]+@[^@\s]+\.[^@\s.]{2,}$/.test(v) ? MESSAGES['cf-email'].typeMismatch : '');
+      }
       function messagePour(c) {
         var m = MESSAGES[c.id] || {};
         for (var cause in m) { if (c.validity[cause]) return m[cause]; }
@@ -561,6 +575,7 @@
       form.setAttribute('novalidate', '');
       var champs = form.querySelectorAll('input:not([type="hidden"]), textarea, select');
       function marquer(c) {
+        controler(c);
         var id = c.id + '-err', p = document.getElementById(id);
         if (c.validity.valid) {
           if (p) p.remove();
@@ -760,6 +775,18 @@
   function initSeries() {
     var series = document.querySelectorAll('#offres .offers-grid, #demarche .steps-grid, #preuves .case-grid, #projets .projects-grid, #ressources-apercu .ressel-grid');
     series.forEach(function (s) {
+      // Série sans lien (les étapes) : la zone défilante devient atteignable au
+      // clavier et prend le nom du titre de sa section
+      var section = s.closest('.section-wrap');
+      var titre = section && section.querySelector('.section-title');
+      if (titre && !s.querySelector('a, button')) {
+        s.setAttribute('role', 'group');
+        s.setAttribute('aria-label', titre.textContent.replace(/\s+/g, ' ').trim());
+        var mq = window.matchMedia('(max-width: 35em)');
+        var regler = function () { if (mq.matches) s.tabIndex = 0; else s.removeAttribute('tabindex'); };
+        regler();
+        if (mq.addEventListener) mq.addEventListener('change', regler);
+      }
       s.addEventListener('focusin', function (e) {
         if (s.scrollWidth <= s.clientWidth) return;
         var carte = e.target.closest ? e.target : null;
@@ -769,10 +796,29 @@
     });
   }
 
+  // Le formulaire de l'accueil reprend le format de la page d'où vient le visiteur
+  function initOrigine() {
+    var TYPES = { '/conferences': 'Conférence', '/ateliers-formations': 'Formation / Atelier', '/accompagnement': 'Accompagnement' };
+    var chemin = location.pathname.replace(/\.html$/, '');
+    if (TYPES[chemin]) {
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[href$="#contact"]');
+        if (a) { try { sessionStorage.setItem('contact-type', TYPES[chemin]); } catch (_) {} }
+      });
+    }
+    var sel = document.getElementById('cf-type');
+    if (!sel) return;
+    try {
+      var t = sessionStorage.getItem('contact-type');
+      if (t && !sel.value) { sel.value = t; sessionStorage.removeItem('contact-type'); }
+    } catch (_) {}
+  }
+
   function boot() {
     mountChat();
     initNav();
     initSeries();
+    initOrigine();
     initTraits();
     initLivre();
     initFilters();
