@@ -13,3 +13,8 @@ __pycache__/
 
 # Notes de maintenance hors site (Cloudflare publierait docs/)
 docs/
+
+# Documents de travail de la refonte design (hors site)
+AUDIT-DESIGN.md
+PRODUCT.md
+.impeccable/
