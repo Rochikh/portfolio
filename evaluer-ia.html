@@ -121,11 +121,11 @@
 </script>
 <script>document.documentElement.classList.add('js');
 /* site.js absent ou bloqué : retour aux replis sans script */
-setTimeout(function(){if(window.__siteJs)return;document.documentElement.classList.remove('js');var f=document.querySelector('iframe[data-src]');if(f)f.src=f.getAttribute('data-src');},2000);</script>
+setTimeout(function(){if(window.__siteJs)return;document.documentElement.classList.remove('js');var f=document.querySelector('iframe[data-src]');if(f){f.src=f.getAttribute('data-src');f.removeAttribute('tabindex');}},2000);</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=17">
+<link rel="stylesheet" href="/styles.css?v=18">
 <script defer src="https://stats.rochane.fr/script.js"
   data-website-id="d6628a3f-0763-436a-9b70-88b17979457c"></script>
 </head>
@@ -394,7 +394,7 @@ setTimeout(function(){if(window.__siteJs)return;document.documentElement.classLi
   </nav>
 </footer>
 
-<script src="/site.js?v=16" defer></script>
+<script src="/site.js?v=17" defer></script>
 
 </body>
 </html>
