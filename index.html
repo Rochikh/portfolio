@@ -106,7 +106,7 @@ document.documentElement.classList.add('js');
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=14">
+<link rel="stylesheet" href="/styles.css?v=15">
 <script defer src="https://stats.rochane.fr/script.js"
   data-website-id="d6628a3f-0763-436a-9b70-88b17979457c"></script>
 </head>
@@ -224,7 +224,6 @@ document.documentElement.classList.add('js');
 <div class="section-wrap bg-off" id="offres">
   <div class="section-inner">
     <div class="reveal">
-      <p class="section-tag">Offres</p>
       <h2 class="section-title">Quatre façons de<br>travailler ensemble</h2>
       <p class="section-sub">Chaque format répond à un moment précis de votre réflexion : ouvrir le sujet, outiller vos équipes, structurer une stratégie ou repenser l'évaluation.</p>
     </div>
@@ -265,7 +264,6 @@ document.documentElement.classList.add('js');
 <div class="section-wrap" id="livre">
   <div class="section-inner">
     <div class="reveal">
-      <p class="section-tag">Disponible</p>
       <h2 class="section-title">Le livre</h2>
       <p class="section-sub">Un manuel pratique pour repenser l'évaluation des apprentissages quand l'IA générative rebat les cartes.</p>
     </div>
@@ -319,7 +317,6 @@ document.documentElement.classList.add('js');
 <div class="section-wrap bg-off" id="demarche">
   <div class="section-inner">
     <div class="reveal">
-      <p class="section-tag">Méthode</p>
       <h2 class="section-title">Ma démarche</h2>
       <p class="section-sub">Chaque intervention suit le même fil exigeant, du diagnostic au suivi. C'est ce qui fait qu'elle laisse des traces.</p>
     </div>
@@ -352,7 +349,6 @@ document.documentElement.classList.add('js');
 <div class="section-wrap" id="preuves">
   <div class="section-inner">
     <div class="reveal">
-      <p class="section-tag">Terrain</p>
       <h2 class="section-title">Trois contextes,<br>trois interventions</h2>
       <p class="section-sub">Des institutions européennes aux professionnels de santé : la même exigence, adaptée à chaque contexte.</p>
     </div>
@@ -393,7 +389,6 @@ document.documentElement.classList.add('js');
 <div class="section-wrap bg-off" id="projets">
   <div class="section-inner">
   <div class="reveal">
-    <p class="section-tag">Créations</p>
     <h2 class="section-title">Projets &amp; Outils</h2>
     <p class="section-sub">Quatre outils phares, en cohérence avec le livre et les interventions. Les huit sont en libre accès dans les ressources.</p>
   </div>
@@ -498,7 +493,6 @@ document.documentElement.classList.add('js');
 <div class="section-wrap" id="ressources-apercu">
   <div class="section-inner">
     <div class="reveal">
-      <p class="section-tag">Ressources</p>
       <h2 class="section-title">À lire, à écouter,<br>à réutiliser</h2>
       <p class="section-sub">Articles, infographies, webinaires, podcasts, deux BD et un récit illustré en libre accès. Un aperçu ci-dessous, tout le reste dans la bibliothèque.</p>
     </div>
@@ -553,7 +547,6 @@ document.documentElement.classList.add('js');
 <div class="section-wrap" id="contact">
   <div class="contact-grid">
     <div class="reveal">
-      <p class="section-tag">Contact</p>
       <h2 class="section-title">Travaillons<br>ensemble</h2>
       <p class="section-sub">Conférence, formation, atelier ou accompagnement : parlons de votre projet. Réponse rapide, y compris pour un simple conseil.</p>
       <div class="contact-channels">
@@ -601,13 +594,13 @@ document.documentElement.classList.add('js');
           </select>
         </div>
         <div class="form-group"><label for="cf-message">Message</label><textarea id="cf-message" name="message" placeholder="Décrivez votre projet..." required></textarea></div>
-        <button type="submit" class="btn btn-fill" style="width:100%;justify-content:center;" id="submit-btn">Envoyer</button>
+        <button type="submit" class="btn btn-fill btn-block" id="submit-btn">Envoyer</button>
         <div aria-live="polite">
-        <div id="form-success" role="status" style="display:none;margin-top:1rem;padding:1rem;background:var(--accent-light);border:1px solid rgba(29,61,176,0.2);border-radius:8px;color:var(--accent);font-size:0.88rem;font-weight:600;text-align:center;">
+        <div id="form-success" class="form-msg form-msg-ok" role="status" hidden>
           Message envoyé. Rochane reviendra vers vous rapidement.
         </div>
-        <div id="form-error" role="alert" style="display:none;margin-top:1rem;padding:1rem;background:#fff0f0;border:1px solid rgba(220,0,0,0.2);border-radius:8px;color:#c00;font-size:0.88rem;text-align:center;">
-          Une erreur s'est produite. <a href="mailto:contact@rochane.fr" style="color:#c00;font-weight:600;">Contactez directement par email</a>
+        <div id="form-error" class="form-msg form-msg-err" role="alert" hidden>
+          Une erreur s'est produite. <a href="mailto:contact@rochane.fr">Contactez directement par email</a>
         </div>
         </div>
       </form>
@@ -633,7 +626,7 @@ document.documentElement.classList.add('js');
   </nav>
 </footer>
 
-<script src="/site.js?v=13" defer></script>
+<script src="/site.js?v=14" defer></script>
 
 </body>
 </html>

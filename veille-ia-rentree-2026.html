@@ -58,7 +58,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=14">
+<link rel="stylesheet" href="/styles.css?v=15">
 <style>
 /* Page veille : styles propres, préfixés vl-, sur les jetons de la charte « copie corrigée ». */
 .vl-wrap { max-width: 1200px; margin: 0 auto; padding: 0 3rem; }
@@ -106,7 +106,7 @@
 .vl-search { flex: 1 1 220px; min-width: 0; }
 .vl-search input { width: 100%; font: inherit; font-size: 0.92rem; padding: 0.55rem 0.75rem; border: 1px solid var(--line2); border-radius: var(--radius); background: var(--white); color: var(--text); }
 .vl-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-.vl-chip { font: inherit; font-size: 0.82rem; min-height: 36px; padding: 0.35rem 0.75rem; border: 1px solid var(--line2); border-radius: var(--radius); background: var(--white); color: var(--text); cursor: pointer; }
+.vl-chip { font: inherit; font-size: 0.875rem; min-height: 36px; padding: 0.35rem 0.75rem; border: 1px solid var(--line2); border-radius: var(--radius); background: var(--white); color: var(--text); cursor: pointer; }
 .vl-chip:hover { border-color: var(--accent); }
 .vl-chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--white); }
 .vl-count { font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted2); font-variant-numeric: tabular-nums; }
@@ -119,7 +119,7 @@
 .vl-cat-head p { margin-top: 0.3rem; font-size: 0.92rem; color: var(--muted); }
 .vl-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
 .vl-fiche { display: flex; flex-direction: column; gap: 0.7rem; min-width: 0; padding: 1.2rem 1.3rem; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); }
-.vl-lieu { display: flex; align-items: center; gap: 0.6rem; font-family: var(--font-mono); font-size: 0.78rem; font-weight: 500; color: var(--text); }
+.vl-lieu { display: flex; align-items: center; gap: 0.6rem; font-family: var(--font-mono); font-size: 0.75rem; font-weight: 500; color: var(--text); }
 .vl-lieu .fls { display: inline-flex; gap: 4px; }
 .vl-fiche h3 { font-size: 1.05rem; font-weight: 600; line-height: 1.4; color: var(--text); }
 .vl-detail { font-size: 0.9rem; line-height: 1.65; color: var(--muted); }
@@ -179,7 +179,6 @@
 
 <section class="vl-wrap vl-synth" aria-labelledby="vl-synth-t">
   <div class="vl-fil">
-    <p class="section-tag">Le fil rouge</p>
     <p class="vl-fil-txt">Distinguer ce que l'élève produit de ce qu'il ou elle apprend.</p>
   </div>
   <div>
@@ -384,7 +383,7 @@
   });
 })();
 </script>
-<script src="/site.js?v=13" defer></script>
+<script src="/site.js?v=14" defer></script>
 
 </body>
 </html>
