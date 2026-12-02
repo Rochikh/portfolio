@@ -1851,6 +1851,18 @@ footer a:hover { color: var(--accent); }
 .article-wrap > * { max-width: 41rem; }
 
 /* Rubrique : métadonnée placée avec la date, sous le chapeau */
+.article-back { margin-bottom: 1.5rem; font-size: var(--fs-small); }
+.article-back a {
+  display: inline-block;
+  padding: 0.5rem 0;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.article-back a:hover { color: var(--accent-hover); }
+.article-back-fin { margin: 2.5rem 0 0; padding-top: 1.25rem; border-top: 1px solid var(--line); }
+
 .article-eyebrow {
   font-family: var(--font-mono);
   font-size: var(--fs-meta);
