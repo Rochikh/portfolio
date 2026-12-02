@@ -1781,6 +1781,8 @@ footer a:hover { color: var(--accent); }
 
 /* Tarifs et conventionnement : texte de décision, à la taille du corps */
 .cta-band .hero-note { font-size: var(--fs-body); color: var(--text); }
+.hero-faits { font-size: var(--fs-body); color: var(--text); max-width: 62ch; }
+.hero-faits + .hero-faits { margin-top: 0.4rem; }
 
 .cta-actions {
   display: flex;
