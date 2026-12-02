@@ -47,7 +47,6 @@
   --fs-hero: clamp(2.6rem, 4.5vw, 4rem);
 
   /* Trois pas d'espacement vertical */
-  --sp-1: 1.25rem;
   --sp-2: 2.5rem;
   --sp-section: clamp(4rem, 8vw, 6.5rem);
 
@@ -256,7 +255,7 @@ nav.scrolled { box-shadow: var(--shadow-1); }
 /* Neuf entrées sur une ligne de 1201 à 1400 px : corps et écarts resserrés */
 @media (min-width: 75.0625em) and (max-width: 87.5em) {
   #main-nav { padding-left: 1.25rem; padding-right: 1.25rem; }
-  .nav-links { gap: 0.7rem; flex-wrap: nowrap; }
+  .nav-links { gap: 0.2rem 0.7rem; flex-wrap: wrap; justify-content: flex-end; }
   .nav-links a { font-size: 0.8125rem; white-space: nowrap; }
   .nav-links a.nav-cta { padding-left: 0.8rem; padding-right: 0.8rem; }
 }
@@ -542,7 +541,9 @@ picture { display: contents; }
   gap: 0;
 }
 
-.stat-item { text-align: center; }
+.stat-item { display: block; text-align: center; text-decoration: none; color: inherit; }
+.stat-num, .stat-label { display: block; }
+a.stat-item:hover .stat-label { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
 
 .stat-item + .stat-item {
   border-left: 1px solid var(--seyes);
@@ -1209,6 +1210,7 @@ footer {
   color: var(--muted2);
 }
 
+.footer-nav { display: flex; gap: 1.2rem; flex-wrap: wrap; justify-content: center; }
 footer a { display: inline-block; padding: 0.4rem 0; color: var(--muted2); text-decoration: none; transition: color var(--transition); }
 footer a:hover { color: var(--accent); }
 
@@ -1412,6 +1414,7 @@ footer a:hover { color: var(--accent); }
       transition: background var(--transition);
       border-radius: 0 0 var(--radius) 0;
     }
+    #chat-send-btn:disabled { background: var(--field); cursor: default; }
     #chat-send-btn:hover { background: var(--accent-hover); }
 
     @media (max-width: 30em) {
@@ -1522,7 +1525,8 @@ footer a:hover { color: var(--accent); }
 #livre .book-grid{display:grid;grid-template-columns:minmax(300px,440px) 1fr;gap:3.5rem;align-items:center;margin-top:2.5rem;}
 #livre .book3d-frame{position:relative;width:100%;height:500px;background:var(--off);border:1px solid var(--line2);border-radius:var(--radius);overflow:hidden;box-shadow: var(--shadow-1);}
 #livre .book3d-frame iframe{width:100%;height:100%;border:none;display:block;}
-#livre .book3d-hint{display:none;position:absolute;bottom:10px;left:0;right:0;text-align:center;font-size:var(--fs-meta);color:var(--muted2);pointer-events:none;}
+#livre .book3d-hint{margin-top:.6rem;font-size:var(--fs-small);color:var(--muted);}
+@media (hover: none), (max-width: 53.75em){#livre .book3d-hint{display:none;}}
 #livre .book-status{display:inline-block;font-family:var(--font-mono);background:var(--accent-light);color:var(--accent);font-weight:500;font-size:var(--fs-meta);padding:.4rem .9rem;border-radius: var(--radius-sm);margin-bottom:1.2rem;}
 #livre .book-h{font-family:var(--font-display);font-size:var(--fs-num);font-weight:800;letter-spacing:-.02em;line-height:1.18;color:var(--text);margin:0 0 .5rem;}
 #livre .book-stitle{font-family:var(--font);font-style:italic;font-size:var(--fs-body);color:var(--muted);margin-bottom:1.2rem;}
@@ -1994,10 +1998,13 @@ footer a:hover { color: var(--accent); }
 
 @media (forced-colors: active) {
   #chat-input:focus-visible { outline: 2px solid; outline-offset: -2px; }
+  .nav-burger span { background: ButtonText; }
+  .btn, .nav-cta, .chat-toggle-btn, #chat-send-btn, .podcast-play-btn { border: 1px solid ButtonText; }
 }
 
 /* Sans JavaScript, la scène 3D ne peut pas tourner : le cadre vide s'efface */
 html:not(.js) .book3d-frame:has(iframe[data-src]:not([src])) { display: none; }
+html:not(.js) #livre .book-visual:has(iframe[data-src]:not([src])) .book-polaroid { position: static; width: min(100%, 20rem); margin: 0; transform: none; }
 
 /* ─── ACCUEIL SUR TÉLÉPHONE ───
    La page se lit en dix écrans : les séries de cartes défilent à l'horizontale
@@ -2030,6 +2037,18 @@ html:not(.js) .book3d-frame:has(iframe[data-src]:not([src])) { display: none; }
     margin: 0;
   }
   #demarche .steps-grid > * { flex-basis: 70%; }
+  /* Repère de position : « 2 / 4 » en tête de chaque carte d'offre et d'outil */
+  #offres .offers-grid, #projets .projects-grid { counter-reset: carte; }
+  #offres .offers-grid > *, #projets .projects-grid > * { counter-increment: carte; position: relative; }
+  #offres .offers-grid > *::after, #projets .projects-grid > *::after {
+    content: counter(carte) " / 4";
+    position: absolute;
+    top: 0.6rem;
+    right: 0.75rem;
+    font-family: var(--font-mono);
+    font-size: var(--fs-meta);
+    color: var(--muted);
+  }
   .offer-card:hover, .proj-card:hover, .infog-card:hover, .article-card:hover { transform: none; }
 
   /* En-tête : portrait et identité sur une ligne, chiffres sur une rangée */
@@ -2080,12 +2099,17 @@ html:not(.js) .book3d-frame:has(iframe[data-src]:not([src])) { display: none; }
   .contact-channels { gap: 0; }
   .channel-link { border-width: 0 0 1px; border-radius: 0; padding: 0.6rem 0; background: none; }
   footer { text-align: left; align-items: stretch; }
-  footer nav { display: grid !important; grid-template-columns: 1fr 1fr; gap: 0 1rem !important; justify-content: start !important; }
+  .footer-nav { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr)); gap: 0 1rem; justify-content: start; }
+  footer a, .btn { overflow-wrap: anywhere; }
+  .btn { white-space: normal; }
   footer nav a { padding: 0.7rem 0; }
 }
 
 @media print {
   #main-nav { position: static; }
-  .chat-container, .nav-burger, .skip-link, .trait { display: none !important; }
+  .chat-container, .nav-burger, .skip-link, .trait, .book3d-frame, .book3d-hint { display: none !important; }
+  main > :first-child, #hero, .page-hero { padding-top: 1rem !important; }
+  .offer-card, .proj-card, .case-card, .step-card, .info-card, .infog-card, .article-card, .podcast-card { break-inside: avoid; }
+  #livre .book-polaroid { position: static; transform: none; }
   .btn-fill, .podcast-play-btn { background: none; color: var(--text); border: 1.5px solid var(--text); }
 }
