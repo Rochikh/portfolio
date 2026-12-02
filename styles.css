@@ -15,6 +15,7 @@
   --muted2: #63687a; /* AA : 5.5:1 sur blanc, 4.7:1 sur --accent-light */
   --accent: #1d3db0;
   --accent-light: #e9edfa;
+  --accent-mid: #4a62c0; /* accent atténué sans opacity : 5.5:1 sur blanc */
   --accent-hover: #152e8a;
   --rouge: #cf2e2e;
   --seyes: #ccd9ec;
@@ -646,8 +647,7 @@ picture { display: contents; }
   font-family: var(--font-mono);
   font-size: 1.6rem;
   font-weight: 500;
-  color: var(--accent);
-  opacity: 0.35;
+  color: var(--accent-mid);
   letter-spacing: -0.02em;
   line-height: 1;
   margin-bottom: 0.8rem;
@@ -876,8 +876,7 @@ picture { display: contents; }
   font-family: var(--font-mono);
   font-size: 0.7rem;
   font-weight: 500;
-  color: var(--accent);
-  opacity: 0.65;
+  color: var(--accent-mid);
   letter-spacing: 0.08em;
 }
 .infog-name {
@@ -1366,8 +1365,7 @@ footer a:hover { color: var(--accent); }
       font-family: var(--font-mono);
       font-size: 0.7rem;
       font-weight: 500;
-      color: var(--accent);
-      opacity: 0.65;
+      color: var(--accent-mid);
       min-width: 24px;
       padding-top: 2px;
     }
