@@ -292,7 +292,7 @@
       // placeholders de liens ci-dessous
       escaped = escaped.replace(/\x00/g, '');
       var links = [];
-      // Liens Markdown [label](https://url) — placeholders \x00N\x00, un octet
+      // Liens Markdown [label](https://url) : placeholders \x00N\x00, un octet
       // nul ne peut pas provenir du texte échappé
       var processed = escaped.replace(/\[([^\]\n]+)\]\((https:\/\/[^\s)]+)\)/g, function (_, label, url) {
         var i = links.length;
