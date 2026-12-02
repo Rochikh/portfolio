@@ -755,9 +755,24 @@
     });
   }
 
+  // Séries défilantes de l'accueil sur téléphone : la carte qui reçoit le focus
+  // clavier est amenée entière dans la série
+  function initSeries() {
+    var series = document.querySelectorAll('#offres .offers-grid, #demarche .steps-grid, #preuves .case-grid, #projets .projects-grid, #ressources-apercu .ressel-grid');
+    series.forEach(function (s) {
+      s.addEventListener('focusin', function (e) {
+        if (s.scrollWidth <= s.clientWidth) return;
+        var carte = e.target.closest ? e.target : null;
+        while (carte && carte.parentNode !== s) carte = carte.parentNode;
+        if (carte) carte.scrollIntoView({ inline: 'nearest', block: 'nearest' });
+      });
+    });
+  }
+
   function boot() {
     mountChat();
     initNav();
+    initSeries();
     initTraits();
     initLivre();
     initFilters();
