@@ -106,7 +106,7 @@ document.documentElement.classList.add('js');
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=13">
+<link rel="stylesheet" href="/styles.css?v=14">
 <script defer src="https://stats.rochane.fr/script.js"
   data-website-id="d6628a3f-0763-436a-9b70-88b17979457c"></script>
 </head>
@@ -602,11 +602,13 @@ document.documentElement.classList.add('js');
         </div>
         <div class="form-group"><label for="cf-message">Message</label><textarea id="cf-message" name="message" placeholder="Décrivez votre projet..." required></textarea></div>
         <button type="submit" class="btn btn-fill" style="width:100%;justify-content:center;" id="submit-btn">Envoyer</button>
-        <div id="form-success" style="display:none;margin-top:1rem;padding:1rem;background:var(--accent-light);border:1px solid rgba(29,61,176,0.2);border-radius:8px;color:var(--accent);font-size:0.88rem;font-weight:600;text-align:center;">
+        <div aria-live="polite">
+        <div id="form-success" role="status" style="display:none;margin-top:1rem;padding:1rem;background:var(--accent-light);border:1px solid rgba(29,61,176,0.2);border-radius:8px;color:var(--accent);font-size:0.88rem;font-weight:600;text-align:center;">
           Message envoyé. Rochane reviendra vers vous rapidement.
         </div>
-        <div id="form-error" style="display:none;margin-top:1rem;padding:1rem;background:#fff0f0;border:1px solid rgba(220,0,0,0.2);border-radius:8px;color:#c00;font-size:0.88rem;text-align:center;">
+        <div id="form-error" role="alert" style="display:none;margin-top:1rem;padding:1rem;background:#fff0f0;border:1px solid rgba(220,0,0,0.2);border-radius:8px;color:#c00;font-size:0.88rem;text-align:center;">
           Une erreur s'est produite. <a href="mailto:contact@rochane.fr" style="color:#c00;font-weight:600;">Contactez directement par email</a>
+        </div>
         </div>
       </form>
     </div>
@@ -631,7 +633,7 @@ document.documentElement.classList.add('js');
   </nav>
 </footer>
 
-<script src="/site.js?v=12" defer></script>
+<script src="/site.js?v=13" defer></script>
 
 </body>
 </html>
