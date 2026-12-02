@@ -64,23 +64,26 @@
   }
 
   function initReveal() {
-  // REVEAL
+  // REVEAL : le contenu est visible par défaut. Seuls les éléments situés
+  // sous l'écran reçoivent l'état masqué, levé à leur entrée dans le viewport.
   const reveals = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const show = el => el.classList.remove('reveal-wait');
   const io = new IntersectionObserver((entries) => {
     entries.forEach((e, i) => {
       if (e.isIntersecting) {
-        setTimeout(() => e.target.classList.add('in'), i * 55);
+        io.unobserve(e.target);
+        setTimeout(() => show(e.target), i * 55);
       }
     });
   }, { threshold: 0.08 });
-  reveals.forEach(el => io.observe(el));
-
-  // Trigger visible on load
-  setTimeout(() => {
-    reveals.forEach(el => {
-      if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add('in');
-    });
-  }, 80);
+  reveals.forEach(el => {
+    if (el.getBoundingClientRect().top < window.innerHeight) return;
+    el.classList.add('reveal-wait', 'reveal-anim');
+    io.observe(el);
+  });
+  window.addEventListener('beforeprint', () => reveals.forEach(show));
   }
 
   function initCounters() {
