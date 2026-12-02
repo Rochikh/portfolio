@@ -90,13 +90,13 @@ body {
   font-family: var(--font);
   background: var(--paper);
   color: var(--text);
-  font-size: 16px;
+  font-size: 1rem;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
 
 /* Marge du correcteur : ligne rouge continue, comme sur une copie */
-@media (min-width: 1360px) {
+@media (min-width: 85em) {
   body::before {
     content: '';
     position: fixed;
@@ -110,6 +110,9 @@ body {
   }
 }
 
+/* Zoom texte 200 % : un mot long passe à la ligne au lieu d'être coupé */
+h1, h2, h3 { overflow-wrap: break-word; }
+
 /* ─── NAV ─── */
 /* Scopé sur l'id : depuis que le pied de page contient un <nav>, une règle
    d'élément nu l'attraperait aussi */
@@ -118,7 +121,7 @@ body {
   top: 0;
   width: 100%;
   z-index: 200;
-  height: 60px;
+  min-height: 60px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1141,12 +1144,12 @@ footer a:hover { color: var(--accent); }
 
 /* ─── RESPONSIVE ─── */
 /* Menu mobile dès 1200px : la nav multi-pages est plus fournie */
-@media (max-width: 1200px) {
+@media (max-width: 75em) {
   .nav-burger { display: flex; }
   nav .nav-links {
     display: none;
     position: absolute;
-    top: 60px;
+    top: 100%;
     left: 0;
     right: 0;
     flex-direction: column;
@@ -1182,7 +1185,7 @@ footer a:hover { color: var(--accent); }
   }
 }
 
-@media (max-width: 960px) {
+@media (max-width: 60em) {
   #hero { grid-template-columns: 1fr; padding: 100px 1.5rem 60px; }
   .hero-right { display: flex; }
   .hero-photo-card { display: flex; }
@@ -1199,7 +1202,7 @@ footer a:hover { color: var(--accent); }
 }
 
 /* Stats du hero en 2x2 sur petits écrans */
-@media (max-width: 480px) {
+@media (max-width: 30em) {
   .stats-card { grid-template-columns: repeat(2, 1fr); row-gap: 1.1rem; }
   .stat-item + .stat-item { border-left: none; }
   .stat-item:nth-child(even) { border-left: 1px solid var(--seyes); }
@@ -1344,7 +1347,7 @@ footer a:hover { color: var(--accent); }
     }
     #chat-send-btn:hover { background: var(--accent-hover); }
 
-    @media (max-width: 480px) {
+    @media (max-width: 30em) {
       .chat-container { bottom: 1rem; right: 1rem; }
       .chat-widget { width: calc(100vw - 2rem); }
     }
@@ -1460,7 +1463,7 @@ footer a:hover { color: var(--accent); }
 #livre .book-polaroid:hover{transform:rotate(-1deg) scale(1.04);}
 #livre .book-polaroid img{width:100%;height:auto;display:block;border-radius:6px;}
 #livre .book-polaroid figcaption{font-size:.7rem;color:var(--muted);text-align:center;padding-top:6px;font-weight:600;line-height:1.35;}
-@media(max-width:860px){#livre .book-grid{grid-template-columns:1fr;gap:2rem;}#livre .book3d-frame{height:380px;}#livre .book-polaroid{position:static;width:180px;margin:1rem auto 0;transform:rotate(-2deg);}}
+@media(max-width:53.75em){#livre .book-grid{grid-template-columns:1fr;gap:2rem;}#livre .book3d-frame{height:380px;}#livre .book-polaroid{position:static;width:180px;margin:1rem auto 0;transform:rotate(-2deg);}}
 
 /* ─── ACCUEIL : OFFRES, TERRAIN, SÉLECTION ─── */
 .hero-note {
@@ -1618,7 +1621,7 @@ footer a:hover { color: var(--accent); }
   margin-bottom: 1.2rem;
 }
 
-@media (max-width: 960px) {
+@media (max-width: 60em) {
   .offers-grid, .case-grid, .ressel-grid { grid-template-columns: 1fr; }
 }
 
@@ -1706,12 +1709,12 @@ footer a:hover { color: var(--accent); }
   box-shadow: 0 4px 16px rgba(20,21,27,0.06);
 }
 
-@media (max-width: 960px) {
+@media (max-width: 60em) {
   .page-hero { padding: 110px 1.5rem 40px; }
   .facts-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
-@media (max-width: 560px) {
+@media (max-width: 35em) {
   .facts-grid { grid-template-columns: 1fr; }
 }
 
