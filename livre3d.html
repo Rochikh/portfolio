@@ -11,10 +11,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   /* Habillage aligné sur la charte « copie corrigée » du site hôte */
-  :root{ --ink:#14151b; --muted:#5d6270; --line:#c6cddc; --paper:#fdfdfb; --accent:#1d3db0; --red:#E30613; }
+  :root{ --ink:#14151b; --muted:#5d6270; --line:#c6cddc; --paper:#fdfdfb; --off:#f1f3f7; --accent:#1d3db0; --accent-light:#e9edfa; --white:#ffffff; --red:#E30613; }
   *{ box-sizing:border-box; }
   html,body{ margin:0; height:100%; overflow:hidden; background:var(--paper); }
-  body{ font-family:'Instrument Sans',system-ui,sans-serif; color:var(--ink); background:#f1f3f7; }
+  body{ font-family:'Instrument Sans',system-ui,sans-serif; color:var(--ink); background:var(--off); }
   #scene{ position:fixed; inset:0; display:block; touch-action:pan-y; }
   .vignette{ display:none; }
   .topbar{ position:fixed; top:22px; left:24px; right:24px; display:flex; justify-content:space-between; align-items:flex-start; gap:16px; pointer-events:none; }
@@ -23,23 +23,28 @@
   .author{ text-align:right; font-size:12px; color:var(--muted); }
   .controls{ position:fixed; left:50%; bottom:20px; transform:translateX(-50%); display:flex; flex-wrap:wrap; justify-content:center; gap:6px; width:max-content; max-width:calc(100vw - 20px); background:var(--paper); border:1px solid var(--line); border-radius:4px; padding:6px; }
   .controls button{ font-family:inherit; font-size:14px; font-weight:500; color:var(--ink); background:transparent; border:1px solid transparent; border-radius:3px; min-height:40px; padding:8px 14px; cursor:pointer; transition:background .2s,color .2s; display:inline-flex; align-items:center; gap:7px; }
-  .controls button:hover{ background:#e9edfa; }
-  .controls button.on{ background:var(--accent); color:#fff; }
+  .controls button:hover{ background:var(--accent-light); }
+  .controls button.on{ background:var(--accent); color:var(--white); }
   .controls button:focus-visible{ outline:2px solid var(--ink); outline-offset:2px; }
-  .hint{ position:fixed; left:50%; bottom:84px; transform:translateX(-50%); font-size:12px; color:var(--muted); background:var(--paper); border:1px solid var(--line); border-radius:3px; padding:6px 12px; white-space:nowrap; pointer-events:none; }
   @media (max-width:640px){
     /* Cadre étroit : le titre et l'auteur figurent déjà dans la page hôte */
     .topbar{ display:none; }
-    .hint{ display:none; }
     .controls{ bottom:10px; gap:4px; padding:4px; }
     .controls button{ font-size:14px; padding:8px 7px; }
+  }
+  @media (max-width:400px){
+    .controls{ flex-wrap:nowrap; }
+    .controls button{ font-size:13px; padding:8px 6px; }
+    /* Rangée unique : le bouton de lecture garde son icône, son libellé reste lu */
+    #btnPlay span{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+    #btnPlay{ min-width:40px; justify-content:center; }
   }
   .ico{ width:15px; height:15px; display:inline-block; }
   .err{ position:fixed; inset:0; display:none; align-items:center; justify-content:center; padding:40px; text-align:center; font-size:15px; color:var(--ink); }
 </style>
 </head>
 <body>
-<canvas id="scene"></canvas>
+<canvas id="scene" role="img" aria-label="Couverture du livre en trois dimensions"></canvas>
 <div class="vignette"></div>
 
 <div class="topbar">
@@ -47,7 +52,6 @@
   <div class="author">Rochane Kherbouche</div>
 </div>
 
-<div class="hint">glisser pour tourner · molette pour zoomer · double-clic pour réinitialiser</div>
 
 <div class="controls">
   <button id="btnPlay" class="on">
@@ -59,7 +63,7 @@
   <button id="btnReset">Réinitialiser</button>
 </div>
 
-<div class="err" id="err">Impossible de charger le moteur 3D. Vérifie ta connexion réseau (chargement depuis cdnjs).</div>
+<div class="err" id="err">Impossible de charger le moteur 3D. Vérifiez votre connexion réseau.</div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -314,11 +318,18 @@
     }
     /* Rendu à la demande : image inchangée, pas de nouveau rendu (un rappel toutes les 30 frames couvre l'arrivée des textures) */
     var sig=group.rotation.x+'|'+group.rotation.y+'|'+camera.position.z+'|'+renderer.domElement.width+'|'+renderer.domElement.height;
-    if(sig===sigPrec && (++calme % 30)) return;
+    if(sig===sigPrec){
+      /* Image stable depuis 5 s : la boucle s'arrête jusqu'au prochain geste */
+      if(++calme > 300){ enVue=false; endormi=true; return; }
+      if(calme % 30) return;
+    } else calme=0;
     sigPrec=sig;
     renderer.render(scene,camera);
   }
-  var sigPrec='', calme=0;
+  var sigPrec='', calme=0, endormi=false;
+  function reveiller(){ calme=0; if(endormi){ endormi=false; enVue=true; requestAnimationFrame(tick); } }
+  ['pointerdown','pointermove','wheel','touchstart','dblclick','click','keydown'].forEach(function(t){ addEventListener(t,reveiller,{passive:true,capture:true}); });
+  addEventListener('resize',reveiller);
   tick();
 })();
 </script>
