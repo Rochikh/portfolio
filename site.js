@@ -544,7 +544,20 @@
       var form = document.getElementById('contact-form');
       if (!form) return;
       // Erreur de saisie affichée sous le champ, reliée par aria-describedby.
-      // Le texte est celui du navigateur (validationMessage), dans sa langue.
+      // Un message par champ et par cause ; à défaut, celui du navigateur.
+      var MESSAGES = {
+        'cf-nom': { valueMissing: 'Indiquez votre nom.' },
+        'cf-email': {
+          valueMissing: 'Indiquez votre adresse email.',
+          typeMismatch: 'Cette adresse email est incomplète. Exemple : nom@domaine.fr'
+        },
+        'cf-message': { valueMissing: 'Décrivez votre projet en quelques mots.' }
+      };
+      function messagePour(c) {
+        var m = MESSAGES[c.id] || {};
+        for (var cause in m) { if (c.validity[cause]) return m[cause]; }
+        return c.validationMessage;
+      }
       form.setAttribute('novalidate', '');
       var champs = form.querySelectorAll('input:not([type="hidden"]), textarea, select');
       function marquer(c) {
@@ -561,7 +574,7 @@
           p.className = 'field-err';
           c.insertAdjacentElement('afterend', p);
         }
-        p.textContent = c.validationMessage;
+        p.textContent = messagePour(c);
         c.setAttribute('aria-invalid', 'true');
         c.setAttribute('aria-describedby', id);
         return false;
