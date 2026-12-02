@@ -20,7 +20,7 @@
     <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 5.94 2 10.8c0 2.1.84 4.03 2.24 5.55-.18 1.4-.77 2.65-1.55 3.6-.16.2-.02.5.23.48 1.93-.18 3.6-.86 4.9-1.66 1.27.46 2.67.73 4.18.73 5.52 0 10-3.94 10-8.8S17.52 2 12 2zM7.5 12.1a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6zm4.5 0a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6zm4.5 0a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6z"/></svg> Une question ? Je suis là !
     <button class="chat-nudge-close" id="chat-nudge-close" aria-label="Masquer ce message">✕</button>
   </div>
-  <div id="chat-widget" class="chat-widget" role="dialog" aria-modal="true" aria-label="Assistant de discussion" hidden>
+  <div id="chat-widget" class="chat-widget" role="dialog" aria-label="Assistant de discussion" hidden>
     <div class="chat-header">
       <div class="chat-header-top">
         <div class="chat-header-title">Une question ?</div>
@@ -380,7 +380,8 @@
       if (!text) return;
       sending = true;
       if (els.send) els.send.disabled = true;
-      els.input.disabled = true;
+      // readOnly et non disabled : le focus reste dans le dialogue pendant l'attente
+      els.input.readOnly = true;
       addMsg(text, 'user', els);
       els.input.value = '';
       els.input.style.height = 'auto';
@@ -419,8 +420,7 @@
       } finally {
         sending = false;
         if (els.send) els.send.disabled = false;
-        els.input.disabled = false;
-        // La désactivation du textarea a rendu le focus au document
+        els.input.readOnly = false;
         els.input.focus();
       }
     }
@@ -500,6 +500,15 @@
       var nudgeVu = false;
       try { nudgeVu = sessionStorage.getItem('chat-nudge') === '1'; } catch (_) {}
       var pied = document.querySelector('footer');
+      var dernierY = window.scrollY;
+      window.addEventListener('scroll', function () {
+        var y = window.scrollY;
+        var descend = y > dernierY + 4, monte = y < dernierY - 4;
+        if (descend || monte) {
+          els.container.classList.toggle('chat-retrait', descend && !els.container.classList.contains('open'));
+          dernierY = y;
+        }
+      }, { passive: true });
       if (els.nudge && !nudgeVu) {
         window.addEventListener('scroll', function () {
           if (pied && pied.getBoundingClientRect().top < window.innerHeight) {
@@ -526,6 +535,7 @@
         var err = document.getElementById('form-error');
         btn.textContent = 'Envoi...';
         btn.disabled = true;
+        err.hidden = true;
         var envoye = false;
         try {
           var r = await fetch(form.action, {
@@ -541,16 +551,11 @@
             envoye = true;
           } else { throw new Error(); }
         } catch(_) {
-          var nom  = (form.querySelector('[name="nom"]') || {}).value || '';
-          var mail = (form.querySelector('[name="_replyto"]') || {}).value || '';
-          var type = (form.querySelector('[name="type"]') || {}).value || '';
-          var msg  = (form.querySelector('[name="message"]') || {}).value || '';
-          var sub  = encodeURIComponent('Contact depuis ia.rochane.fr');
-          var bod  = encodeURIComponent('Nom: '+nom+'\nEmail: '+mail+'\nType: '+type+'\n\n'+msg);
-          window.location.href = 'mailto:contact@rochane.fr?subject='+sub+'&body='+bod;
+          // La saisie reste en place ; le message d'erreur porte le lien courriel
           err.hidden = false;
           btn.textContent = 'Envoyer';
           btn.disabled = false;
+          err.focus();
         }
         // Navigation vers la page de confirmation, uniquement sur succes reel de la
         // requete. Hors du try : une navigation qui echouerait ne doit pas retomber
@@ -661,7 +666,18 @@
   function initLivre() {
     var cadres = document.querySelectorAll('iframe[data-src]');
     if (!cadres.length) return;
-    var charger = function (f) { f.src = f.dataset.src; f.removeAttribute('data-src'); };
+    var charger = function (f) {
+      f.src = f.dataset.src;
+      f.removeAttribute('data-src');
+      f.removeAttribute('tabindex');
+    };
+    // Le focus clavier qui entre dans le cadre l'amène à l'écran
+    window.addEventListener('blur', function () {
+      var a = document.activeElement;
+      if (a && a.tagName === 'IFRAME' && a.closest('.book3d-frame')) {
+        a.scrollIntoView({ block: 'center' });
+      }
+    });
     if (!('IntersectionObserver' in window)) { cadres.forEach(charger); return; }
     var io = new IntersectionObserver(function (entrees) {
       entrees.forEach(function (e) {

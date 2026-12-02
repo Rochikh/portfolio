@@ -3,6 +3,11 @@
    Feuille de style partagée par toutes les pages du site.
    ═══════════════════════════════════════════════════════════ */
 
+/* Polices de repli calées sur la chasse des polices de marque : l'échange
+   de police au chargement ne déplace plus les lignes. */
+@font-face { font-family: 'Instrument Repli'; src: local('Arial'), local('Liberation Sans'), local('Helvetica'); size-adjust: 101.4%; }
+@font-face { font-family: 'Bricolage Repli'; src: local('Arial Bold'), local('Arial'), local('Liberation Sans Bold'), local('Liberation Sans'); font-weight: 500 800; size-adjust: 102.3%; }
+
 :root {
   --white: #ffffff;
   --paper: #fdfdfb;
@@ -23,8 +28,8 @@
   --seyes-bold: #d9e2f0;
   --seyes-fine: #f0f3f9;
   --field: #7d869b; /* bordure de champ : 3.6:1 sur blanc */
-  --font: 'Instrument Sans', sans-serif;
-  --font-display: 'Bricolage Grotesque', sans-serif;
+  --font: 'Instrument Sans', 'Instrument Repli', sans-serif;
+  --font-display: 'Bricolage Grotesque', 'Bricolage Repli', sans-serif;
   --font-mono: 'Spline Sans Mono', monospace;
   --radius: 4px;
   --radius-sm: 2px;
@@ -176,7 +181,7 @@ body::before {
 :root { accent-color: var(--accent); caret-color: var(--accent); }
 
 /* Zoom texte 200 % : un mot long passe à la ligne au lieu d'être coupé */
-h1, h2, h3 { overflow-wrap: break-word; text-wrap: balance; }
+h1, h2, h3 { overflow-wrap: break-word; hyphens: auto; text-wrap: balance; }
 p { text-wrap: pretty; }
 sup { font-size: var(--fs-meta); line-height: 0; }
 
@@ -287,9 +292,9 @@ nav.menu-open .nav-burger span:nth-child(3) { transform: translateY(-7px) rotate
 #hero {
   padding: 120px var(--gutter) 80px;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 420px;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 420px);
   gap: 5rem;
-  align-items: center;
+  align-items: start;
   max-width: 1200px;
   margin: 0 auto;
 }
@@ -1156,6 +1161,7 @@ picture { display: contents; }
 
 .form-msg-err { background: var(--rouge-light); border-color: var(--rouge); color: var(--text); }
 .form-msg-err a { color: var(--text); font-weight: 700; }
+.form-msg:focus-visible { outline-offset: 3px; }
 
 .form-group textarea { min-height: 110px; }
 
@@ -1209,6 +1215,7 @@ footer a:hover { color: var(--accent); }
   }
   nav .nav-links a[aria-current="page"] {
     border-bottom: none;
+    padding-bottom: 0.85rem;
     text-decoration: underline;
     text-decoration-color: var(--rouge);
     text-decoration-thickness: 2px;
@@ -1372,7 +1379,7 @@ footer a:hover { color: var(--accent); }
       font-family: var(--font); font-size: var(--fs-small); font-weight: 700;
       cursor: pointer; letter-spacing: 0.02em;
       transition: background var(--transition);
-      border-radius: 0 0 8px 0;
+      border-radius: 0 0 var(--radius) 0;
     }
     #chat-send-btn:hover { background: var(--accent-hover); }
 
@@ -1380,6 +1387,10 @@ footer a:hover { color: var(--accent); }
       .chat-container { bottom: 1rem; right: 1rem; }
       .chat-widget { width: calc(100vw - 2rem); }
       .chat-toggle-btn { width: 48px; height: 48px; }
+      /* Lecture en cours : le bouton s'efface au défilement descendant */
+      .chat-container { transition: transform .25s ease, opacity .25s ease; }
+      .chat-container.chat-retrait { transform: translateY(140%); opacity: 0; pointer-events: none; }
+      footer { padding-bottom: 5rem; }
       /* Sur petit écran la bulle d'invite couvrirait le contenu : bouton seul */
       .chat-nudge { display: none; }
     }
@@ -1479,7 +1490,7 @@ footer a:hover { color: var(--accent); }
 #livre .book-grid{display:grid;grid-template-columns:minmax(300px,440px) 1fr;gap:3.5rem;align-items:center;margin-top:2.5rem;}
 #livre .book3d-frame{position:relative;width:100%;height:500px;background:var(--off);border:1px solid var(--line2);border-radius:var(--radius);overflow:hidden;box-shadow: var(--shadow-1);}
 #livre .book3d-frame iframe{width:100%;height:100%;border:none;display:block;}
-#livre .book3d-hint{position:absolute;bottom:10px;left:0;right:0;text-align:center;font-size:var(--fs-meta);color:var(--muted2);pointer-events:none;}
+#livre .book3d-hint{display:none;position:absolute;bottom:10px;left:0;right:0;text-align:center;font-size:var(--fs-meta);color:var(--muted2);pointer-events:none;}
 #livre .book-status{display:inline-block;font-family:var(--font-mono);background:var(--accent-light);color:var(--accent);font-weight:500;font-size:var(--fs-meta);padding:.4rem .9rem;border-radius: var(--radius-sm);margin-bottom:1.2rem;}
 #livre .book-h{font-family:var(--font-display);font-size:var(--fs-num);font-weight:800;letter-spacing:-.02em;line-height:1.18;color:var(--text);margin:0 0 .5rem;}
 #livre .book-stitle{font-family:var(--font);font-style:italic;font-size:var(--fs-body);color:var(--muted);margin-bottom:1.2rem;}
@@ -1492,7 +1503,7 @@ footer a:hover { color: var(--accent); }
 #livre .book-actions{display:flex;gap:.8rem;flex-wrap:wrap;align-items:center;}
 #livre .book-note{font-size:var(--fs-small);color:var(--muted2);margin-top:.8rem;}
 #livre .book-visual{position:relative;}
-#livre .book-polaroid{position:absolute;bottom:-26px;right:-18px;width:158px;background:var(--white);border:1px solid var(--line);border-radius: var(--radius);padding:8px 8px 10px;box-shadow: var(--shadow-2);transform:rotate(-4deg);transition:transform var(--transition);z-index:2;}
+#livre .book-polaroid{position:absolute;top:-34px;right:-52px;width:158px;background:var(--white);border:1px solid var(--line);border-radius: var(--radius);padding:8px 8px 10px;box-shadow: var(--shadow-2);transform:rotate(-4deg);transition:transform var(--transition);z-index:2;}
 #livre .book-polaroid:hover{transform:rotate(-1deg) scale(1.04);}
 #livre .book-polaroid img{width:100%;height:auto;display:block;border-radius: var(--radius-sm);}
 #livre .book-polaroid figcaption{font-size:var(--fs-meta);color:var(--muted);text-align:center;padding-top:6px;font-weight:600;line-height:1.35;}
@@ -1566,7 +1577,7 @@ footer a:hover { color: var(--accent); }
 .offer-proof {
   font-family: var(--font-mono);
   font-size: var(--fs-meta);
-  color: var(--muted2);
+  color: var(--text);
   border-top: 1px dashed var(--line2);
   padding-top: 0.7rem;
   margin-top: 0.4rem;
@@ -1657,14 +1668,14 @@ footer a:hover { color: var(--accent); }
 
 .ressel-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
   gap: 1.2rem;
   margin-top: 2.5rem;
   margin-bottom: 1.2rem;
 }
 
 @media (max-width: 60em) {
-  .offers-grid, .case-grid, .ressel-grid { grid-template-columns: 1fr; }
+  .offers-grid, .case-grid { grid-template-columns: 1fr; }
 }
 
 /* ─── PAGES INTERNES (offres, ressources) ─── */
@@ -1733,6 +1744,8 @@ footer a:hover { color: var(--accent); }
 .page-list li strong { color: var(--text); font-weight: 600; }
 
 .cta-band { text-align: left; }
+/* Tarifs et conventionnement : texte de décision, à la taille du corps */
+.cta-band .hero-note { font-size: var(--fs-body); color: var(--text); }
 
 .cta-actions {
   display: flex;
@@ -1916,7 +1929,7 @@ footer a:hover { color: var(--accent); }
   .chat-message.loading span { animation: none !important; }
   .btn, .nav-burger span, .offer-card, .proj-card, .article-card, .infog-card,
   .podcast-card, .channel-link, .book-polaroid, .filter-btn,
-  .chat-toggle-btn, .chat-widget, .chat-nudge { transition: none !important; }
+  .chat-toggle-btn, .chat-widget, .chat-nudge, .chat-container { transition: none !important; }
 }
 
 @media (forced-colors: active) {
