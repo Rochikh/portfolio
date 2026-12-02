@@ -506,7 +506,15 @@
       try { nudgeVu = sessionStorage.getItem('chat-nudge') === '1'; } catch (_) {}
       var pied = document.querySelector('footer');
       var dernierY = window.scrollY;
+      // Au clavier, le bouton reste en place : il doit rester atteignable et visible
+      var auClavier = false;
+      document.addEventListener('keydown', function (e) {
+        if (e.key !== 'Tab') return;
+        auClavier = true;
+        els.container.classList.remove('chat-retrait');
+      });
       window.addEventListener('scroll', function () {
+        if (auClavier) return;
         var y = window.scrollY;
         var descend = y > dernierY + 4, monte = y < dernierY - 4;
         if (descend || monte) {
@@ -706,6 +714,7 @@
     var cadres = document.querySelectorAll('iframe[data-src]');
     if (!cadres.length) return;
     var charger = function (f) {
+      if (!f.dataset.src) return;
       f.src = f.dataset.src;
       f.removeAttribute('data-src');
       f.removeAttribute('tabindex');
@@ -728,6 +737,7 @@
     document.addEventListener('keydown', function surTab(e) {
       if (e.key !== 'Tab') return;
       document.removeEventListener('keydown', surTab);
+      io.disconnect();
       document.querySelectorAll('iframe[data-src]').forEach(charger);
     });
   }

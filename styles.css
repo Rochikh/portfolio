@@ -1398,7 +1398,8 @@ footer a:hover { color: var(--accent); }
       .chat-toggle-btn { width: 48px; height: 48px; }
       /* Lecture en cours : le bouton s'efface au défilement descendant */
       .chat-container { transition: transform .25s ease, opacity .25s ease; }
-      .chat-container.chat-retrait { transform: translateY(140%); opacity: 0; pointer-events: none; }
+      .chat-container { transition: transform .25s ease, opacity .25s ease, visibility 0s; }
+      .chat-container.chat-retrait { transform: translateY(140%); opacity: 0; pointer-events: none; visibility: hidden; transition-delay: 0s, 0s, .25s; }
       footer { padding-bottom: 5rem; }
       /* Sur petit écran la bulle d'invite couvrirait le contenu : bouton seul */
       .chat-nudge { display: none; }
@@ -1944,6 +1945,9 @@ footer a:hover { color: var(--accent); }
 @media (forced-colors: active) {
   #chat-input:focus-visible { outline: 2px solid; outline-offset: -2px; }
 }
+
+/* Sans JavaScript, la scène 3D ne peut pas tourner : le cadre vide s'efface */
+html:not(.js) .book3d-frame:has(iframe[data-src]:not([src])) { display: none; }
 
 @media print {
   #main-nav { position: static; }
