@@ -4,6 +4,9 @@
    assistant conversationnel, formulaire de contact.
    ═══════════════════════════════════════════════════════════ */
 (function () {
+  // Témoin lu par le script inline du head : sans lui, la classe .js est
+  // retirée et les replis sans script (menu déplié, traits statiques) reviennent.
+  window.__siteJs = true;
 
   // ── WIDGET CHAT : markup injecté sur toutes les pages ──
   var CHAT_HTML = `
@@ -17,7 +20,7 @@
     <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 5.94 2 10.8c0 2.1.84 4.03 2.24 5.55-.18 1.4-.77 2.65-1.55 3.6-.16.2-.02.5.23.48 1.93-.18 3.6-.86 4.9-1.66 1.27.46 2.67.73 4.18.73 5.52 0 10-3.94 10-8.8S17.52 2 12 2zM7.5 12.1a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6zm4.5 0a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6zm4.5 0a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6z"/></svg> Une question ? Je suis là !
     <button class="chat-nudge-close" id="chat-nudge-close" aria-label="Masquer ce message">✕</button>
   </div>
-  <div id="chat-widget" class="chat-widget" role="dialog" aria-label="Assistant de discussion" hidden>
+  <div id="chat-widget" class="chat-widget" role="dialog" aria-modal="true" aria-label="Assistant de discussion" hidden>
     <div class="chat-header">
       <div class="chat-header-top">
         <div class="chat-header-title">Une question ?</div>
@@ -62,6 +65,13 @@
     navEl.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', fermer));
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && navEl.classList.contains('menu-open')) { fermer(); burger.focus(); }
+    });
+    // Le menu ne reste jamais ouvert au-dessus d'un focus ou d'un clic hors de la nav
+    navEl.addEventListener('focusout', (e) => {
+      if (e.relatedTarget && !navEl.contains(e.relatedTarget)) fermer();
+    });
+    document.addEventListener('click', (e) => {
+      if (navEl.classList.contains('menu-open') && !navEl.contains(e.target)) fermer();
     });
   }
   }
@@ -228,13 +238,20 @@
       demarrer();
     }
 
-    var largeur = window.innerWidth, minuteur;
-    window.addEventListener('resize', function () {
-      if (window.innerWidth === largeur) return;
-      largeur = window.innerWidth;
+    // Les traits suivent leur cible : largeur d'écran, zoom du texte, police
+    // arrivée après coup. Écritures groupées dans une seule frame.
+    var minuteur;
+    function reposer() {
       clearTimeout(minuteur);
-      minuteur = setTimeout(toutPoser, 150);
-    });
+      minuteur = setTimeout(function () { requestAnimationFrame(toutPoser); }, 150);
+    }
+    if ('ResizeObserver' in window) {
+      var ro = new ResizeObserver(reposer);
+      marques.forEach(function (m) { ro.observe(m.cible); });
+    } else {
+      window.addEventListener('resize', reposer);
+    }
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(reposer);
     window.addEventListener('beforeprint', toutMontrer);
   }
 
@@ -279,7 +296,7 @@
       // nul ne peut pas provenir du texte échappé
       var processed = escaped.replace(/\[([^\]\n]+)\]\((https:\/\/[^\s)]+)\)/g, function (_, label, url) {
         var i = links.length;
-        links.push('<a href="' + url + '" target="_blank" rel="noopener" style="color:#1d3db0;font-weight:600;text-decoration:underline;">' + label + ' <span aria-hidden="true">↗</span></a>');
+        links.push('<a href="' + url + '" target="_blank" rel="noopener" class="chat-link">' + label + ' <span aria-hidden="true">↗</span></a>');
         return '\x00' + i + '\x00';
       });
       // URLs https brutes restantes, ponctuation finale laissée hors du lien
@@ -287,7 +304,7 @@
         var trail = (url.match(/(?:&quot;|&#39;|[.,;:!?»)\]])+$/) || [''])[0];
         if (trail) url = url.slice(0, url.length - trail.length);
         var i = links.length;
-        links.push('<a href="' + url + '" target="_blank" rel="noopener" style="color:#1d3db0;text-decoration:underline;word-break:break-all;">' + url + '</a>');
+        links.push('<a href="' + url + '" target="_blank" rel="noopener" class="chat-link chat-link-url">' + url + '</a>');
         return '\x00' + i + '\x00' + trail;
       });
       // Gras
@@ -336,6 +353,7 @@
       void els.widget.offsetWidth;
       els.container.classList.add('open');
       els.toggle.setAttribute('aria-expanded', 'true');
+      els.toggle.setAttribute('aria-label', "Fermer l'assistant de discussion");
       if (els.badge) els.badge.style.display = 'none';
       if (els.nudge) els.nudge.classList.remove('visible');
       if (els.messages.children.length === 0) addMsg(INITIAL_MSG, 'ai', els);
@@ -345,6 +363,7 @@
     function closeChat(els) {
       els.container.classList.remove('open');
       els.toggle.setAttribute('aria-expanded', 'false');
+      els.toggle.setAttribute('aria-label', "Ouvrir l'assistant de discussion");
       // hidden retire le panneau de l'ordre de tabulation, posé après la
       // transition de fermeture (.25s), sauf réouverture entre-temps
       window.setTimeout(function () {
@@ -376,11 +395,15 @@
       try {
         // Le prompt système est géré côté serveur (_worker.js) : rien d'autre que
         // l'historique de conversation ne transite depuis le navigateur.
+        var ctrl = 'AbortController' in window ? new AbortController() : null;
+        var delai = ctrl && setTimeout(function () { ctrl.abort(); }, 20000);
         var res = await fetch('/api/chat', {
+          signal: ctrl ? ctrl.signal : undefined,
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ contents: history })
         });
+        clearTimeout(delai);
         if (!res.ok) throw new Error('reponse non ok');
         var data = await res.json();
         els.messages.removeChild(loader);
@@ -472,15 +495,24 @@
         }
       });
 
-      // Scroll nudge trigger
-      var nudgeDone = false;
-      window.addEventListener('scroll', function() {
-        if (nudgeDone || !els.nudge) return;
-        if (window.scrollY + window.innerHeight >= document.body.scrollHeight - 200) {
-          nudgeDone = true;
-          els.nudge.classList.add('visible');
-        }
-      });
+      // Bulle d'invite : proposée une fois par session à mi-page, retirée dès
+      // que le pied de page entre à l'écran pour ne pas en couvrir les liens.
+      var nudgeVu = false;
+      try { nudgeVu = sessionStorage.getItem('chat-nudge') === '1'; } catch (_) {}
+      var pied = document.querySelector('footer');
+      if (els.nudge && !nudgeVu) {
+        window.addEventListener('scroll', function () {
+          if (pied && pied.getBoundingClientRect().top < window.innerHeight) {
+            els.nudge.classList.remove('visible');
+            return;
+          }
+          if (!nudgeVu && window.scrollY + window.innerHeight >= document.body.scrollHeight * 0.55) {
+            nudgeVu = true;
+            try { sessionStorage.setItem('chat-nudge', '1'); } catch (_) {}
+            els.nudge.classList.add('visible');
+          }
+        }, { passive: true });
+      }
     }
 
     // ── CONTACT FORM ──
@@ -517,7 +549,7 @@
           var bod  = encodeURIComponent('Nom: '+nom+'\nEmail: '+mail+'\nType: '+type+'\n\n'+msg);
           window.location.href = 'mailto:contact@rochane.fr?subject='+sub+'&body='+bod;
           err.hidden = false;
-          btn.textContent = 'Envoyer →';
+          btn.textContent = 'Envoyer';
           btn.disabled = false;
         }
         // Navigation vers la page de confirmation, uniquement sur succes reel de la
@@ -625,10 +657,25 @@
       });
     }
 
+  // Livre 3D : l'iframe (three.js) n'est chargée qu'à l'approche de l'écran
+  function initLivre() {
+    var cadres = document.querySelectorAll('iframe[data-src]');
+    if (!cadres.length) return;
+    var charger = function (f) { f.src = f.dataset.src; f.removeAttribute('data-src'); };
+    if (!('IntersectionObserver' in window)) { cadres.forEach(charger); return; }
+    var io = new IntersectionObserver(function (entrees) {
+      entrees.forEach(function (e) {
+        if (e.isIntersecting) { io.unobserve(e.target); charger(e.target); }
+      });
+    }, { rootMargin: '300px 0px' });
+    cadres.forEach(function (f) { io.observe(f); });
+  }
+
   function boot() {
     mountChat();
     initNav();
     initTraits();
+    initLivre();
     initFilters();
     init();
     initForm();
