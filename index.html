@@ -591,8 +591,9 @@ setTimeout(function(){if(window.__siteJs)return;document.documentElement.classLi
       <form id="contact-form" action="https://formspree.io/f/xnjgbdpw" method="POST">
         <input type="hidden" name="_subject" value="Nouveau message depuis ia.rochane.fr">
         <input type="hidden" name="_next" value="https://ia.rochane.fr/merci">
-        <div class="form-group"><label for="cf-nom">Nom</label><input type="text" id="cf-nom" name="nom" placeholder="Votre nom" autocomplete="name" required></div>
-        <div class="form-group"><label for="cf-email">Email</label><input type="email" id="cf-email" name="_replyto" placeholder="votre@email.com" autocomplete="email" required></div>
+        <p class="form-req-note"><span class="req" aria-hidden="true">*</span> Champs obligatoires</p>
+        <div class="form-group"><label for="cf-nom">Nom <span class="req" aria-hidden="true">*</span></label><input type="text" id="cf-nom" name="nom" placeholder="Votre nom" autocomplete="name" required></div>
+        <div class="form-group"><label for="cf-email">Email <span class="req" aria-hidden="true">*</span></label><input type="email" id="cf-email" name="_replyto" placeholder="votre@email.com" autocomplete="email" required></div>
         <div class="form-group">
           <label for="cf-type">Type d'intervention</label>
           <select id="cf-type" name="type">
@@ -604,7 +605,7 @@ setTimeout(function(){if(window.__siteJs)return;document.documentElement.classLi
             <option>Autre</option>
           </select>
         </div>
-        <div class="form-group"><label for="cf-message">Message</label><textarea id="cf-message" name="message" placeholder="Décrivez votre projet..." required></textarea></div>
+        <div class="form-group"><label for="cf-message">Message <span class="req" aria-hidden="true">*</span></label><textarea id="cf-message" name="message" placeholder="Décrivez votre projet..." required></textarea></div>
         <button type="submit" class="btn btn-fill btn-block" id="submit-btn">Envoyer</button>
         <div aria-live="polite">
         <div id="form-success" class="form-msg form-msg-ok" hidden>

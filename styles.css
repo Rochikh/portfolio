@@ -1168,6 +1168,10 @@ picture { display: contents; }
 }
 
 .form-msg-err { background: var(--rouge-light); border-color: var(--rouge); color: var(--text); }
+/* Champs obligatoires */
+.req { color: var(--rouge); font-weight: 700; }
+.form-req-note { font-size: var(--fs-small); color: var(--muted); margin-bottom: 1rem; }
+
 /* Erreur de saisie sous le champ (texte fourni par le navigateur) */
 .form-group [aria-invalid="true"] { border-color: var(--rouge); }
 .field-err {
