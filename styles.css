@@ -5,10 +5,10 @@
 
 /* Polices de repli calées sur la chasse des polices de marque : l'échange
    de police au chargement ne déplace plus les lignes. */
-@font-face { font-family: 'Instrument Repli'; src: local('Arial'), local('Liberation Sans'), local('Helvetica'); font-weight: 400; size-adjust: 102.3%; ascent-override: 92%; descent-override: 23%; line-gap-override: 0%; }
-@font-face { font-family: 'Instrument Repli'; src: local('Arial'), local('Liberation Sans'), local('Helvetica'); font-weight: 500; size-adjust: 106.1%; ascent-override: 92%; descent-override: 23%; line-gap-override: 0%; }
-@font-face { font-family: 'Instrument Repli'; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('Helvetica Bold'); font-weight: 600 700; size-adjust: 98.7%; ascent-override: 92%; descent-override: 23%; line-gap-override: 0%; }
-@font-face { font-family: 'Bricolage Repli'; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('Helvetica Bold'); font-weight: 500 800; size-adjust: 103.8%; ascent-override: 93%; descent-override: 27%; line-gap-override: 0%; }
+@font-face { font-family: 'Instrument Repli'; src: local('Arial'), local('Liberation Sans'), local('Helvetica'); font-weight: 400; size-adjust: 102.3%; ascent-override: 88%; descent-override: 22%; line-gap-override: 0%; }
+@font-face { font-family: 'Instrument Repli'; src: local('Arial'), local('Liberation Sans'), local('Helvetica'); font-weight: 500; size-adjust: 106.1%; ascent-override: 88%; descent-override: 22%; line-gap-override: 0%; }
+@font-face { font-family: 'Instrument Repli'; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('Helvetica Bold'); font-weight: 600 700; size-adjust: 98.7%; ascent-override: 88%; descent-override: 22%; line-gap-override: 0%; }
+@font-face { font-family: 'Bricolage Repli'; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('Helvetica Bold'); font-weight: 500 800; size-adjust: 103.8%; ascent-override: 90%; descent-override: 23%; line-gap-override: 0%; }
 
 :root {
   --white: #ffffff;
