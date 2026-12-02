@@ -98,7 +98,7 @@
 <script>
 document.documentElement.classList.add('js');
 /* site.js absent ou bloqué : retour aux replis sans script */
-setTimeout(function(){if(!window.__siteJs)document.documentElement.classList.remove('js');},4000);
+setTimeout(function(){if(window.__siteJs)return;document.documentElement.classList.remove('js');var f=document.querySelector('iframe[data-src]');if(f)f.src=f.getAttribute('data-src');},2000);
 /* Redirections des anciennes ancres du site one-page (liens LinkedIn, favoris) */
 (function(){var m={"#conferences":"/conferences","#formations":"/ateliers-formations",
 "#articles":"/ressources#articles","#infographies":"/ressources#infographies",
@@ -108,7 +108,7 @@ setTimeout(function(){if(!window.__siteJs)document.documentElement.classList.rem
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=16">
+<link rel="stylesheet" href="/styles.css?v=17">
 <script defer src="https://stats.rochane.fr/script.js"
   data-website-id="d6628a3f-0763-436a-9b70-88b17979457c"></script>
 </head>
@@ -140,7 +140,7 @@ setTimeout(function(){if(!window.__siteJs)document.documentElement.classList.rem
 <!-- HERO -->
 <div id="hero">
   <div class="hero-left reveal">
-    <div class="copy-header" aria-label="Ambassadeur IA, francenum.gouv.fr, technopédagogue, Lille, Bruxelles, international">
+    <div class="copy-header">
       <div class="copy-field"><span class="cf-k">Nom</span><span class="cf-v">Kherbouche Rochane</span></div>
       <div class="copy-field"><span class="cf-k">Matière</span><span class="cf-v">IA &amp; formation</span></div>
       <div class="copy-field"><span class="cf-k">Mention</span><span class="cf-v">Ambassadeur IA · francenum.gouv.fr</span></div>
@@ -184,19 +184,19 @@ setTimeout(function(){if(!window.__siteJs)document.documentElement.classList.rem
 
     <div class="stats-card">
       <div class="stat-item">
-        <div class="stat-num" data-count-to="40">40</div>
+        <div class="stat-num">40</div>
         <div class="stat-label">Inter&shy;ventions</div>
       </div>
       <div class="stat-item">
-        <div class="stat-num" data-count-to="8">8</div>
+        <div class="stat-num">8</div>
         <div class="stat-label">Pays</div>
       </div>
       <div class="stat-item">
-        <div class="stat-num" data-count-to="1200" data-suffix="+">1 200+</div>
+        <div class="stat-num">1 200+</div>
         <div class="stat-label">Membres commu&shy;nauté</div>
       </div>
       <div class="stat-item">
-        <div class="stat-num" data-count-to="20" data-suffix="+">20+</div>
+        <div class="stat-num">20+</div>
         <div class="stat-label">Outils &amp; ressources</div>
       </div>
     </div>
@@ -272,7 +272,7 @@ setTimeout(function(){if(!window.__siteJs)document.documentElement.classList.rem
     <div class="book-grid reveal">
       <div class="book-visual">
         <div class="book3d-frame">
-          <iframe data-src="/livre3d.html" title="Couverture 3D du livre, à faire tourner" allowfullscreen></iframe>
+          <iframe data-src="/livre3d.html" tabindex="-1" title="Couverture 3D du livre, à faire tourner" allowfullscreen></iframe>
           <noscript><iframe src="/livre3d.html" title="Couverture 3D du livre, à faire tourner" loading="lazy" allowfullscreen></iframe></noscript>
           <div class="book3d-hint">Glisser pour tourner · molette pour zoomer</div>
         </div>
@@ -602,7 +602,7 @@ setTimeout(function(){if(!window.__siteJs)document.documentElement.classList.rem
         <div id="form-success" class="form-msg form-msg-ok" hidden>
           Message envoyé. Rochane reviendra vers vous rapidement.
         </div>
-        <div id="form-error" class="form-msg form-msg-err" role="alert" hidden>
+        <div id="form-error" class="form-msg form-msg-err" role="alert" tabindex="-1" hidden>
           Une erreur s'est produite. <a href="mailto:contact@rochane.fr">Contactez directement par email</a>
         </div>
         </div>
@@ -629,7 +629,7 @@ setTimeout(function(){if(!window.__siteJs)document.documentElement.classList.rem
   </nav>
 </footer>
 
-<script src="/site.js?v=15" defer></script>
+<script src="/site.js?v=16" defer></script>
 
 </body>
 </html>

@@ -56,11 +56,11 @@
 </script>
 <script>document.documentElement.classList.add('js');
 /* site.js absent ou bloqué : retour aux replis sans script */
-setTimeout(function(){if(!window.__siteJs)document.documentElement.classList.remove('js');},4000);</script>
+setTimeout(function(){if(window.__siteJs)return;document.documentElement.classList.remove('js');var f=document.querySelector('iframe[data-src]');if(f)f.src=f.getAttribute('data-src');},2000);</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=16">
+<link rel="stylesheet" href="/styles.css?v=17">
 <style>
 /* Page veille : styles propres, préfixés vl-, sur les jetons de la charte « copie corrigée ». */
 .vl-wrap { max-width: 1200px; margin: 0 auto; padding: 0 3rem; }
@@ -168,7 +168,7 @@ setTimeout(function(){if(!window.__siteJs)document.documentElement.classList.rem
 <!-- EN-TÊTE DE PAGE -->
 <div class="page-hero">
   <div class="reveal">
-    <div class="copy-header" aria-label="Veille IA et éducation, mi-août à mi-octobre 2026">
+    <div class="copy-header">
       <div class="copy-field"><span class="cf-k">Nom</span><span class="cf-v">Kherbouche Rochane</span></div>
       <div class="copy-field"><span class="cf-k">Matière</span><span class="cf-v">Veille IA et éducation</span></div>
       <div class="copy-field"><span class="cf-k">Période</span><span class="cf-v">mi-août → mi-octobre 2026</span></div>
@@ -385,7 +385,7 @@ setTimeout(function(){if(!window.__siteJs)document.documentElement.classList.rem
   });
 })();
 </script>
-<script src="/site.js?v=15" defer></script>
+<script src="/site.js?v=16" defer></script>
 
 </body>
 </html>
