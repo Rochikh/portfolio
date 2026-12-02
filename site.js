@@ -1,6 +1,6 @@
 /* ═══════════════════════════════════════════════════════════
    Rochane Kherbouche · ia.rochane.fr
-   Scripts partagés : navigation, apparitions, compteurs,
+   Scripts partagés : navigation, trait du correcteur,
    assistant conversationnel, formulaire de contact.
    ═══════════════════════════════════════════════════════════ */
 (function () {
@@ -17,7 +17,7 @@
     <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 5.94 2 10.8c0 2.1.84 4.03 2.24 5.55-.18 1.4-.77 2.65-1.55 3.6-.16.2-.02.5.23.48 1.93-.18 3.6-.86 4.9-1.66 1.27.46 2.67.73 4.18.73 5.52 0 10-3.94 10-8.8S17.52 2 12 2zM7.5 12.1a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6zm4.5 0a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6zm4.5 0a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6z"/></svg> Une question ? Je suis là !
     <button class="chat-nudge-close" id="chat-nudge-close" aria-label="Masquer ce message">✕</button>
   </div>
-  <div id="chat-widget" class="chat-widget" hidden>
+  <div id="chat-widget" class="chat-widget" role="dialog" aria-label="Assistant de discussion" hidden>
     <div class="chat-header">
       <div class="chat-header-top">
         <div class="chat-header-title">Une question ?</div>
@@ -43,7 +43,7 @@
   // NAV SCROLL
   window.addEventListener('scroll', () => {
     document.getElementById('main-nav').classList.toggle('scrolled', window.scrollY > 10);
-  });
+  }, { passive: true });
 
   // MENU MOBILE
   const navEl = document.getElementById('main-nav');
@@ -54,69 +54,188 @@
       burger.setAttribute('aria-expanded', open);
       burger.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
     });
-    navEl.querySelectorAll('.nav-links a').forEach(a => {
-      a.addEventListener('click', () => {
-        navEl.classList.remove('menu-open');
-        burger.setAttribute('aria-expanded', 'false');
+    const fermer = () => {
+      navEl.classList.remove('menu-open');
+      burger.setAttribute('aria-expanded', 'false');
+      burger.setAttribute('aria-label', 'Ouvrir le menu');
+    };
+    navEl.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', fermer));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && navEl.classList.contains('menu-open')) { fermer(); burger.focus(); }
+    });
+  }
+  }
+
+  // ── TRAIT DU CORRECTEUR ──
+  // Seul accent animé du site. Les tracés SVG sont posés ici, à la taille
+  // réelle de leur cible ; GSAP (CDN) les dessine à l'entrée dans l'écran.
+  // Mouvement réduit, GSAP absent ou bloqué : les traits restent affichés.
+  var GSAP_URL = 'https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js';
+  var SVG_NS = 'http://www.w3.org/2000/svg';
+
+  function initTraits() {
+    var reduit = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var anime = !reduit && 'IntersectionObserver' in window;
+    var marques = [];   // { cible, type, svgs, trace }
+    var r = function (n) { return Math.round(n * 10) / 10; };
+
+    function svg(cls, w, h, chemins) {
+      var s = document.createElementNS(SVG_NS, 'svg');
+      s.setAttribute('class', 'trait ' + cls);
+      s.setAttribute('viewBox', '0 0 ' + r(w) + ' ' + r(h));
+      s.setAttribute('aria-hidden', 'true');
+      s.setAttribute('focusable', 'false');
+      chemins.forEach(function (d) {
+        var p = document.createElementNS(SVG_NS, 'path');
+        p.setAttribute('d', d);
+        p.setAttribute('pathLength', '1');
+        s.appendChild(p);
       });
-    });
-  }
-  }
+      return s;
+    }
 
-  function initReveal() {
-  // REVEAL : le contenu est visible par défaut. Seuls les éléments situés
-  // sous l'écran reçoivent l'état masqué, levé à leur entrée dans le viewport.
-  const reveals = document.querySelectorAll('.reveal');
-  if (!('IntersectionObserver' in window)) return;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const show = el => el.classList.remove('reveal-wait');
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((e, i) => {
-      if (e.isIntersecting) {
-        io.unobserve(e.target);
-        setTimeout(() => show(e.target), i * 55);
-      }
-    });
-  }, { threshold: 0.08 });
-  reveals.forEach(el => {
-    if (el.getBoundingClientRect().top < window.innerHeight) return;
-    el.classList.add('reveal-wait', 'reveal-anim');
-    io.observe(el);
-  });
-  window.addEventListener('beforeprint', () => reveals.forEach(show));
-  }
+    // Double soulignement : un tracé par ligne de texte de la cible
+    function souligner(m) {
+      var hote = m.cible.closest('h1, h2') || m.cible.parentNode;
+      hote.classList.add('trait-host');
+      var base = hote.getBoundingClientRect();
+      var corps = parseFloat(getComputedStyle(m.cible).fontSize);
+      Array.prototype.forEach.call(m.cible.getClientRects(), function (l) {
+        var w = l.width, h = Math.max(9, corps * 0.2);
+        var s = svg('trait-souligne', w, h, [
+          'M2 ' + r(h * 0.3) + ' C ' + r(w * 0.25) + ' ' + r(h * 0.1) + ', ' + r(w * 0.6) + ' ' + r(h * 0.48) + ', ' + r(w - 2) + ' ' + r(h * 0.22),
+          'M5 ' + r(h * 0.82) + ' C ' + r(w * 0.3) + ' ' + r(h * 0.62) + ', ' + r(w * 0.7) + ' ' + r(h * 0.96) + ', ' + r(w - 6) + ' ' + r(h * 0.72)
+        ]);
+        s.style.left = r(l.left - base.left) + 'px';
+        s.style.top = r(l.bottom - base.top - corps * 0.1) + 'px';
+        s.style.width = r(w) + 'px';
+        s.style.height = r(h) + 'px';
+        hote.appendChild(s);
+        m.svgs.push(s);
+      });
+    }
 
-  function initCounters() {
-  // COUNTER — la valeur finale est écrite en dur dans le HTML (visible sans JS
-  // et pour les crawlers). Au premier passage dans le viewport, remise à 0 puis
-  // animation jusqu'à data-count-to. En prefers-reduced-motion, on ne touche
-  // à rien : la valeur du HTML reste affichée.
-  let done = false;
-  const counters = document.querySelectorAll('.stat-num[data-count-to]');
-  const statsEl = document.querySelector('.stats-card');
-  if (statsEl && counters.length) {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    new IntersectionObserver(([e], io) => {
-      if (e.isIntersecting && !done) {
-        done = true;
-        io.disconnect();
-        counters.forEach(el => {
-          const target = +el.dataset.countTo;
-          const suffix = el.dataset.suffix || '';
-          el.textContent = '0';
-          const start = performance.now();
-          const dur = 1100;
-          function tick(now) {
-            const p = Math.min((now - start) / dur, 1);
-            const eased = 1 - Math.pow(1 - p, 3);
-            el.textContent = Math.round(eased * target).toLocaleString('fr-FR') + (p === 1 ? suffix : '');
-            if (p < 1) requestAnimationFrame(tick);
-          }
-          requestAnimationFrame(tick);
+    // Tiret de marge : il croise la ligne rouge à hauteur du titre
+    function cocher(m) {
+      m.cible.classList.add('trait-host');
+      var s = svg('trait-marge', 28, 8, []);
+      m.cible.appendChild(s);
+      var b = s.getBoundingClientRect(), w = b.width, h = b.height;
+      s.setAttribute('viewBox', '0 0 ' + r(w) + ' ' + r(h));
+      var p = document.createElementNS(SVG_NS, 'path');
+      p.setAttribute('d', 'M1.5 ' + r(h - 1.5) + ' C ' + r(w * 0.3) + ' ' + r(h * 0.3) + ', ' + r(w * 0.62) + ' ' + r(h * 0.75) + ', ' + r(w - 1.5) + ' 1.5');
+      p.setAttribute('pathLength', '1');
+      s.appendChild(p);
+      m.svgs.push(s);
+    }
+
+    // Note entourée : la boucle du correcteur autour d'un chiffre
+    function entourer(m) {
+      m.cible.classList.add('trait-host');
+      var b = m.cible.getBoundingClientRect(), w = b.width, h = b.height;
+      var s = svg('trait-note', w, h, [
+        'M' + r(w * 0.2) + ' ' + r(h * 0.2) +
+        ' C ' + r(w * 0.45) + ' ' + r(h * 0.02) + ', ' + r(w * 0.97) + ' ' + r(h * 0.06) + ', ' + r(w * 0.975) + ' ' + r(h * 0.5) +
+        ' C ' + r(w * 0.97) + ' ' + r(h * 0.97) + ', ' + r(w * 0.4) + ' ' + r(h * 0.99) + ', ' + r(w * 0.12) + ' ' + r(h * 0.84) +
+        ' C ' + r(w * -0.02) + ' ' + r(h * 0.7) + ', ' + r(w * 0.01) + ' ' + r(h * 0.26) + ', ' + r(w * 0.2) + ' ' + r(h * 0.13) +
+        ' C ' + r(w * 0.3) + ' ' + r(h * 0.05) + ', ' + r(w * 0.42) + ' ' + r(h * 0.03) + ', ' + r(w * 0.54) + ' ' + r(h * 0.05)
+      ]);
+      m.cible.appendChild(s);
+      m.svgs.push(s);
+    }
+
+    var POSE = { souligne: souligner, marge: cocher, note: entourer };
+
+    function poser(m) {
+      m.svgs.forEach(function (s) { s.remove(); });
+      m.svgs = [];
+      POSE[m.type](m);
+      if (anime && !m.trace) m.svgs.forEach(function (s) { s.classList.add('trait-attente'); });
+    }
+
+    function recenser(selecteur, type) {
+      document.querySelectorAll(selecteur).forEach(function (cible) {
+        marques.push({ cible: cible, type: type, svgs: [], trace: false });
+      });
+    }
+    recenser('.hero-title em, .page-title em', 'souligne');
+    recenser('.section-title, .article-prose h2', 'marge');
+    recenser('.comm-num', 'note');
+    if (!marques.length) return;
+
+    function toutPoser() { marques.forEach(poser); }
+    function toutMontrer() {
+      marques.forEach(function (m) {
+        m.trace = true;
+        m.svgs.forEach(function (s) { s.classList.remove('trait-attente'); });
+      });
+    }
+
+    function tracer(m) {
+      if (m.trace) return;
+      m.trace = true;
+      var chemins = [];
+      m.svgs.forEach(function (s) {
+        s.classList.remove('trait-attente');
+        Array.prototype.push.apply(chemins, s.querySelectorAll('path'));
+      });
+      window.gsap.fromTo(chemins,
+        { strokeDasharray: 1, strokeDashoffset: 1 },
+        {
+          strokeDashoffset: 0,
+          duration: m.type === 'marge' ? 0.45 : 0.9,
+          delay: m.type === 'souligne' ? 0.25 : 0,
+          stagger: 0.16,
+          ease: 'power3.out',
+          clearProps: 'strokeDasharray,strokeDashoffset'
         });
-      }
-    }, { threshold: 0.6 }).observe(statsEl);
-  }
+    }
+
+    function animer() {
+      var io = new IntersectionObserver(function (entrees) {
+        entrees.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          io.unobserve(e.target);
+          marques.forEach(function (m) { if (m.cible === e.target) tracer(m); });
+        });
+      }, { threshold: 0.6 });
+      marques.forEach(function (m) { io.observe(m.cible); });
+    }
+
+    function demarrer() {
+      toutPoser();
+      if (!anime) return;
+      var garde = setTimeout(toutMontrer, 3000);
+      var s = document.createElement('script');
+      s.src = GSAP_URL;
+      s.async = true;
+      s.crossOrigin = 'anonymous';
+      s.onload = function () {
+        clearTimeout(garde);
+        if (window.gsap) animer(); else toutMontrer();
+      };
+      s.onerror = function () { clearTimeout(garde); toutMontrer(); };
+      document.head.appendChild(s);
+    }
+
+    // Les mesures attendent les polices : la largeur d'une ligne en dépend
+    if (document.fonts && document.fonts.ready) {
+      var parti = false;
+      var go = function () { if (!parti) { parti = true; demarrer(); } };
+      document.fonts.ready.then(go);
+      setTimeout(go, 1200);
+    } else {
+      demarrer();
+    }
+
+    var largeur = window.innerWidth, minuteur;
+    window.addEventListener('resize', function () {
+      if (window.innerWidth === largeur) return;
+      largeur = window.innerWidth;
+      clearTimeout(minuteur);
+      minuteur = setTimeout(toutPoser, 150);
+    });
+    window.addEventListener('beforeprint', toutMontrer);
   }
 
     // ── CHAT ──
@@ -383,8 +502,8 @@
             headers: { 'Accept': 'application/json' }
           });
           if (r.ok) {
-            ok.style.display = 'block';
-            err.style.display = 'none';
+            ok.hidden = false;
+            err.hidden = true;
             form.reset();
             btn.textContent = 'Envoyé ✓';
             envoye = true;
@@ -397,7 +516,7 @@
           var sub  = encodeURIComponent('Contact depuis ia.rochane.fr');
           var bod  = encodeURIComponent('Nom: '+nom+'\nEmail: '+mail+'\nType: '+type+'\n\n'+msg);
           window.location.href = 'mailto:contact@rochane.fr?subject='+sub+'&body='+bod;
-          err.style.display = 'block';
+          err.hidden = false;
           btn.textContent = 'Envoyer →';
           btn.disabled = false;
         }
@@ -509,8 +628,7 @@
   function boot() {
     mountChat();
     initNav();
-    initReveal();
-    initCounters();
+    initTraits();
     initFilters();
     init();
     initForm();
