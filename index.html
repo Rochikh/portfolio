@@ -97,6 +97,8 @@
 </script>
 <script>
 document.documentElement.classList.add('js');
+/* site.js absent ou bloqué : retour aux replis sans script */
+setTimeout(function(){if(!window.__siteJs)document.documentElement.classList.remove('js');},4000);
 /* Redirections des anciennes ancres du site one-page (liens LinkedIn, favoris) */
 (function(){var m={"#conferences":"/conferences","#formations":"/ateliers-formations",
 "#articles":"/ressources#articles","#infographies":"/ressources#infographies",
@@ -106,7 +108,7 @@ document.documentElement.classList.add('js');
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=15">
+<link rel="stylesheet" href="/styles.css?v=16">
 <script defer src="https://stats.rochane.fr/script.js"
   data-website-id="d6628a3f-0763-436a-9b70-88b17979457c"></script>
 </head>
@@ -116,7 +118,7 @@ document.documentElement.classList.add('js');
 <a class="skip-link" href="#main">Aller au contenu</a>
 
 <!-- NAV -->
-<nav id="main-nav">
+<nav id="main-nav" aria-label="Navigation principale">
   <a class="nav-logo" href="/">Rochane Kherbouche<span></span></a>
   <button class="nav-burger" id="nav-burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-menu">
     <span></span><span></span><span></span>
@@ -270,7 +272,8 @@ document.documentElement.classList.add('js');
     <div class="book-grid reveal">
       <div class="book-visual">
         <div class="book3d-frame">
-          <iframe src="/livre3d.html" title="Couverture 3D du livre, à faire tourner" loading="lazy" allowfullscreen></iframe>
+          <iframe data-src="/livre3d.html" title="Couverture 3D du livre, à faire tourner" allowfullscreen></iframe>
+          <noscript><iframe src="/livre3d.html" title="Couverture 3D du livre, à faire tourner" loading="lazy" allowfullscreen></iframe></noscript>
           <div class="book3d-hint">Glisser pour tourner · molette pour zoomer</div>
         </div>
         <figure class="book-polaroid">
@@ -596,7 +599,7 @@ document.documentElement.classList.add('js');
         <div class="form-group"><label for="cf-message">Message</label><textarea id="cf-message" name="message" placeholder="Décrivez votre projet..." required></textarea></div>
         <button type="submit" class="btn btn-fill btn-block" id="submit-btn">Envoyer</button>
         <div aria-live="polite">
-        <div id="form-success" class="form-msg form-msg-ok" role="status" hidden>
+        <div id="form-success" class="form-msg form-msg-ok" hidden>
           Message envoyé. Rochane reviendra vers vous rapidement.
         </div>
         <div id="form-error" class="form-msg form-msg-err" role="alert" hidden>
@@ -626,7 +629,7 @@ document.documentElement.classList.add('js');
   </nav>
 </footer>
 
-<script src="/site.js?v=14" defer></script>
+<script src="/site.js?v=15" defer></script>
 
 </body>
 </html>

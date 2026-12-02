@@ -70,11 +70,13 @@
   ]
 }
 </script>
-<script>document.documentElement.classList.add('js');</script>
+<script>document.documentElement.classList.add('js');
+/* site.js absent ou bloqué : retour aux replis sans script */
+setTimeout(function(){if(!window.__siteJs)document.documentElement.classList.remove('js');},4000);</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=15">
+<link rel="stylesheet" href="/styles.css?v=16">
 <script defer src="https://stats.rochane.fr/script.js"
   data-website-id="d6628a3f-0763-436a-9b70-88b17979457c"></script>
 </head>
@@ -84,7 +86,7 @@
 <a class="skip-link" href="#main">Aller au contenu</a>
 
 <!-- NAV -->
-<nav id="main-nav">
+<nav id="main-nav" aria-label="Navigation principale">
   <a class="nav-logo" href="/">Rochane Kherbouche<span></span></a>
   <button class="nav-burger" id="nav-burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-menu">
     <span></span><span></span><span></span>
@@ -147,7 +149,7 @@
 <div class="section-wrap bg-off cta-band">
   <div class="section-inner reveal">
     <h2 class="section-title">Ce sujet vous parle ?</h2>
-    <p class="section-sub" style="margin-left:auto;margin-right:auto;">Ce texte prolonge le livre « Évaluer en formation à l'ère de l'IA générative ». Pour une conférence ou un atelier sur l'évaluation, parlons de votre contexte.</p>
+    <p class="section-sub">Ce texte prolonge le livre « Évaluer en formation à l'ère de l'IA générative ». Pour une conférence ou un atelier sur l'évaluation, parlons de votre contexte.</p>
     <div class="cta-actions">
       <a href="https://cal.com/rochane/echange-avec-rochane" target="_blank" rel="noopener" class="btn btn-fill">Échanger sur votre projet →</a>
       <a href="mailto:contact@rochane.fr" class="btn btn-outline">Écrire à contact@rochane.fr</a>
@@ -173,7 +175,7 @@
   </nav>
 </footer>
 
-<script src="/site.js?v=14" defer></script>
+<script src="/site.js?v=15" defer></script>
 
 </body>
 </html>
