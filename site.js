@@ -495,6 +495,11 @@
         }
       });
 
+      // Un clic hors du panneau le referme
+      document.addEventListener('click', function (e) {
+        if (els.container.classList.contains('open') && !els.container.contains(e.target)) closeChat(els);
+      });
+
       // Bulle d'invite : proposée une fois par session à mi-page, retirée dès
       // que le pied de page entre à l'écran pour ne pas en couvrir les liens.
       var nudgeVu = false;
@@ -511,7 +516,9 @@
       }, { passive: true });
       if (els.nudge && !nudgeVu) {
         window.addEventListener('scroll', function () {
-          if (pied && pied.getBoundingClientRect().top < window.innerHeight) {
+          var contact = document.getElementById('contact');
+          if ((pied && pied.getBoundingClientRect().top < window.innerHeight) ||
+              (contact && contact.getBoundingClientRect().top < window.innerHeight)) {
             els.nudge.classList.remove('visible');
             return;
           }
@@ -528,6 +535,38 @@
     function initForm() {
       var form = document.getElementById('contact-form');
       if (!form) return;
+      // Erreur de saisie affichée sous le champ, reliée par aria-describedby.
+      // Le texte est celui du navigateur (validationMessage), dans sa langue.
+      form.setAttribute('novalidate', '');
+      var champs = form.querySelectorAll('input:not([type="hidden"]), textarea, select');
+      function marquer(c) {
+        var id = c.id + '-err', p = document.getElementById(id);
+        if (c.validity.valid) {
+          if (p) p.remove();
+          c.removeAttribute('aria-invalid');
+          c.removeAttribute('aria-describedby');
+          return true;
+        }
+        if (!p) {
+          p = document.createElement('p');
+          p.id = id;
+          p.className = 'field-err';
+          c.insertAdjacentElement('afterend', p);
+        }
+        p.textContent = c.validationMessage;
+        c.setAttribute('aria-invalid', 'true');
+        c.setAttribute('aria-describedby', id);
+        return false;
+      }
+      champs.forEach(function (c) {
+        if (!c.id) return;
+        c.addEventListener('input', function () { if (c.hasAttribute('aria-invalid')) marquer(c); });
+      });
+      form.addEventListener('submit', function (e) {
+        var premier = null;
+        champs.forEach(function (c) { if (c.id && !marquer(c) && !premier) premier = c; });
+        if (premier) { e.preventDefault(); e.stopImmediatePropagation(); premier.focus(); }
+      });
       form.addEventListener('submit', async function(e) {
         e.preventDefault();
         var btn = document.getElementById('submit-btn');
@@ -685,6 +724,12 @@
       });
     }, { rootMargin: '300px 0px' });
     cadres.forEach(function (f) { io.observe(f); });
+    // Navigation clavier : le cadre est chargé avant que le focus ne l'atteigne
+    document.addEventListener('keydown', function surTab(e) {
+      if (e.key !== 'Tab') return;
+      document.removeEventListener('keydown', surTab);
+      document.querySelectorAll('iframe[data-src]').forEach(charger);
+    });
   }
 
   function boot() {

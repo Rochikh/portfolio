@@ -197,7 +197,7 @@ sup { font-size: var(--fs-meta); line-height: 0; }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 clamp(1.5rem, 3vw, 3rem);
+  padding: 0 clamp(1rem, 3vw, 3rem);
   background: rgba(253,253,251,0.92);
   backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--line);
@@ -229,7 +229,7 @@ nav.scrolled { box-shadow: var(--shadow-1); }
 .nav-links {
   display: flex;
   list-style: none;
-  gap: clamp(0.85rem, 1.5vw, 1.6rem);
+  gap: clamp(0.6rem, 1.5vw, 1.6rem);
   align-items: center;
 }
 
@@ -522,7 +522,7 @@ picture { display: contents; }
 /* STATS CARD : grille d'évaluation sur papier réglé */
 .stats-card {
   background: var(--white);
-  background-image: linear-gradient(to bottom, var(--seyes-bold) 1px, transparent 1px);
+  background-image: linear-gradient(to bottom, var(--seyes-fine) 1px, transparent 1px);
   background-size: 100% 0.5rem;
   border: 1px solid var(--line2);
   border-radius: var(--radius);
@@ -1160,6 +1160,15 @@ picture { display: contents; }
 }
 
 .form-msg-err { background: var(--rouge-light); border-color: var(--rouge); color: var(--text); }
+/* Erreur de saisie sous le champ (texte fourni par le navigateur) */
+.form-group [aria-invalid="true"] { border-color: var(--rouge); }
+.field-err {
+  margin-top: 0.35rem;
+  font-size: var(--fs-small);
+  font-weight: 600;
+  color: var(--rouge);
+}
+
 .form-msg-err a { color: var(--text); font-weight: 700; }
 .form-msg:focus-visible { outline-offset: 3px; }
 
@@ -1646,7 +1655,7 @@ footer a:hover { color: var(--accent); }
   display: flex;
   gap: 0.8rem 2.5rem;
   flex-wrap: wrap;
-  justify-content: center;
+  justify-content: flex-start;
   margin-top: 2.4rem;
 }
 
@@ -1664,7 +1673,7 @@ footer a:hover { color: var(--accent); }
 
 .press-link:hover { color: var(--accent); }
 
-.home-more { text-align: center; margin-top: 2.2rem; }
+.home-more { text-align: left; margin-top: 2.2rem; }
 
 .ressel-grid {
   display: grid;
@@ -1939,5 +1948,5 @@ footer a:hover { color: var(--accent); }
 @media print {
   #main-nav { position: static; }
   .chat-container, .nav-burger, .skip-link, .trait { display: none !important; }
-  .btn-fill { background: none; color: var(--text); border: 1.5px solid var(--text); }
+  .btn-fill, .podcast-play-btn { background: none; color: var(--text); border: 1.5px solid var(--text); }
 }
