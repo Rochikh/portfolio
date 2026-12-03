@@ -95,11 +95,13 @@
   ]
 }
 </script>
-<script>document.documentElement.classList.add('js');</script>
+<script>document.documentElement.classList.add('js');
+/* site.js absent ou bloqué : retour aux replis sans script */
+setTimeout(function(){if(window.__siteJs)return;document.documentElement.classList.remove('js');var f=document.querySelector('iframe[data-src]');if(f){f.src=f.getAttribute('data-src');f.removeAttribute('tabindex');}},2000);</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=13">
+<link rel="stylesheet" href="/styles.css?v=22">
 <script defer src="https://stats.rochane.fr/script.js"
   data-website-id="d6628a3f-0763-436a-9b70-88b17979457c"></script>
 </head>
@@ -107,7 +109,7 @@
 
 <a class="skip-link" href="#main">Aller au contenu</a>
 
-<nav id="main-nav">
+<nav id="main-nav" aria-label="Navigation principale">
   <a class="nav-logo" href="/">Rochane Kherbouche<span></span></a>
   <button class="nav-burger" id="nav-burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-menu">
     <span></span><span></span><span></span>
@@ -118,6 +120,7 @@
     <li><a href="/accompagnement" aria-current="page">Accompagnement</a></li>
     <li><a href="/evaluer-ia">Évaluer avec l'IA</a></li>
     <li><a href="/ressources">Ressources</a></li>
+    <li><a href="/financement">Financement</a></li>
     <li><a href="/#livre">Livre</a></li>
     <li><a href="/#contact">Contact</a></li>
     <li><a href="https://cal.com/rochane/echange-avec-rochane" target="_blank" rel="noopener" class="nav-cta">Échanger sur votre projet</a></li>
@@ -129,7 +132,7 @@
 <!-- EN-TÊTE DE PAGE -->
 <div class="page-hero">
   <div class="reveal">
-    <div class="copy-header" aria-label="Accompagnement des organisations, du diagnostic au suivi">
+    <div class="copy-header">
       <div class="copy-field"><span class="cf-k">Matière</span><span class="cf-v">Accompagnement</span></div>
       <div class="copy-field"><span class="cf-k">Cadre</span><span class="cf-v">Diagnostic · Conception · Animation · Suivi</span></div>
       <div class="copy-field"><span class="cf-k">Périmètre</span><span class="cf-v">France · Belgique · International</span></div>
@@ -144,7 +147,8 @@
       <a href="https://cal.com/rochane/echange-avec-rochane" target="_blank" rel="noopener" class="btn btn-fill">Échanger sur votre projet →</a>
       <a href="#cadre" class="btn btn-outline">Voir la démarche</a>
     </div>
-    <p class="hero-note">Un créneau de 30 minutes ou 1 heure, à votre convenance.</p>
+    <p class="hero-note hero-faits">Un créneau de 30 minutes ou 1 heure, à votre convenance. Tarifs établis au cas par cas selon le contexte.</p>
+    <p class="hero-note hero-faits">Cette intervention peut être conventionnée par un organisme de formation certifié Qualiopi. <a href="/financement">Voir les financements possibles</a>.</p>
   </div>
 </div>
 
@@ -152,7 +156,6 @@
 <div class="section-wrap bg-off" id="cadre">
   <div class="section-inner">
     <div class="reveal">
-      <p class="section-tag">Méthode</p>
       <h2 class="section-title">Quatre temps,<br>un seul fil</h2>
       <p class="section-sub">La même démarche que pour chacune de mes interventions, déployée à l'échelle de votre organisation.</p>
     </div>
@@ -186,7 +189,6 @@
 <div class="section-wrap">
   <div class="section-inner">
     <div class="reveal">
-      <p class="section-tag">Périmètre</p>
       <h2 class="section-title">Ce que l'accompagnement<br>peut couvrir</h2>
     </div>
     <ul class="page-list reveal">
@@ -202,25 +204,24 @@
 <div class="section-wrap bg-off">
   <div class="section-inner">
     <div class="reveal">
-      <p class="section-tag">Outils</p>
       <h2 class="section-title">Des outils pour objectiver</h2>
       <p class="section-sub">L'accompagnement s'appuie sur des outils que j'ai développés et que vos équipes gardent ensuite.</p>
     </div>
     <div class="projects-grid">
         <a href="https://ia-cr.rochane.fr/" target="_blank" rel="noopener" class="proj-card reveal">
-      <div class="proj-visual c4">
+      <div class="proj-visual">
         <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="72" height="72" fill="none">
           <!-- Arc de jauge -->
-          <path d="M16 54 A24 24 0 0 1 64 54" stroke="#1d3db0" stroke-width="7" stroke-linecap="round" opacity="0.14"/>
+          <path d="M16 54 A24 24 0 0 1 64 54" stroke="var(--accent)" stroke-width="7" stroke-linecap="round" opacity="0.14"/>
           <!-- Graduations -->
-          <circle cx="22.5" cy="54" r="1.7" fill="#1d3db0" opacity="0.3"/>
-          <circle cx="27.6" cy="41.6" r="1.7" fill="#1d3db0" opacity="0.3"/>
-          <circle cx="40" cy="36.5" r="1.7" fill="#1d3db0" opacity="0.3"/>
-          <circle cx="52.4" cy="41.6" r="1.7" fill="#1d3db0" opacity="0.3"/>
-          <circle cx="57.5" cy="54" r="1.7" fill="#1d3db0" opacity="0.3"/>
+          <circle cx="22.5" cy="54" r="1.7" fill="var(--accent)" opacity="0.3"/>
+          <circle cx="27.6" cy="41.6" r="1.7" fill="var(--accent)" opacity="0.3"/>
+          <circle cx="40" cy="36.5" r="1.7" fill="var(--accent)" opacity="0.3"/>
+          <circle cx="52.4" cy="41.6" r="1.7" fill="var(--accent)" opacity="0.3"/>
+          <circle cx="57.5" cy="54" r="1.7" fill="var(--accent)" opacity="0.3"/>
           <!-- Aiguille -->
-          <path d="M40 54 L47.5 41" stroke="#1d3db0" stroke-width="3.5" stroke-linecap="round" opacity="0.5"/>
-          <circle cx="40" cy="54" r="4" fill="#1d3db0" opacity="0.5"/>
+          <path d="M40 54 L47.5 41" stroke="var(--accent)" stroke-width="3.5" stroke-linecap="round" opacity="0.5"/>
+          <circle cx="40" cy="54" r="4" fill="var(--accent)" opacity="0.5"/>
         </svg>
       </div>
       <div class="proj-body">
@@ -232,22 +233,22 @@
     
     </a>
         <a href="https://ia-generateurtransparence.rochane.fr/" target="_blank" rel="noopener" class="proj-card reveal">
-      <div class="proj-visual" style="background: #eef1f6; display:flex; align-items:center; justify-content:center;">
+      <div class="proj-visual">
         <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="72" height="72" fill="none">
           <!-- Jauge fond -->
-          <path d="M16 52 A26 26 0 0 1 64 52" stroke="#e0e8f0" stroke-width="7" stroke-linecap="round" fill="none"/>
+          <path d="M16 52 A26 26 0 0 1 64 52" stroke="var(--seyes-bold)" stroke-width="7" stroke-linecap="round" fill="none"/>
           <!-- Jauge remplie à ~60% -->
-          <path d="M16 52 A26 26 0 0 1 49 28" stroke="#1d3db0" stroke-width="7" stroke-linecap="round" fill="none" opacity="0.85"/>
+          <path d="M16 52 A26 26 0 0 1 49 28" stroke="var(--accent)" stroke-width="7" stroke-linecap="round" fill="none" opacity="0.85"/>
           <!-- Aiguille -->
-          <line x1="40" y1="52" x2="50" y2="29" stroke="#1d3db0" stroke-width="2.5" stroke-linecap="round"/>
-          <circle cx="40" cy="52" r="3.5" fill="#1d3db0"/>
+          <line x1="40" y1="52" x2="50" y2="29" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="40" cy="52" r="3.5" fill="var(--accent)"/>
           <!-- Étiquettes extrémités -->
-          <text x="13" y="63" font-size="7" fill="#1d3db0" opacity="0.6" font-family="sans-serif">Min</text>
-          <text x="59" y="63" font-size="7" fill="#1d3db0" opacity="0.6" font-family="sans-serif">Max</text>
+          <text x="3" y="74" font-size="13.5" fill="var(--accent)" opacity="0.85" font-family="sans-serif">Min</text>
+          <text x="77" y="74" text-anchor="end" font-size="13.5" fill="var(--accent)" opacity="0.85" font-family="sans-serif">Max</text>
           <!-- Petits tirets de graduation -->
-          <line x1="40" y1="27" x2="40" y2="22" stroke="#1d3db0" stroke-width="1.5" stroke-linecap="round" opacity="0.4"/>
-          <line x1="22" y1="36" x2="18" y2="33" stroke="#1d3db0" stroke-width="1.5" stroke-linecap="round" opacity="0.4"/>
-          <line x1="58" y1="36" x2="62" y2="33" stroke="#1d3db0" stroke-width="1.5" stroke-linecap="round" opacity="0.4"/>
+          <line x1="40" y1="27" x2="40" y2="22" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" opacity="0.4"/>
+          <line x1="22" y1="36" x2="18" y2="33" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" opacity="0.4"/>
+          <line x1="58" y1="36" x2="62" y2="33" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" opacity="0.4"/>
         </svg>
       </div>
       <div class="proj-body">
@@ -266,7 +267,6 @@
 <div class="section-wrap">
   <div class="section-inner">
     <div class="reveal">
-      <p class="section-tag">Terrain</p>
       <h2 class="section-title">Trois contextes,<br>trois interventions</h2>
     </div>
     <div class="case-grid">
@@ -299,13 +299,12 @@
 <div class="section-wrap bg-off cta-band">
   <div class="section-inner reveal">
     <h2 class="section-title">Un cap<br>à structurer ?</h2>
-    <p class="section-sub" style="margin-left:auto;margin-right:auto;">Racontez-moi où en est votre organisation : le premier échange sert à cadrer.</p>
+    <p class="section-sub">Racontez-moi où en est votre organisation : le premier échange sert à cadrer.</p>
     <div class="cta-actions">
       <a href="https://cal.com/rochane/echange-avec-rochane" target="_blank" rel="noopener" class="btn btn-fill">Échanger sur votre projet →</a>
       <a href="mailto:contact@rochane.fr" class="btn btn-outline">Écrire à contact@rochane.fr</a>
     </div>
-    <p class="hero-note">Un créneau de 30 minutes ou 1 heure, à votre convenance. Tarifs établis au cas par cas selon le contexte.</p>
-    <p class="hero-note">Cette intervention peut être conventionnée par un organisme de formation certifié Qualiopi. <a href="/financement">Voir les financements possibles</a>.</p>
+    <p class="hero-note">Un créneau de 30 minutes ou 1 heure, à votre convenance.</p>
   </div>
 </div>
 
@@ -313,7 +312,7 @@
 
 <footer>
   <div>© 2026 <strong>Rochane Kherbouche</strong> · Technopédagogue &amp; Ambassadeur IA</div>
-  <nav aria-label="Pied de page" style="display:flex;gap:1.2rem;flex-wrap:wrap;justify-content:center;">
+  <nav aria-label="Pied de page" class="footer-nav">
     <a href="/conferences">Conférences</a>
     <a href="/ateliers-formations">Ateliers &amp; formations</a>
     <a href="/accompagnement">Accompagnement</a>
@@ -326,7 +325,7 @@
   </nav>
 </footer>
 
-<script src="/site.js?v=12" defer></script>
+<script src="/site.js?v=21" defer></script>
 
 </body>
 </html>

@@ -1,9 +1,12 @@
 /* ═══════════════════════════════════════════════════════════
    Rochane Kherbouche · ia.rochane.fr
-   Scripts partagés : navigation, apparitions, compteurs,
+   Scripts partagés : navigation, trait du correcteur,
    assistant conversationnel, formulaire de contact.
    ═══════════════════════════════════════════════════════════ */
 (function () {
+  // Témoin lu par le script inline du head : sans lui, la classe .js est
+  // retirée et les replis sans script (menu déplié, traits statiques) reviennent.
+  window.__siteJs = true;
 
   // ── WIDGET CHAT : markup injecté sur toutes les pages ──
   var CHAT_HTML = `
@@ -17,7 +20,7 @@
     <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 5.94 2 10.8c0 2.1.84 4.03 2.24 5.55-.18 1.4-.77 2.65-1.55 3.6-.16.2-.02.5.23.48 1.93-.18 3.6-.86 4.9-1.66 1.27.46 2.67.73 4.18.73 5.52 0 10-3.94 10-8.8S17.52 2 12 2zM7.5 12.1a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6zm4.5 0a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6zm4.5 0a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6z"/></svg> Une question ? Je suis là !
     <button class="chat-nudge-close" id="chat-nudge-close" aria-label="Masquer ce message">✕</button>
   </div>
-  <div id="chat-widget" class="chat-widget" hidden>
+  <div id="chat-widget" class="chat-widget" role="dialog" aria-label="Assistant de discussion" hidden>
     <div class="chat-header">
       <div class="chat-header-top">
         <div class="chat-header-title">Une question ?</div>
@@ -43,7 +46,7 @@
   // NAV SCROLL
   window.addEventListener('scroll', () => {
     document.getElementById('main-nav').classList.toggle('scrolled', window.scrollY > 10);
-  });
+  }, { passive: true });
 
   // MENU MOBILE
   const navEl = document.getElementById('main-nav');
@@ -54,66 +57,207 @@
       burger.setAttribute('aria-expanded', open);
       burger.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
     });
-    navEl.querySelectorAll('.nav-links a').forEach(a => {
-      a.addEventListener('click', () => {
-        navEl.classList.remove('menu-open');
-        burger.setAttribute('aria-expanded', 'false');
+    const fermer = () => {
+      navEl.classList.remove('menu-open');
+      burger.setAttribute('aria-expanded', 'false');
+      burger.setAttribute('aria-label', 'Ouvrir le menu');
+    };
+    navEl.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', fermer));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && navEl.classList.contains('menu-open')) { fermer(); burger.focus(); }
+    });
+    // Le menu ne reste jamais ouvert au-dessus d'un focus ou d'un clic hors de la nav
+    navEl.addEventListener('focusout', (e) => {
+      if (e.relatedTarget && !navEl.contains(e.relatedTarget)) fermer();
+    });
+    // En phase de capture : le clic qui referme le menu n'active rien dessous
+    document.addEventListener('click', (e) => {
+      if (navEl.classList.contains('menu-open') && !navEl.contains(e.target)) {
+        e.preventDefault();
+        e.stopPropagation();
+        fermer();
+      }
+    }, true);
+  }
+  }
+
+  // ── TRAIT DU CORRECTEUR ──
+  // Seul accent animé du site. Les tracés SVG sont posés ici, à la taille
+  // réelle de leur cible ; GSAP (CDN) les dessine à l'entrée dans l'écran.
+  // Mouvement réduit, GSAP absent ou bloqué : les traits restent affichés.
+  var GSAP_URL = 'https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js';
+  var SVG_NS = 'http://www.w3.org/2000/svg';
+
+  function initTraits() {
+    var reduit = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var anime = !reduit && 'IntersectionObserver' in window;
+    var marques = [];   // { cible, type, svgs, trace }
+    var r = function (n) { return Math.round(n * 10) / 10; };
+
+    function svg(cls, w, h, chemins) {
+      var s = document.createElementNS(SVG_NS, 'svg');
+      s.setAttribute('class', 'trait ' + cls);
+      s.setAttribute('viewBox', '0 0 ' + r(w) + ' ' + r(h));
+      s.setAttribute('aria-hidden', 'true');
+      s.setAttribute('focusable', 'false');
+      chemins.forEach(function (d) {
+        var p = document.createElementNS(SVG_NS, 'path');
+        p.setAttribute('d', d);
+        p.setAttribute('pathLength', '1');
+        s.appendChild(p);
       });
-    });
-  }
-  }
+      return s;
+    }
 
-  function initReveal() {
-  // REVEAL
-  const reveals = document.querySelectorAll('.reveal');
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((e, i) => {
-      if (e.isIntersecting) {
-        setTimeout(() => e.target.classList.add('in'), i * 55);
-      }
-    });
-  }, { threshold: 0.08 });
-  reveals.forEach(el => io.observe(el));
+    // Double soulignement : un tracé par ligne de texte de la cible
+    function souligner(m) {
+      var hote = m.cible.closest('h1, h2') || m.cible.parentNode;
+      hote.classList.add('trait-host');
+      var base = hote.getBoundingClientRect();
+      var corps = parseFloat(getComputedStyle(m.cible).fontSize);
+      Array.prototype.forEach.call(m.cible.getClientRects(), function (l) {
+        var w = l.width, h = Math.max(9, corps * 0.2);
+        var s = svg('trait-souligne', w, h, [
+          'M2 ' + r(h * 0.3) + ' C ' + r(w * 0.25) + ' ' + r(h * 0.1) + ', ' + r(w * 0.6) + ' ' + r(h * 0.48) + ', ' + r(w - 2) + ' ' + r(h * 0.22),
+          'M5 ' + r(h * 0.82) + ' C ' + r(w * 0.3) + ' ' + r(h * 0.62) + ', ' + r(w * 0.7) + ' ' + r(h * 0.96) + ', ' + r(w - 6) + ' ' + r(h * 0.72)
+        ]);
+        s.style.left = r(l.left - base.left) + 'px';
+        s.style.top = r(l.bottom - base.top - corps * 0.1) + 'px';
+        s.style.width = r(w) + 'px';
+        s.style.height = r(h) + 'px';
+        hote.appendChild(s);
+        m.svgs.push(s);
+      });
+    }
 
-  // Trigger visible on load
-  setTimeout(() => {
-    reveals.forEach(el => {
-      if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add('in');
-    });
-  }, 80);
-  }
+    // Tiret de marge : il croise la ligne rouge à hauteur du titre
+    function cocher(m) {
+      m.cible.classList.add('trait-host');
+      var s = svg('trait-marge', 28, 8, []);
+      m.cible.appendChild(s);
+      var b = s.getBoundingClientRect(), w = b.width, h = b.height;
+      s.setAttribute('viewBox', '0 0 ' + r(w) + ' ' + r(h));
+      var p = document.createElementNS(SVG_NS, 'path');
+      p.setAttribute('d', 'M1.5 ' + r(h - 1.5) + ' C ' + r(w * 0.3) + ' ' + r(h * 0.3) + ', ' + r(w * 0.62) + ' ' + r(h * 0.75) + ', ' + r(w - 1.5) + ' 1.5');
+      p.setAttribute('pathLength', '1');
+      s.appendChild(p);
+      m.svgs.push(s);
+    }
 
-  function initCounters() {
-  // COUNTER — la valeur finale est écrite en dur dans le HTML (visible sans JS
-  // et pour les crawlers). Au premier passage dans le viewport, remise à 0 puis
-  // animation jusqu'à data-count-to. En prefers-reduced-motion, on ne touche
-  // à rien : la valeur du HTML reste affichée.
-  let done = false;
-  const counters = document.querySelectorAll('.stat-num[data-count-to]');
-  const statsEl = document.querySelector('.stats-card');
-  if (statsEl && counters.length) {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    new IntersectionObserver(([e], io) => {
-      if (e.isIntersecting && !done) {
-        done = true;
-        io.disconnect();
-        counters.forEach(el => {
-          const target = +el.dataset.countTo;
-          const suffix = el.dataset.suffix || '';
-          el.textContent = '0';
-          const start = performance.now();
-          const dur = 1100;
-          function tick(now) {
-            const p = Math.min((now - start) / dur, 1);
-            const eased = 1 - Math.pow(1 - p, 3);
-            el.textContent = Math.round(eased * target).toLocaleString('fr-FR') + (p === 1 ? suffix : '');
-            if (p < 1) requestAnimationFrame(tick);
-          }
-          requestAnimationFrame(tick);
+    // Note entourée : la boucle du correcteur autour d'un chiffre
+    function entourer(m) {
+      m.cible.classList.add('trait-host');
+      var b = m.cible.getBoundingClientRect(), w = b.width, h = b.height;
+      var s = svg('trait-note', w, h, [
+        'M' + r(w * 0.2) + ' ' + r(h * 0.2) +
+        ' C ' + r(w * 0.45) + ' ' + r(h * 0.02) + ', ' + r(w * 0.97) + ' ' + r(h * 0.06) + ', ' + r(w * 0.975) + ' ' + r(h * 0.5) +
+        ' C ' + r(w * 0.97) + ' ' + r(h * 0.97) + ', ' + r(w * 0.4) + ' ' + r(h * 0.99) + ', ' + r(w * 0.12) + ' ' + r(h * 0.84) +
+        ' C ' + r(w * -0.02) + ' ' + r(h * 0.7) + ', ' + r(w * 0.01) + ' ' + r(h * 0.26) + ', ' + r(w * 0.2) + ' ' + r(h * 0.13) +
+        ' C ' + r(w * 0.3) + ' ' + r(h * 0.05) + ', ' + r(w * 0.42) + ' ' + r(h * 0.03) + ', ' + r(w * 0.54) + ' ' + r(h * 0.05)
+      ]);
+      m.cible.appendChild(s);
+      m.svgs.push(s);
+    }
+
+    var POSE = { souligne: souligner, marge: cocher, note: entourer };
+
+    function poser(m) {
+      m.svgs.forEach(function (s) { s.remove(); });
+      m.svgs = [];
+      POSE[m.type](m);
+      if (anime && !m.trace) m.svgs.forEach(function (s) { s.classList.add('trait-attente'); });
+    }
+
+    function recenser(selecteur, type) {
+      document.querySelectorAll(selecteur).forEach(function (cible) {
+        marques.push({ cible: cible, type: type, svgs: [], trace: false });
+      });
+    }
+    recenser('.hero-title em, .page-title em', 'souligne');
+    recenser('.section-title, .article-prose h2', 'marge');
+    recenser('.comm-num', 'note');
+    if (!marques.length) return;
+
+    function toutPoser() { marques.forEach(poser); }
+    function toutMontrer() {
+      marques.forEach(function (m) {
+        m.trace = true;
+        m.svgs.forEach(function (s) { s.classList.remove('trait-attente'); });
+      });
+    }
+
+    function tracer(m) {
+      if (m.trace) return;
+      m.trace = true;
+      var chemins = [];
+      m.svgs.forEach(function (s) {
+        s.classList.remove('trait-attente');
+        Array.prototype.push.apply(chemins, s.querySelectorAll('path'));
+      });
+      window.gsap.fromTo(chemins,
+        { strokeDasharray: 1, strokeDashoffset: 1 },
+        {
+          strokeDashoffset: 0,
+          duration: m.type === 'marge' ? 0.45 : 0.9,
+          delay: m.type === 'souligne' ? 0.25 : 0,
+          stagger: 0.16,
+          ease: 'power3.out',
+          clearProps: 'strokeDasharray,strokeDashoffset'
         });
-      }
-    }, { threshold: 0.6 }).observe(statsEl);
-  }
+    }
+
+    function animer() {
+      var io = new IntersectionObserver(function (entrees) {
+        entrees.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          io.unobserve(e.target);
+          marques.forEach(function (m) { if (m.cible === e.target) tracer(m); });
+        });
+      }, { threshold: 0.6 });
+      marques.forEach(function (m) { io.observe(m.cible); });
+    }
+
+    function demarrer() {
+      toutPoser();
+      if (!anime) return;
+      var garde = setTimeout(toutMontrer, 3000);
+      var s = document.createElement('script');
+      s.src = GSAP_URL;
+      s.async = true;
+      s.crossOrigin = 'anonymous';
+      s.onload = function () {
+        clearTimeout(garde);
+        if (window.gsap) animer(); else toutMontrer();
+      };
+      s.onerror = function () { clearTimeout(garde); toutMontrer(); };
+      document.head.appendChild(s);
+    }
+
+    // Les mesures attendent les polices : la largeur d'une ligne en dépend
+    if (document.fonts && document.fonts.ready) {
+      var parti = false;
+      var go = function () { if (!parti) { parti = true; demarrer(); } };
+      document.fonts.ready.then(go);
+      setTimeout(go, 1200);
+    } else {
+      demarrer();
+    }
+
+    // Les traits suivent leur cible : largeur d'écran, zoom du texte, police
+    // arrivée après coup. Écritures groupées dans une seule frame.
+    var minuteur;
+    function reposer() {
+      clearTimeout(minuteur);
+      minuteur = setTimeout(function () { requestAnimationFrame(toutPoser); }, 150);
+    }
+    if ('ResizeObserver' in window) {
+      var ro = new ResizeObserver(reposer);
+      marques.forEach(function (m) { ro.observe(m.cible); });
+    } else {
+      window.addEventListener('resize', reposer);
+    }
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(reposer);
+    window.addEventListener('beforeprint', toutMontrer);
   }
 
     // ── CHAT ──
@@ -153,11 +297,11 @@
       // placeholders de liens ci-dessous
       escaped = escaped.replace(/\x00/g, '');
       var links = [];
-      // Liens Markdown [label](https://url) — placeholders \x00N\x00, un octet
+      // Liens Markdown [label](https://url) : placeholders \x00N\x00, un octet
       // nul ne peut pas provenir du texte échappé
       var processed = escaped.replace(/\[([^\]\n]+)\]\((https:\/\/[^\s)]+)\)/g, function (_, label, url) {
         var i = links.length;
-        links.push('<a href="' + url + '" target="_blank" rel="noopener" style="color:#1d3db0;font-weight:600;text-decoration:underline;">' + label + ' <span aria-hidden="true">↗</span></a>');
+        links.push('<a href="' + url + '" target="_blank" rel="noopener" class="chat-link">' + label + ' <span aria-hidden="true">↗</span></a>');
         return '\x00' + i + '\x00';
       });
       // URLs https brutes restantes, ponctuation finale laissée hors du lien
@@ -165,7 +309,7 @@
         var trail = (url.match(/(?:&quot;|&#39;|[.,;:!?»)\]])+$/) || [''])[0];
         if (trail) url = url.slice(0, url.length - trail.length);
         var i = links.length;
-        links.push('<a href="' + url + '" target="_blank" rel="noopener" style="color:#1d3db0;text-decoration:underline;word-break:break-all;">' + url + '</a>');
+        links.push('<a href="' + url + '" target="_blank" rel="noopener" class="chat-link chat-link-url">' + url + '</a>');
         return '\x00' + i + '\x00' + trail;
       });
       // Gras
@@ -214,6 +358,7 @@
       void els.widget.offsetWidth;
       els.container.classList.add('open');
       els.toggle.setAttribute('aria-expanded', 'true');
+      els.toggle.setAttribute('aria-label', "Fermer l'assistant de discussion");
       if (els.badge) els.badge.style.display = 'none';
       if (els.nudge) els.nudge.classList.remove('visible');
       if (els.messages.children.length === 0) addMsg(INITIAL_MSG, 'ai', els);
@@ -223,6 +368,7 @@
     function closeChat(els) {
       els.container.classList.remove('open');
       els.toggle.setAttribute('aria-expanded', 'false');
+      els.toggle.setAttribute('aria-label', "Ouvrir l'assistant de discussion");
       // hidden retire le panneau de l'ordre de tabulation, posé après la
       // transition de fermeture (.25s), sauf réouverture entre-temps
       window.setTimeout(function () {
@@ -239,7 +385,8 @@
       if (!text) return;
       sending = true;
       if (els.send) els.send.disabled = true;
-      els.input.disabled = true;
+      // readOnly et non disabled : le focus reste dans le dialogue pendant l'attente
+      els.input.readOnly = true;
       addMsg(text, 'user', els);
       els.input.value = '';
       els.input.style.height = 'auto';
@@ -254,11 +401,15 @@
       try {
         // Le prompt système est géré côté serveur (_worker.js) : rien d'autre que
         // l'historique de conversation ne transite depuis le navigateur.
+        var ctrl = 'AbortController' in window ? new AbortController() : null;
+        var delai = ctrl && setTimeout(function () { ctrl.abort(); }, 20000);
         var res = await fetch('/api/chat', {
+          signal: ctrl ? ctrl.signal : undefined,
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ contents: history })
         });
+        clearTimeout(delai);
         if (!res.ok) throw new Error('reponse non ok');
         var data = await res.json();
         els.messages.removeChild(loader);
@@ -271,11 +422,13 @@
         // sans détail technique dans le fil
         if (loader.parentNode) els.messages.removeChild(loader);
         addMsg("L'assistant est momentanément indisponible. Réessayez dans un instant.", 'ai', els);
+        // La question non aboutie sort de l'historique et revient dans le champ
+        if (history.length && history[history.length - 1].role === 'user') history.pop();
+        els.input.value = text;
       } finally {
         sending = false;
         if (els.send) els.send.disabled = false;
-        els.input.disabled = false;
-        // La désactivation du textarea a rendu le focus au document
+        els.input.readOnly = false;
         els.input.focus();
       }
     }
@@ -350,21 +503,106 @@
         }
       });
 
-      // Scroll nudge trigger
-      var nudgeDone = false;
-      window.addEventListener('scroll', function() {
-        if (nudgeDone || !els.nudge) return;
-        if (window.scrollY + window.innerHeight >= document.body.scrollHeight - 200) {
-          nudgeDone = true;
-          els.nudge.classList.add('visible');
-        }
+      // Un clic hors du panneau le referme
+      document.addEventListener('click', function (e) {
+        if (els.container.classList.contains('open') && !els.container.contains(e.target)) closeChat(els);
       });
+
+      // Bulle d'invite : proposée une fois par session à mi-page, retirée dès
+      // que le pied de page entre à l'écran pour ne pas en couvrir les liens.
+      var nudgeVu = false;
+      try { nudgeVu = sessionStorage.getItem('chat-nudge') === '1'; } catch (_) {}
+      var pied = document.querySelector('footer');
+      var dernierY = window.scrollY;
+      // Au clavier, le bouton reste en place : il doit rester atteignable et visible
+      var auClavier = false;
+      document.addEventListener('keydown', function (e) {
+        if (e.key !== 'Tab') return;
+        auClavier = true;
+        els.container.classList.remove('chat-retrait');
+      });
+      window.addEventListener('scroll', function () {
+        if (auClavier) return;
+        var y = window.scrollY;
+        var descend = y > dernierY + 4, monte = y < dernierY - 4;
+        if (descend || monte) {
+          els.container.classList.toggle('chat-retrait', descend && !els.container.classList.contains('open'));
+          dernierY = y;
+        }
+      }, { passive: true });
+      if (els.nudge && !nudgeVu) {
+        window.addEventListener('scroll', function () {
+          var contact = document.getElementById('contact');
+          if ((pied && pied.getBoundingClientRect().top < window.innerHeight) ||
+              (contact && contact.getBoundingClientRect().top < window.innerHeight)) {
+            els.nudge.classList.remove('visible');
+            return;
+          }
+          if (!nudgeVu && window.scrollY + window.innerHeight >= document.body.scrollHeight * 0.55) {
+            nudgeVu = true;
+            try { sessionStorage.setItem('chat-nudge', '1'); } catch (_) {}
+            els.nudge.classList.add('visible');
+          }
+        }, { passive: true });
+      }
     }
 
     // ── CONTACT FORM ──
     function initForm() {
       var form = document.getElementById('contact-form');
       if (!form) return;
+      // Erreur de saisie affichée sous le champ, reliée par aria-describedby.
+      // Un message par champ et par cause ; à défaut, celui du navigateur.
+      var MESSAGES = {
+        'cf-nom': { valueMissing: 'Indiquez votre nom.' },
+        'cf-email': {
+          valueMissing: 'Indiquez votre adresse email.',
+          typeMismatch: 'Cette adresse email est incomplète. Exemple : nom@domaine.fr'
+        },
+        'cf-message': { valueMissing: 'Décrivez votre projet en quelques mots.' }
+      };
+      // Une adresse sans point dans le domaine (nom@domaine) est refusée
+      function controler(c) {
+        if (c.type !== 'email') return;
+        var v = c.value.trim();
+        c.setCustomValidity(v && !/^[^@\s]+@[^@\s]+\.[^@\s.]{2,}$/.test(v) ? MESSAGES['cf-email'].typeMismatch : '');
+      }
+      function messagePour(c) {
+        var m = MESSAGES[c.id] || {};
+        for (var cause in m) { if (c.validity[cause]) return m[cause]; }
+        return c.validationMessage;
+      }
+      form.setAttribute('novalidate', '');
+      var champs = form.querySelectorAll('input:not([type="hidden"]), textarea, select');
+      function marquer(c) {
+        controler(c);
+        var id = c.id + '-err', p = document.getElementById(id);
+        if (c.validity.valid) {
+          if (p) p.remove();
+          c.removeAttribute('aria-invalid');
+          c.removeAttribute('aria-describedby');
+          return true;
+        }
+        if (!p) {
+          p = document.createElement('p');
+          p.id = id;
+          p.className = 'field-err';
+          c.insertAdjacentElement('afterend', p);
+        }
+        p.textContent = messagePour(c);
+        c.setAttribute('aria-invalid', 'true');
+        c.setAttribute('aria-describedby', id);
+        return false;
+      }
+      champs.forEach(function (c) {
+        if (!c.id) return;
+        c.addEventListener('input', function () { if (c.hasAttribute('aria-invalid')) marquer(c); });
+      });
+      form.addEventListener('submit', function (e) {
+        var premier = null;
+        champs.forEach(function (c) { if (c.id && !marquer(c) && !premier) premier = c; });
+        if (premier) { e.preventDefault(); e.stopImmediatePropagation(); premier.focus(); }
+      });
       form.addEventListener('submit', async function(e) {
         e.preventDefault();
         var btn = document.getElementById('submit-btn');
@@ -372,6 +610,7 @@
         var err = document.getElementById('form-error');
         btn.textContent = 'Envoi...';
         btn.disabled = true;
+        err.hidden = true;
         var envoye = false;
         try {
           var r = await fetch(form.action, {
@@ -380,23 +619,18 @@
             headers: { 'Accept': 'application/json' }
           });
           if (r.ok) {
-            ok.style.display = 'block';
-            err.style.display = 'none';
+            ok.hidden = false;
+            err.hidden = true;
             form.reset();
             btn.textContent = 'Envoyé ✓';
             envoye = true;
           } else { throw new Error(); }
         } catch(_) {
-          var nom  = (form.querySelector('[name="nom"]') || {}).value || '';
-          var mail = (form.querySelector('[name="_replyto"]') || {}).value || '';
-          var type = (form.querySelector('[name="type"]') || {}).value || '';
-          var msg  = (form.querySelector('[name="message"]') || {}).value || '';
-          var sub  = encodeURIComponent('Contact depuis ia.rochane.fr');
-          var bod  = encodeURIComponent('Nom: '+nom+'\nEmail: '+mail+'\nType: '+type+'\n\n'+msg);
-          window.location.href = 'mailto:contact@rochane.fr?subject='+sub+'&body='+bod;
-          err.style.display = 'block';
-          btn.textContent = 'Envoyer →';
+          // La saisie reste en place ; le message d'erreur porte le lien courriel
+          err.hidden = false;
+          btn.textContent = 'Envoyer';
           btn.disabled = false;
+          err.focus();
         }
         // Navigation vers la page de confirmation, uniquement sur succes reel de la
         // requete. Hors du try : une navigation qui echouerait ne doit pas retomber
@@ -503,11 +737,90 @@
       });
     }
 
+  // Livre 3D : l'iframe (three.js) n'est chargée qu'à l'approche de l'écran
+  function initLivre() {
+    var cadres = document.querySelectorAll('iframe[data-src]');
+    if (!cadres.length) return;
+    var charger = function (f) {
+      if (!f.dataset.src) return;
+      f.src = f.dataset.src;
+      f.removeAttribute('data-src');
+      f.removeAttribute('tabindex');
+    };
+    // Le focus clavier qui entre dans le cadre l'amène à l'écran
+    window.addEventListener('blur', function () {
+      var a = document.activeElement;
+      if (a && a.tagName === 'IFRAME' && a.closest('.book3d-frame')) {
+        a.scrollIntoView({ block: 'center' });
+      }
+    });
+    if (!('IntersectionObserver' in window)) { cadres.forEach(charger); return; }
+    var io = new IntersectionObserver(function (entrees) {
+      entrees.forEach(function (e) {
+        if (e.isIntersecting) { io.unobserve(e.target); charger(e.target); }
+      });
+    }, { rootMargin: '300px 0px' });
+    cadres.forEach(function (f) { io.observe(f); });
+    // Navigation clavier : le cadre est chargé avant que le focus ne l'atteigne
+    document.addEventListener('keydown', function surTab(e) {
+      if (e.key !== 'Tab') return;
+      document.removeEventListener('keydown', surTab);
+      io.disconnect();
+      document.querySelectorAll('iframe[data-src]').forEach(charger);
+    });
+  }
+
+  // Séries défilantes de l'accueil sur téléphone : la carte qui reçoit le focus
+  // clavier est amenée entière dans la série
+  function initSeries() {
+    var series = document.querySelectorAll('#offres .offers-grid, #demarche .steps-grid, #preuves .case-grid, #projets .projects-grid, #ressources-apercu .ressel-grid');
+    series.forEach(function (s) {
+      // Série sans lien (les étapes) : la zone défilante devient atteignable au
+      // clavier et prend le nom du titre de sa section
+      var section = s.closest('.section-wrap');
+      var titre = section && section.querySelector('.section-title');
+      if (titre && !s.querySelector('a, button')) {
+        s.setAttribute('role', 'group');
+        s.setAttribute('aria-label', titre.textContent.replace(/\s+/g, ' ').trim());
+        var mq = window.matchMedia('(max-width: 35em)');
+        var regler = function () { if (mq.matches) s.tabIndex = 0; else s.removeAttribute('tabindex'); };
+        regler();
+        if (mq.addEventListener) mq.addEventListener('change', regler);
+      }
+      s.addEventListener('focusin', function (e) {
+        if (s.scrollWidth <= s.clientWidth) return;
+        var carte = e.target.closest ? e.target : null;
+        while (carte && carte.parentNode !== s) carte = carte.parentNode;
+        if (carte) carte.scrollIntoView({ inline: 'nearest', block: 'nearest' });
+      });
+    });
+  }
+
+  // Le formulaire de l'accueil reprend le format de la page d'où vient le visiteur
+  function initOrigine() {
+    var TYPES = { '/conferences': 'Conférence', '/ateliers-formations': 'Formation / Atelier', '/accompagnement': 'Accompagnement' };
+    var chemin = location.pathname.replace(/\.html$/, '');
+    if (TYPES[chemin]) {
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[href$="#contact"]');
+        if (a) { try { sessionStorage.setItem('contact-type', TYPES[chemin]); } catch (_) {} }
+      });
+    }
+    var sel = document.getElementById('cf-type');
+    if (!sel) return;
+    try {
+      var t = sessionStorage.getItem('contact-type');
+      if (t && !sel.value) { sel.value = t; sessionStorage.removeItem('contact-type'); }
+    } catch (_) {}
+  }
+
   function boot() {
     mountChat();
     initNav();
-    initReveal();
-    initCounters();
+    initSeries();
+    initOrigine();
+    initTraits();
+    initLivre();
     initFilters();
     init();
     initForm();

@@ -119,11 +119,13 @@
   ]
 }
 </script>
-<script>document.documentElement.classList.add('js');</script>
+<script>document.documentElement.classList.add('js');
+/* site.js absent ou bloqué : retour aux replis sans script */
+setTimeout(function(){if(window.__siteJs)return;document.documentElement.classList.remove('js');var f=document.querySelector('iframe[data-src]');if(f){f.src=f.getAttribute('data-src');f.removeAttribute('tabindex');}},2000);</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=13">
+<link rel="stylesheet" href="/styles.css?v=22">
 <script defer src="https://stats.rochane.fr/script.js"
   data-website-id="d6628a3f-0763-436a-9b70-88b17979457c"></script>
 </head>
@@ -131,7 +133,7 @@
 
 <a class="skip-link" href="#main">Aller au contenu</a>
 
-<nav id="main-nav">
+<nav id="main-nav" aria-label="Navigation principale">
   <a class="nav-logo" href="/">Rochane Kherbouche<span></span></a>
   <button class="nav-burger" id="nav-burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-menu">
     <span></span><span></span><span></span>
@@ -142,6 +144,7 @@
     <li><a href="/accompagnement">Accompagnement</a></li>
     <li><a href="/evaluer-ia" aria-current="page">Évaluer avec l'IA</a></li>
     <li><a href="/ressources">Ressources</a></li>
+    <li><a href="/financement">Financement</a></li>
     <li><a href="/#livre">Livre</a></li>
     <li><a href="/#contact">Contact</a></li>
     <li><a href="https://cal.com/rochane/echange-avec-rochane" target="_blank" rel="noopener" class="nav-cta">Échanger sur votre projet</a></li>
@@ -153,7 +156,7 @@
 <!-- EN-TÊTE DE PAGE -->
 <div class="page-hero">
   <div class="reveal">
-    <div class="copy-header" aria-label="Évaluation et IA générative, le livre, les outils, les interventions">
+    <div class="copy-header">
       <div class="copy-field"><span class="cf-k">Matière</span><span class="cf-v">Évaluation &amp; IA</span></div>
       <div class="copy-field"><span class="cf-k">Repère</span><span class="cf-v">88 % d'étudiants UK utilisent l'IA (HEPI, 2025)</span></div>
       <div class="copy-field"><span class="cf-k">Livre</span><span class="cf-v">Chronique Sociale · 2026</span></div>
@@ -176,7 +179,6 @@
 <div class="section-wrap" id="livre">
   <div class="section-inner">
     <div class="reveal">
-      <p class="section-tag">Le livre</p>
       <h2 class="section-title">Le point de départ</h2>
       <p class="section-sub">Paru chez Chronique Sociale en juin 2026, le livre pose la méthode. Les outils et interventions de cette page en sont les prolongements directs.</p>
     </div>
@@ -224,25 +226,24 @@
 <div class="section-wrap bg-off" id="outils-evaluation">
   <div class="section-inner">
   <div class="reveal">
-    <p class="section-tag">Outils</p>
     <h2 class="section-title">Les outils du livre,<br>en libre accès</h2>
     <p class="section-sub">Trois outils prolongent la méthode du livre, utilisables directement par vos équipes.</p>
   </div>
   <div class="projects-grid">
         <a href="https://ia-cr.rochane.fr/" target="_blank" rel="noopener" class="proj-card reveal">
-      <div class="proj-visual c4">
+      <div class="proj-visual">
         <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="72" height="72" fill="none">
           <!-- Arc de jauge -->
-          <path d="M16 54 A24 24 0 0 1 64 54" stroke="#1d3db0" stroke-width="7" stroke-linecap="round" opacity="0.14"/>
+          <path d="M16 54 A24 24 0 0 1 64 54" stroke="var(--accent)" stroke-width="7" stroke-linecap="round" opacity="0.14"/>
           <!-- Graduations -->
-          <circle cx="22.5" cy="54" r="1.7" fill="#1d3db0" opacity="0.3"/>
-          <circle cx="27.6" cy="41.6" r="1.7" fill="#1d3db0" opacity="0.3"/>
-          <circle cx="40" cy="36.5" r="1.7" fill="#1d3db0" opacity="0.3"/>
-          <circle cx="52.4" cy="41.6" r="1.7" fill="#1d3db0" opacity="0.3"/>
-          <circle cx="57.5" cy="54" r="1.7" fill="#1d3db0" opacity="0.3"/>
+          <circle cx="22.5" cy="54" r="1.7" fill="var(--accent)" opacity="0.3"/>
+          <circle cx="27.6" cy="41.6" r="1.7" fill="var(--accent)" opacity="0.3"/>
+          <circle cx="40" cy="36.5" r="1.7" fill="var(--accent)" opacity="0.3"/>
+          <circle cx="52.4" cy="41.6" r="1.7" fill="var(--accent)" opacity="0.3"/>
+          <circle cx="57.5" cy="54" r="1.7" fill="var(--accent)" opacity="0.3"/>
           <!-- Aiguille -->
-          <path d="M40 54 L47.5 41" stroke="#1d3db0" stroke-width="3.5" stroke-linecap="round" opacity="0.5"/>
-          <circle cx="40" cy="54" r="4" fill="#1d3db0" opacity="0.5"/>
+          <path d="M40 54 L47.5 41" stroke="var(--accent)" stroke-width="3.5" stroke-linecap="round" opacity="0.5"/>
+          <circle cx="40" cy="54" r="4" fill="var(--accent)" opacity="0.5"/>
         </svg>
       </div>
       <div class="proj-body">
@@ -254,16 +255,16 @@
     
     </a>
         <a href="https://faqeval.rochane.fr" target="_blank" rel="noopener" class="proj-card reveal">
-      <div class="proj-visual" style="background: #e9edfa; display:flex; align-items:center; justify-content:center;">
+      <div class="proj-visual">
         <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="72" height="72" fill="none">
           <!-- Bulle d'objection -->
-          <path d="M14 22 Q14 14 22 14 L58 14 Q66 14 66 22 L66 46 Q66 54 58 54 L36 54 L24 64 L26 54 L22 54 Q14 54 14 46 Z" fill="#1d3db0" opacity="0.14"/>
+          <path d="M14 22 Q14 14 22 14 L58 14 Q66 14 66 22 L66 46 Q66 54 58 54 L36 54 L24 64 L26 54 L22 54 Q14 54 14 46 Z" fill="var(--accent)" opacity="0.14"/>
           <!-- Point d'interrogation italique centré -->
-          <text x="40" y="48" font-family="Georgia, serif" font-style="italic" font-weight="500" font-size="34" fill="#1d3db0" text-anchor="middle">?</text>
+          <text x="40" y="48" font-family="Georgia, serif" font-style="italic" font-weight="500" font-size="34" fill="var(--accent)" text-anchor="middle">?</text>
           <!-- Trois petits points évoquant les questions multiples -->
-          <circle cx="28" cy="32" r="1.8" fill="#1d3db0" opacity="0.5"/>
-          <circle cx="52" cy="32" r="1.8" fill="#1d3db0" opacity="0.5"/>
-          <circle cx="40" cy="58" r="1.8" fill="#1d3db0" opacity="0.5"/>
+          <circle cx="28" cy="32" r="1.8" fill="var(--accent)" opacity="0.5"/>
+          <circle cx="52" cy="32" r="1.8" fill="var(--accent)" opacity="0.5"/>
+          <circle cx="40" cy="58" r="1.8" fill="var(--accent)" opacity="0.5"/>
         </svg>
       </div>
       <div class="proj-body">
@@ -275,18 +276,18 @@
     
     </a>
         <a href="https://ia-des.rochane.fr/" target="_blank" rel="noopener" class="proj-card reveal">
-      <div class="proj-visual c3">
+      <div class="proj-visual">
         <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="72" height="72" fill="none">
           <!-- Lentille -->
-          <circle cx="35" cy="35" r="19" fill="#1d3db0" opacity="0.14"/>
-          <circle cx="35" cy="35" r="19" stroke="#1d3db0" stroke-width="3.5" opacity="0.5"/>
+          <circle cx="35" cy="35" r="19" fill="var(--accent)" opacity="0.14"/>
+          <circle cx="35" cy="35" r="19" stroke="var(--accent)" stroke-width="3.5" opacity="0.5"/>
           <!-- Manche -->
-          <path d="M48.5 48.5 L64 64" stroke="#1d3db0" stroke-width="5" stroke-linecap="round" opacity="0.5"/>
+          <path d="M48.5 48.5 L64 64" stroke="var(--accent)" stroke-width="5" stroke-linecap="round" opacity="0.5"/>
           <!-- Piste relevee dans la lentille -->
-          <path d="M26 41 L34 31 L43 37" stroke="#1d3db0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.3"/>
-          <circle cx="26" cy="41" r="2.2" fill="#1d3db0" opacity="0.5"/>
-          <circle cx="34" cy="31" r="2.2" fill="#1d3db0" opacity="0.5"/>
-          <circle cx="43" cy="37" r="2.2" fill="#1d3db0" opacity="0.5"/>
+          <path d="M26 41 L34 31 L43 37" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.3"/>
+          <circle cx="26" cy="41" r="2.2" fill="var(--accent)" opacity="0.5"/>
+          <circle cx="34" cy="31" r="2.2" fill="var(--accent)" opacity="0.5"/>
+          <circle cx="43" cy="37" r="2.2" fill="var(--accent)" opacity="0.5"/>
         </svg>
       </div>
       <div class="proj-body">
@@ -306,7 +307,6 @@
 <div class="section-wrap" id="publications">
   <div class="section-inner">
     <div class="reveal">
-      <p class="section-tag">Publications</p>
       <h2 class="section-title">Lire et écouter<br>sur le sujet</h2>
       <p class="section-sub">Pour enseigner la culture de l'IA à tous les niveaux, les <a href="https://fiches-ia.rochane.fr/" target="_blank" rel="noopener">286 fiches Faktabaari EDU traduites en français</a> complètent ces lectures.</p>
     </div>
@@ -349,7 +349,6 @@
 <div class="section-wrap bg-off" id="interventions-evaluation">
   <div class="section-inner">
     <div class="reveal">
-      <p class="section-tag">Terrain</p>
       <h2 class="section-title">Déjà donné, entre autres</h2>
       <p class="section-sub">L'évaluation à l'ère de l'IA est le thème de mes conférences les plus récentes.</p>
     </div>
@@ -370,7 +369,7 @@
 <div class="section-wrap bg-off cta-band">
   <div class="section-inner reveal">
     <h2 class="section-title">Vos évaluations<br>face à l'IA ?</h2>
-    <p class="section-sub" style="margin-left:auto;margin-right:auto;">Testez d'abord leur robustesse avec le Compagnon de Route, puis parlons de ce que vous découvrez.</p>
+    <p class="section-sub">Testez d'abord leur robustesse avec le Compagnon de Route, puis parlons de ce que vous découvrez.</p>
     <div class="cta-actions">
       <a href="https://cal.com/rochane/echange-avec-rochane" target="_blank" rel="noopener" class="btn btn-fill">Préparer une intervention →</a>
       <a href="mailto:contact@rochane.fr" class="btn btn-outline">Écrire à contact@rochane.fr</a>
@@ -383,7 +382,7 @@
 
 <footer>
   <div>© 2026 <strong>Rochane Kherbouche</strong> · Technopédagogue &amp; Ambassadeur IA</div>
-  <nav aria-label="Pied de page" style="display:flex;gap:1.2rem;flex-wrap:wrap;justify-content:center;">
+  <nav aria-label="Pied de page" class="footer-nav">
     <a href="/conferences">Conférences</a>
     <a href="/ateliers-formations">Ateliers &amp; formations</a>
     <a href="/accompagnement">Accompagnement</a>
@@ -396,7 +395,7 @@
   </nav>
 </footer>
 
-<script src="/site.js?v=12" defer></script>
+<script src="/site.js?v=21" defer></script>
 
 </body>
 </html>

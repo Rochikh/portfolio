@@ -40,7 +40,7 @@
       "url": "https://ia.rochane.fr/",
       "image": "https://ia.rochane.fr/rochane.jpg",
       "jobTitle": "Technopédagogue & Ambassadeur IA",
-      "description": "Rochane Kherbouche, Technopédagogue & Ambassadeur IA : conseil IA, ingénierie pédagogique, développement e-learning et formation. Auteur de « Évaluer en formation à l'ère de l'IA générative » (Chronique Sociale, 2026). Ambassadeur IA du plan français « Osez l'IA », vacataire à l'Université de Lille (Master 2 Innovation et Service e-learning), fondateur de la communauté IArena Educative (1200 membres francophones).",
+      "description": "Rochane Kherbouche, Technopédagogue & Ambassadeur IA : conseil IA, ingénierie pédagogique, développement e-learning et formation. Auteur de « Évaluer en formation à l'ère de l'IA générative » (Chronique Sociale, 2026). Ambassadeur IA du plan français « Osez l'IA », vacataire à l'Université de Lille (Master 2 Innovation et Service e-learning), fondateur de la communauté IArena Educative (1 200 membres francophones).",
       "email": "mailto:contact@rochane.fr",
       "address": {
         "@type": "PostalAddress",
@@ -97,6 +97,8 @@
 </script>
 <script>
 document.documentElement.classList.add('js');
+/* site.js absent ou bloqué : retour aux replis sans script */
+setTimeout(function(){if(window.__siteJs)return;document.documentElement.classList.remove('js');var f=document.querySelector('iframe[data-src]');if(f){f.src=f.getAttribute('data-src');f.removeAttribute('tabindex');}},2000);
 /* Redirections des anciennes ancres du site one-page (liens LinkedIn, favoris) */
 (function(){var m={"#conferences":"/conferences","#formations":"/ateliers-formations",
 "#articles":"/ressources#articles","#infographies":"/ressources#infographies",
@@ -106,7 +108,7 @@ document.documentElement.classList.add('js');
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=13">
+<link rel="stylesheet" href="/styles.css?v=22">
 <script defer src="https://stats.rochane.fr/script.js"
   data-website-id="d6628a3f-0763-436a-9b70-88b17979457c"></script>
 </head>
@@ -116,7 +118,7 @@ document.documentElement.classList.add('js');
 <a class="skip-link" href="#main">Aller au contenu</a>
 
 <!-- NAV -->
-<nav id="main-nav">
+<nav id="main-nav" aria-label="Navigation principale">
   <a class="nav-logo" href="/">Rochane Kherbouche<span></span></a>
   <button class="nav-burger" id="nav-burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-menu">
     <span></span><span></span><span></span>
@@ -127,6 +129,7 @@ document.documentElement.classList.add('js');
     <li><a href="/accompagnement">Accompagnement</a></li>
     <li><a href="/evaluer-ia">Évaluer avec l'IA</a></li>
     <li><a href="/ressources">Ressources</a></li>
+    <li><a href="/financement">Financement</a></li>
     <li><a href="/#livre">Livre</a></li>
     <li><a href="/#contact">Contact</a></li>
     <li><a href="https://cal.com/rochane/echange-avec-rochane" target="_blank" rel="noopener" class="nav-cta">Échanger sur votre projet</a></li>
@@ -138,7 +141,7 @@ document.documentElement.classList.add('js');
 <!-- HERO -->
 <div id="hero">
   <div class="hero-left reveal">
-    <div class="copy-header" aria-label="Ambassadeur IA, francenum.gouv.fr, technopédagogue, Lille, Bruxelles, international">
+    <div class="copy-header">
       <div class="copy-field"><span class="cf-k">Nom</span><span class="cf-v">Kherbouche Rochane</span></div>
       <div class="copy-field"><span class="cf-k">Matière</span><span class="cf-v">IA &amp; formation</span></div>
       <div class="copy-field"><span class="cf-k">Mention</span><span class="cf-v">Ambassadeur IA · francenum.gouv.fr</span></div>
@@ -181,22 +184,22 @@ document.documentElement.classList.add('js');
     </div>
 
     <div class="stats-card">
-      <div class="stat-item">
-        <div class="stat-num" data-count-to="40">40</div>
-        <div class="stat-label">Inter&shy;ventions</div>
-      </div>
-      <div class="stat-item">
-        <div class="stat-num" data-count-to="8">8</div>
-        <div class="stat-label">Pays</div>
-      </div>
-      <div class="stat-item">
-        <div class="stat-num" data-count-to="1000" data-suffix="+">1 000+</div>
-        <div class="stat-label">Membres commu&shy;nauté</div>
-      </div>
-      <div class="stat-item">
-        <div class="stat-num" data-count-to="20" data-suffix="+">20+</div>
-        <div class="stat-label">Outils &amp; ressources</div>
-      </div>
+      <a class="stat-item" href="/conferences#historique">
+        <span class="stat-num">38</span>
+        <span class="stat-label">Inter&shy;ventions</span>
+      </a>
+      <a class="stat-item" href="/conferences#historique">
+        <span class="stat-num">8</span>
+        <span class="stat-label">Pays</span>
+      </a>
+      <a class="stat-item" href="#community">
+        <span class="stat-num">1 200+</span>
+        <span class="stat-label">Membres commu&shy;nauté</span>
+      </a>
+      <a class="stat-item" href="/ressources">
+        <span class="stat-num">20+</span>
+        <span class="stat-label">Outils &amp; ressources</span>
+      </a>
     </div>
   </div>
 </div>
@@ -224,7 +227,6 @@ document.documentElement.classList.add('js');
 <div class="section-wrap bg-off" id="offres">
   <div class="section-inner">
     <div class="reveal">
-      <p class="section-tag">Offres</p>
       <h2 class="section-title">Quatre façons de<br>travailler ensemble</h2>
       <p class="section-sub">Chaque format répond à un moment précis de votre réflexion : ouvrir le sujet, outiller vos équipes, structurer une stratégie ou repenser l'évaluation.</p>
     </div>
@@ -258,6 +260,13 @@ document.documentElement.classList.add('js');
         <div class="offer-cta">Explorer le parcours évaluation</div>
       </a>
     </div>
+    <div class="fin-bloc">
+      <h3 class="fin-title">Faire financer votre intervention</h3>
+      <div>
+        <p class="fin-text">Mes interventions peuvent être conventionnées par <strong>AUTONOMIA Formation</strong>, organisme de formation certifié Qualiopi, au sein duquel j'interviens comme <strong>formateur porté</strong>. Ce cadre ouvre l'accès aux financeurs de la formation professionnelle. Je ne suis pas organisme de formation et je ne détiens pas la certification Qualiopi en propre.</p>
+        <a href="/financement#cadre" class="link-arrow">Voir ce que le cadre ouvre</a>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -265,16 +274,15 @@ document.documentElement.classList.add('js');
 <div class="section-wrap" id="livre">
   <div class="section-inner">
     <div class="reveal">
-      <p class="section-tag">Disponible</p>
       <h2 class="section-title">Le livre</h2>
       <p class="section-sub">Un manuel pratique pour repenser l'évaluation des apprentissages quand l'IA générative rebat les cartes.</p>
     </div>
     <div class="book-grid reveal">
       <div class="book-visual">
         <div class="book3d-frame">
-          <iframe src="/livre3d.html" title="Couverture 3D du livre, à faire tourner" loading="lazy" allowfullscreen></iframe>
-          <div class="book3d-hint">Glisser pour tourner · molette pour zoomer</div>
+          <iframe data-src="/livre3d.html" tabindex="-1" title="Couverture 3D du livre, à faire tourner" allowfullscreen></iframe>
         </div>
+        <p class="book3d-hint">Glisser pour tourner · molette pour zoomer</p>
         <figure class="book-polaroid">
           <picture>
             <source type="image/avif" srcset="/livre-rochane.avif">
@@ -319,7 +327,6 @@ document.documentElement.classList.add('js');
 <div class="section-wrap bg-off" id="demarche">
   <div class="section-inner">
     <div class="reveal">
-      <p class="section-tag">Méthode</p>
       <h2 class="section-title">Ma démarche</h2>
       <p class="section-sub">Chaque intervention suit le même fil exigeant, du diagnostic au suivi. C'est ce qui fait qu'elle laisse des traces.</p>
     </div>
@@ -352,7 +359,6 @@ document.documentElement.classList.add('js');
 <div class="section-wrap" id="preuves">
   <div class="section-inner">
     <div class="reveal">
-      <p class="section-tag">Terrain</p>
       <h2 class="section-title">Trois contextes,<br>trois interventions</h2>
       <p class="section-sub">Des institutions européennes aux professionnels de santé : la même exigence, adaptée à chaque contexte.</p>
     </div>
@@ -393,25 +399,24 @@ document.documentElement.classList.add('js');
 <div class="section-wrap bg-off" id="projets">
   <div class="section-inner">
   <div class="reveal">
-    <p class="section-tag">Créations</p>
     <h2 class="section-title">Projets &amp; Outils</h2>
     <p class="section-sub">Quatre outils phares, en cohérence avec le livre et les interventions. Les huit sont en libre accès dans les ressources.</p>
   </div>
   <div class="projects-grid">
         <a href="https://ia-cr.rochane.fr/" target="_blank" rel="noopener" class="proj-card reveal">
-      <div class="proj-visual c4">
+      <div class="proj-visual">
         <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="72" height="72" fill="none">
           <!-- Arc de jauge -->
-          <path d="M16 54 A24 24 0 0 1 64 54" stroke="#1d3db0" stroke-width="7" stroke-linecap="round" opacity="0.14"/>
+          <path d="M16 54 A24 24 0 0 1 64 54" stroke="var(--accent)" stroke-width="7" stroke-linecap="round" opacity="0.14"/>
           <!-- Graduations -->
-          <circle cx="22.5" cy="54" r="1.7" fill="#1d3db0" opacity="0.3"/>
-          <circle cx="27.6" cy="41.6" r="1.7" fill="#1d3db0" opacity="0.3"/>
-          <circle cx="40" cy="36.5" r="1.7" fill="#1d3db0" opacity="0.3"/>
-          <circle cx="52.4" cy="41.6" r="1.7" fill="#1d3db0" opacity="0.3"/>
-          <circle cx="57.5" cy="54" r="1.7" fill="#1d3db0" opacity="0.3"/>
+          <circle cx="22.5" cy="54" r="1.7" fill="var(--accent)" opacity="0.3"/>
+          <circle cx="27.6" cy="41.6" r="1.7" fill="var(--accent)" opacity="0.3"/>
+          <circle cx="40" cy="36.5" r="1.7" fill="var(--accent)" opacity="0.3"/>
+          <circle cx="52.4" cy="41.6" r="1.7" fill="var(--accent)" opacity="0.3"/>
+          <circle cx="57.5" cy="54" r="1.7" fill="var(--accent)" opacity="0.3"/>
           <!-- Aiguille -->
-          <path d="M40 54 L47.5 41" stroke="#1d3db0" stroke-width="3.5" stroke-linecap="round" opacity="0.5"/>
-          <circle cx="40" cy="54" r="4" fill="#1d3db0" opacity="0.5"/>
+          <path d="M40 54 L47.5 41" stroke="var(--accent)" stroke-width="3.5" stroke-linecap="round" opacity="0.5"/>
+          <circle cx="40" cy="54" r="4" fill="var(--accent)" opacity="0.5"/>
         </svg>
       </div>
       <div class="proj-body">
@@ -423,16 +428,16 @@ document.documentElement.classList.add('js');
     
     </a>
         <a href="https://faqeval.rochane.fr" target="_blank" rel="noopener" class="proj-card reveal">
-      <div class="proj-visual" style="background: #e9edfa; display:flex; align-items:center; justify-content:center;">
+      <div class="proj-visual">
         <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="72" height="72" fill="none">
           <!-- Bulle d'objection -->
-          <path d="M14 22 Q14 14 22 14 L58 14 Q66 14 66 22 L66 46 Q66 54 58 54 L36 54 L24 64 L26 54 L22 54 Q14 54 14 46 Z" fill="#1d3db0" opacity="0.14"/>
+          <path d="M14 22 Q14 14 22 14 L58 14 Q66 14 66 22 L66 46 Q66 54 58 54 L36 54 L24 64 L26 54 L22 54 Q14 54 14 46 Z" fill="var(--accent)" opacity="0.14"/>
           <!-- Point d'interrogation italique centré -->
-          <text x="40" y="48" font-family="Georgia, serif" font-style="italic" font-weight="500" font-size="34" fill="#1d3db0" text-anchor="middle">?</text>
+          <text x="40" y="48" font-family="Georgia, serif" font-style="italic" font-weight="500" font-size="34" fill="var(--accent)" text-anchor="middle">?</text>
           <!-- Trois petits points évoquant les questions multiples -->
-          <circle cx="28" cy="32" r="1.8" fill="#1d3db0" opacity="0.5"/>
-          <circle cx="52" cy="32" r="1.8" fill="#1d3db0" opacity="0.5"/>
-          <circle cx="40" cy="58" r="1.8" fill="#1d3db0" opacity="0.5"/>
+          <circle cx="28" cy="32" r="1.8" fill="var(--accent)" opacity="0.5"/>
+          <circle cx="52" cy="32" r="1.8" fill="var(--accent)" opacity="0.5"/>
+          <circle cx="40" cy="58" r="1.8" fill="var(--accent)" opacity="0.5"/>
         </svg>
       </div>
       <div class="proj-body">
@@ -444,18 +449,18 @@ document.documentElement.classList.add('js');
     
     </a>
         <a href="https://voxfolio.rochane.fr/" target="_blank" rel="noopener" class="proj-card reveal">
-      <div class="proj-visual c2">
+      <div class="proj-visual">
         <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="72" height="72" fill="none">
           <!-- Capsule -->
-          <rect x="32" y="14" width="16" height="30" rx="8" fill="#1d3db0" opacity="0.3"/>
+          <rect x="32" y="14" width="16" height="30" rx="8" fill="var(--accent)" opacity="0.3"/>
           <!-- Arceau -->
-          <path d="M24 40 a16 16 0 0 0 32 0" stroke="#1d3db0" stroke-width="3.5" stroke-linecap="round" opacity="0.5"/>
+          <path d="M24 40 a16 16 0 0 0 32 0" stroke="var(--accent)" stroke-width="3.5" stroke-linecap="round" opacity="0.5"/>
           <!-- Pied -->
-          <rect x="38" y="56" width="4" height="9" rx="2" fill="#1d3db0" opacity="0.5"/>
-          <rect x="28" y="64" width="24" height="4" rx="2" fill="#1d3db0" opacity="0.3"/>
+          <rect x="38" y="56" width="4" height="9" rx="2" fill="var(--accent)" opacity="0.5"/>
+          <rect x="28" y="64" width="24" height="4" rx="2" fill="var(--accent)" opacity="0.3"/>
           <!-- Ondes -->
-          <path d="M22 32 q-5 8 0 16" stroke="#1d3db0" stroke-width="2.5" stroke-linecap="round" opacity="0.3"/>
-          <path d="M58 32 q5 8 0 16" stroke="#1d3db0" stroke-width="2.5" stroke-linecap="round" opacity="0.3"/>
+          <path d="M22 32 q-5 8 0 16" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" opacity="0.3"/>
+          <path d="M58 32 q5 8 0 16" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" opacity="0.3"/>
         </svg>
       </div>
       <div class="proj-body">
@@ -467,18 +472,18 @@ document.documentElement.classList.add('js');
     
     </a>
         <a href="https://ia-des.rochane.fr/" target="_blank" rel="noopener" class="proj-card reveal">
-      <div class="proj-visual c3">
+      <div class="proj-visual">
         <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="72" height="72" fill="none">
           <!-- Lentille -->
-          <circle cx="35" cy="35" r="19" fill="#1d3db0" opacity="0.14"/>
-          <circle cx="35" cy="35" r="19" stroke="#1d3db0" stroke-width="3.5" opacity="0.5"/>
+          <circle cx="35" cy="35" r="19" fill="var(--accent)" opacity="0.14"/>
+          <circle cx="35" cy="35" r="19" stroke="var(--accent)" stroke-width="3.5" opacity="0.5"/>
           <!-- Manche -->
-          <path d="M48.5 48.5 L64 64" stroke="#1d3db0" stroke-width="5" stroke-linecap="round" opacity="0.5"/>
+          <path d="M48.5 48.5 L64 64" stroke="var(--accent)" stroke-width="5" stroke-linecap="round" opacity="0.5"/>
           <!-- Piste relevee dans la lentille -->
-          <path d="M26 41 L34 31 L43 37" stroke="#1d3db0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.3"/>
-          <circle cx="26" cy="41" r="2.2" fill="#1d3db0" opacity="0.5"/>
-          <circle cx="34" cy="31" r="2.2" fill="#1d3db0" opacity="0.5"/>
-          <circle cx="43" cy="37" r="2.2" fill="#1d3db0" opacity="0.5"/>
+          <path d="M26 41 L34 31 L43 37" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.3"/>
+          <circle cx="26" cy="41" r="2.2" fill="var(--accent)" opacity="0.5"/>
+          <circle cx="34" cy="31" r="2.2" fill="var(--accent)" opacity="0.5"/>
+          <circle cx="43" cy="37" r="2.2" fill="var(--accent)" opacity="0.5"/>
         </svg>
       </div>
       <div class="proj-body">
@@ -498,7 +503,6 @@ document.documentElement.classList.add('js');
 <div class="section-wrap" id="ressources-apercu">
   <div class="section-inner">
     <div class="reveal">
-      <p class="section-tag">Ressources</p>
       <h2 class="section-title">À lire, à écouter,<br>à réutiliser</h2>
       <p class="section-sub">Articles, infographies, webinaires, podcasts, deux BD et un récit illustré en libre accès. Un aperçu ci-dessous, tout le reste dans la bibliothèque.</p>
     </div>
@@ -542,7 +546,7 @@ document.documentElement.classList.add('js');
 <!-- COMMUNITY -->
 <div id="community">
   <div class="community-inner reveal">
-    <div class="comm-num">+1 000</div>
+    <div class="comm-num">1 200+</div>
     <div class="comm-label">membres · Communauté WhatsApp</div>
     <p class="comm-desc">Partage de ressources et d'outils IA, bonnes pratiques pédagogiques et un live mensuel pour échanger en direct.</p>
     <a href="https://chat.whatsapp.com/Bpy9TORsbJ3LMKL4y6nBkj" target="_blank" rel="noopener" class="btn btn-fill">Rejoindre la communauté</a>
@@ -553,7 +557,6 @@ document.documentElement.classList.add('js');
 <div class="section-wrap" id="contact">
   <div class="contact-grid">
     <div class="reveal">
-      <p class="section-tag">Contact</p>
       <h2 class="section-title">Travaillons<br>ensemble</h2>
       <p class="section-sub">Conférence, formation, atelier ou accompagnement : parlons de votre projet. Réponse rapide, y compris pour un simple conseil.</p>
       <div class="contact-channels">
@@ -561,17 +564,17 @@ document.documentElement.classList.add('js');
           <div class="channel-icon">
             <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="18" height="18" fill="none">
               <!-- Corps du calendrier -->
-              <rect x="12" y="20" width="56" height="48" rx="8" fill="#1d3db0" opacity="0.14"/>
-              <path d="M12 36 H68" stroke="#1d3db0" stroke-width="4" opacity="0.3"/>
+              <rect x="12" y="20" width="56" height="48" rx="8" fill="var(--accent)" opacity="0.14"/>
+              <path d="M12 36 H68" stroke="var(--accent)" stroke-width="4" opacity="0.3"/>
               <!-- Anneaux -->
-              <rect x="24" y="10" width="6" height="16" rx="3" fill="#1d3db0" opacity="0.5"/>
-              <rect x="50" y="10" width="6" height="16" rx="3" fill="#1d3db0" opacity="0.5"/>
+              <rect x="24" y="10" width="6" height="16" rx="3" fill="var(--accent)" opacity="0.5"/>
+              <rect x="50" y="10" width="6" height="16" rx="3" fill="var(--accent)" opacity="0.5"/>
               <!-- Jours -->
-              <circle cx="28" cy="48" r="3.5" fill="#1d3db0" opacity="0.5"/>
-              <circle cx="40" cy="48" r="3.5" fill="#1d3db0" opacity="0.5"/>
-              <circle cx="52" cy="48" r="3.5" fill="#1d3db0" opacity="0.5"/>
-              <circle cx="28" cy="59" r="3.5" fill="#1d3db0" opacity="0.5"/>
-              <circle cx="40" cy="59" r="3.5" fill="#1d3db0" opacity="0.5"/>
+              <circle cx="28" cy="48" r="3.5" fill="var(--accent)" opacity="0.5"/>
+              <circle cx="40" cy="48" r="3.5" fill="var(--accent)" opacity="0.5"/>
+              <circle cx="52" cy="48" r="3.5" fill="var(--accent)" opacity="0.5"/>
+              <circle cx="28" cy="59" r="3.5" fill="var(--accent)" opacity="0.5"/>
+              <circle cx="40" cy="59" r="3.5" fill="var(--accent)" opacity="0.5"/>
             </svg>
           </div> Réserver un échange : 30 min ou 1 h, à votre convenance
         </a>
@@ -587,8 +590,9 @@ document.documentElement.classList.add('js');
       <form id="contact-form" action="https://formspree.io/f/xnjgbdpw" method="POST">
         <input type="hidden" name="_subject" value="Nouveau message depuis ia.rochane.fr">
         <input type="hidden" name="_next" value="https://ia.rochane.fr/merci">
-        <div class="form-group"><label for="cf-nom">Nom</label><input type="text" id="cf-nom" name="nom" placeholder="Votre nom" autocomplete="name" required></div>
-        <div class="form-group"><label for="cf-email">Email</label><input type="email" id="cf-email" name="_replyto" placeholder="votre@email.com" autocomplete="email" required></div>
+        <p class="form-req-note"><span class="req" aria-hidden="true">*</span> Champs obligatoires</p>
+        <div class="form-group"><label for="cf-nom">Nom <span class="req" aria-hidden="true">*</span></label><input type="text" id="cf-nom" name="nom" placeholder="Votre nom" autocomplete="name" required></div>
+        <div class="form-group"><label for="cf-email">Email <span class="req" aria-hidden="true">*</span></label><input type="email" id="cf-email" name="_replyto" placeholder="votre@email.com" autocomplete="email" required></div>
         <div class="form-group">
           <label for="cf-type">Type d'intervention</label>
           <select id="cf-type" name="type">
@@ -600,13 +604,15 @@ document.documentElement.classList.add('js');
             <option>Autre</option>
           </select>
         </div>
-        <div class="form-group"><label for="cf-message">Message</label><textarea id="cf-message" name="message" placeholder="Décrivez votre projet..." required></textarea></div>
-        <button type="submit" class="btn btn-fill" style="width:100%;justify-content:center;" id="submit-btn">Envoyer</button>
-        <div id="form-success" style="display:none;margin-top:1rem;padding:1rem;background:var(--accent-light);border:1px solid rgba(29,61,176,0.2);border-radius:8px;color:var(--accent);font-size:0.88rem;font-weight:600;text-align:center;">
+        <div class="form-group"><label for="cf-message">Message <span class="req" aria-hidden="true">*</span></label><textarea id="cf-message" name="message" placeholder="Décrivez votre projet..." required></textarea></div>
+        <button type="submit" class="btn btn-fill btn-block" id="submit-btn">Envoyer</button>
+        <div aria-live="polite">
+        <div id="form-success" class="form-msg form-msg-ok" hidden>
           Message envoyé. Rochane reviendra vers vous rapidement.
         </div>
-        <div id="form-error" style="display:none;margin-top:1rem;padding:1rem;background:#fff0f0;border:1px solid rgba(220,0,0,0.2);border-radius:8px;color:#c00;font-size:0.88rem;text-align:center;">
-          Une erreur s'est produite. <a href="mailto:contact@rochane.fr" style="color:#c00;font-weight:600;">Contactez directement par email</a>
+        <div id="form-error" class="form-msg form-msg-err" role="alert" tabindex="-1" hidden>
+          Une erreur s'est produite. <a href="mailto:contact@rochane.fr">Contactez directement par email</a>
+        </div>
         </div>
       </form>
     </div>
@@ -618,7 +624,7 @@ document.documentElement.classList.add('js');
 <!-- FOOTER -->
 <footer>
   <div>© 2026 <strong>Rochane Kherbouche</strong> · Technopédagogue &amp; Ambassadeur IA</div>
-  <nav aria-label="Pied de page" style="display:flex;gap:1.2rem;flex-wrap:wrap;justify-content:center;">
+  <nav aria-label="Pied de page" class="footer-nav">
     <a href="/conferences">Conférences</a>
     <a href="/ateliers-formations">Ateliers &amp; formations</a>
     <a href="/accompagnement">Accompagnement</a>
@@ -631,7 +637,7 @@ document.documentElement.classList.add('js');
   </nav>
 </footer>
 
-<script src="/site.js?v=12" defer></script>
+<script src="/site.js?v=21" defer></script>
 
 </body>
 </html>

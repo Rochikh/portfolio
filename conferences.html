@@ -95,11 +95,13 @@
   ]
 }
 </script>
-<script>document.documentElement.classList.add('js');</script>
+<script>document.documentElement.classList.add('js');
+/* site.js absent ou bloqué : retour aux replis sans script */
+setTimeout(function(){if(window.__siteJs)return;document.documentElement.classList.remove('js');var f=document.querySelector('iframe[data-src]');if(f){f.src=f.getAttribute('data-src');f.removeAttribute('tabindex');}},2000);</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=13">
+<link rel="stylesheet" href="/styles.css?v=22">
 <script defer src="https://stats.rochane.fr/script.js"
   data-website-id="d6628a3f-0763-436a-9b70-88b17979457c"></script>
 </head>
@@ -107,7 +109,7 @@
 
 <a class="skip-link" href="#main">Aller au contenu</a>
 
-<nav id="main-nav">
+<nav id="main-nav" aria-label="Navigation principale">
   <a class="nav-logo" href="/">Rochane Kherbouche<span></span></a>
   <button class="nav-burger" id="nav-burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-menu">
     <span></span><span></span><span></span>
@@ -118,6 +120,7 @@
     <li><a href="/accompagnement">Accompagnement</a></li>
     <li><a href="/evaluer-ia">Évaluer avec l'IA</a></li>
     <li><a href="/ressources">Ressources</a></li>
+    <li><a href="/financement">Financement</a></li>
     <li><a href="/#livre">Livre</a></li>
     <li><a href="/#contact">Contact</a></li>
     <li><a href="https://cal.com/rochane/echange-avec-rochane" target="_blank" rel="noopener" class="nav-cta">Échanger sur votre projet</a></li>
@@ -129,7 +132,7 @@
 <!-- EN-TÊTE DE PAGE -->
 <div class="page-hero">
   <div class="reveal">
-    <div class="copy-header" aria-label="Conférences, 1 h à 2 h, présentiel ou distanciel, français et arabe">
+    <div class="copy-header">
       <div class="copy-field"><span class="cf-k">Matière</span><span class="cf-v">Conférences</span></div>
       <div class="copy-field"><span class="cf-k">Durée</span><span class="cf-v">1 h à 2 h</span></div>
       <div class="copy-field"><span class="cf-k">Langues</span><span class="cf-v">Français · arabe possible</span></div>
@@ -170,7 +173,6 @@
 <div class="section-wrap bg-off" id="themes">
   <div class="section-inner">
     <div class="reveal">
-      <p class="section-tag">Thèmes</p>
       <h2 class="section-title">Des sujets déjà donnés,<br>adaptés à votre contexte</h2>
       <p class="section-sub">Chaque titre ci-dessous a été donné en conférence. Le vôtre se construit lors de l'échange de cadrage.</p>
     </div>
@@ -194,7 +196,6 @@
 <div class="section-wrap" id="historique">
   <div class="section-inner">
   <div class="reveal">
-    <p class="section-tag">Terrain</p>
     <h2 class="section-title">15 conférences dans 6 pays</h2>
     <p class="section-sub">Universités, institutions publiques et organismes internationaux, du CELV (Conseil de l'Europe) à France Éducation International.</p>
   </div>
@@ -234,7 +235,7 @@
 <div class="section-wrap bg-off cta-band">
   <div class="section-inner reveal">
     <h2 class="section-title">Une conférence<br>à préparer ?</h2>
-    <p class="section-sub" style="margin-left:auto;margin-right:auto;">Parlons de votre événement, de votre audience et de la date : le reste se construit ensemble.</p>
+    <p class="section-sub">Parlons de votre événement, de votre audience et de la date : le reste se construit ensemble.</p>
     <div class="cta-actions">
       <a href="https://cal.com/rochane/echange-avec-rochane" target="_blank" rel="noopener" class="btn btn-fill">Préparer une conférence →</a>
       <a href="mailto:contact@rochane.fr" class="btn btn-outline">Écrire à contact@rochane.fr</a>
@@ -248,7 +249,7 @@
 
 <footer>
   <div>© 2026 <strong>Rochane Kherbouche</strong> · Technopédagogue &amp; Ambassadeur IA</div>
-  <nav aria-label="Pied de page" style="display:flex;gap:1.2rem;flex-wrap:wrap;justify-content:center;">
+  <nav aria-label="Pied de page" class="footer-nav">
     <a href="/conferences">Conférences</a>
     <a href="/ateliers-formations">Ateliers &amp; formations</a>
     <a href="/accompagnement">Accompagnement</a>
@@ -261,7 +262,7 @@
   </nav>
 </footer>
 
-<script src="/site.js?v=12" defer></script>
+<script src="/site.js?v=21" defer></script>
 
 </body>
 </html>

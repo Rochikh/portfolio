@@ -54,11 +54,13 @@
   ]
 }
 </script>
-<script>document.documentElement.classList.add('js');</script>
+<script>document.documentElement.classList.add('js');
+/* site.js absent ou bloqué : retour aux replis sans script */
+setTimeout(function(){if(window.__siteJs)return;document.documentElement.classList.remove('js');var f=document.querySelector('iframe[data-src]');if(f){f.src=f.getAttribute('data-src');f.removeAttribute('tabindex');}},2000);</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=13">
+<link rel="stylesheet" href="/styles.css?v=22">
 <style>
 /* Page veille : styles propres, préfixés vl-, sur les jetons de la charte « copie corrigée ». */
 .vl-wrap { max-width: 1200px; margin: 0 auto; padding: 0 3rem; }
@@ -106,7 +108,7 @@
 .vl-search { flex: 1 1 220px; min-width: 0; }
 .vl-search input { width: 100%; font: inherit; font-size: 0.92rem; padding: 0.55rem 0.75rem; border: 1px solid var(--line2); border-radius: var(--radius); background: var(--white); color: var(--text); }
 .vl-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-.vl-chip { font: inherit; font-size: 0.82rem; min-height: 36px; padding: 0.35rem 0.75rem; border: 1px solid var(--line2); border-radius: var(--radius); background: var(--white); color: var(--text); cursor: pointer; }
+.vl-chip { font: inherit; font-size: 0.875rem; min-height: 36px; padding: 0.35rem 0.75rem; border: 1px solid var(--line2); border-radius: var(--radius); background: var(--white); color: var(--text); cursor: pointer; }
 .vl-chip:hover { border-color: var(--accent); }
 .vl-chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--white); }
 .vl-count { font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted2); font-variant-numeric: tabular-nums; }
@@ -119,7 +121,7 @@
 .vl-cat-head p { margin-top: 0.3rem; font-size: 0.92rem; color: var(--muted); }
 .vl-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
 .vl-fiche { display: flex; flex-direction: column; gap: 0.7rem; min-width: 0; padding: 1.2rem 1.3rem; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); }
-.vl-lieu { display: flex; align-items: center; gap: 0.6rem; font-family: var(--font-mono); font-size: 0.78rem; font-weight: 500; color: var(--text); }
+.vl-lieu { display: flex; align-items: center; gap: 0.6rem; font-family: var(--font-mono); font-size: 0.75rem; font-weight: 500; color: var(--text); }
 .vl-lieu .fls { display: inline-flex; gap: 4px; }
 .vl-fiche h3 { font-size: 1.05rem; font-weight: 600; line-height: 1.4; color: var(--text); }
 .vl-detail { font-size: 0.9rem; line-height: 1.65; color: var(--muted); }
@@ -144,7 +146,7 @@
 
 <a class="skip-link" href="#main">Aller au contenu</a>
 
-<nav id="main-nav">
+<nav id="main-nav" aria-label="Navigation principale">
   <a class="nav-logo" href="/">Rochane Kherbouche<span></span></a>
   <button class="nav-burger" id="nav-burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-menu">
     <span></span><span></span><span></span>
@@ -155,6 +157,7 @@
     <li><a href="/accompagnement">Accompagnement</a></li>
     <li><a href="/evaluer-ia">Évaluer avec l'IA</a></li>
     <li><a href="/ressources">Ressources</a></li>
+    <li><a href="/financement">Financement</a></li>
     <li><a href="/#livre">Livre</a></li>
     <li><a href="/#contact">Contact</a></li>
     <li><a href="https://cal.com/rochane/echange-avec-rochane" target="_blank" rel="noopener" class="nav-cta">Échanger sur votre projet</a></li>
@@ -166,7 +169,7 @@
 <!-- EN-TÊTE DE PAGE -->
 <div class="page-hero">
   <div class="reveal">
-    <div class="copy-header" aria-label="Veille IA et éducation, mi-août à mi-octobre 2026">
+    <div class="copy-header">
       <div class="copy-field"><span class="cf-k">Nom</span><span class="cf-v">Kherbouche Rochane</span></div>
       <div class="copy-field"><span class="cf-k">Matière</span><span class="cf-v">Veille IA et éducation</span></div>
       <div class="copy-field"><span class="cf-k">Période</span><span class="cf-v">mi-août → mi-octobre 2026</span></div>
@@ -179,7 +182,6 @@
 
 <section class="vl-wrap vl-synth" aria-labelledby="vl-synth-t">
   <div class="vl-fil">
-    <p class="section-tag">Le fil rouge</p>
     <p class="vl-fil-txt">Distinguer ce que l'élève produit de ce qu'il ou elle apprend.</p>
   </div>
   <div>
@@ -319,7 +321,7 @@
 <div class="section-wrap bg-off cta-band">
   <div class="section-inner reveal">
     <h2 class="section-title">Ce sujet vous parle ?</h2>
-    <p class="section-sub" style="margin-left:auto;margin-right:auto;">Pour une conférence ou un atelier sur l'IA en formation, parlons de votre contexte.</p>
+    <p class="section-sub">Pour une conférence ou un atelier sur l'IA en formation, parlons de votre contexte.</p>
     <div class="cta-actions">
       <a href="https://cal.com/rochane/echange-avec-rochane" target="_blank" rel="noopener" class="btn btn-fill">Échanger sur votre projet →</a>
       <a href="mailto:contact@rochane.fr" class="btn btn-outline">Écrire à contact@rochane.fr</a>
@@ -332,7 +334,7 @@
 
 <footer>
   <div>© 2026 <strong>Rochane Kherbouche</strong> · Technopédagogue &amp; Ambassadeur IA</div>
-  <nav aria-label="Pied de page" style="display:flex;gap:1.2rem;flex-wrap:wrap;justify-content:center;">
+  <nav aria-label="Pied de page" class="footer-nav">
     <a href="/conferences">Conférences</a>
     <a href="/ateliers-formations">Ateliers &amp; formations</a>
     <a href="/accompagnement">Accompagnement</a>
@@ -384,7 +386,7 @@
   });
 })();
 </script>
-<script src="/site.js?v=12" defer></script>
+<script src="/site.js?v=21" defer></script>
 
 </body>
 </html>

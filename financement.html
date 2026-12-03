@@ -74,11 +74,13 @@
   ]
 }
 </script>
-<script>document.documentElement.classList.add('js');</script>
+<script>document.documentElement.classList.add('js');
+/* site.js absent ou bloqué : retour aux replis sans script */
+setTimeout(function(){if(window.__siteJs)return;document.documentElement.classList.remove('js');var f=document.querySelector('iframe[data-src]');if(f){f.src=f.getAttribute('data-src');f.removeAttribute('tabindex');}},2000);</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=13">
+<link rel="stylesheet" href="/styles.css?v=22">
 <script defer src="https://stats.rochane.fr/script.js"
   data-website-id="d6628a3f-0763-436a-9b70-88b17979457c"></script>
 </head>
@@ -86,7 +88,7 @@
 
 <a class="skip-link" href="#main">Aller au contenu</a>
 
-<nav id="main-nav">
+<nav id="main-nav" aria-label="Navigation principale">
   <a class="nav-logo" href="/">Rochane Kherbouche<span></span></a>
   <button class="nav-burger" id="nav-burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-menu">
     <span></span><span></span><span></span>
@@ -97,6 +99,7 @@
     <li><a href="/accompagnement">Accompagnement</a></li>
     <li><a href="/evaluer-ia">Évaluer avec l'IA</a></li>
     <li><a href="/ressources">Ressources</a></li>
+    <li><a href="/financement" aria-current="page">Financement</a></li>
     <li><a href="/#livre">Livre</a></li>
     <li><a href="/#contact">Contact</a></li>
     <li><a href="https://cal.com/rochane/echange-avec-rochane" target="_blank" rel="noopener" class="nav-cta">Échanger sur votre projet</a></li>
@@ -108,7 +111,7 @@
 <!-- EN-TÊTE DE PAGE -->
 <div class="page-hero">
   <div class="reveal">
-    <div class="copy-header" aria-label="Financement des interventions, cadre du conventionnement">
+    <div class="copy-header">
       <div class="copy-field"><span class="cf-k">Matière</span><span class="cf-v">Financement</span></div>
       <div class="copy-field"><span class="cf-k">Cadre</span><span class="cf-v">Convention de formation</span></div>
       <div class="copy-field"><span class="cf-k">Délai OPCO</span><span class="cf-v">Trois à cinq semaines</span></div>
@@ -132,7 +135,6 @@
 <div class="section-wrap bg-off" id="cadre">
   <div class="section-inner">
     <div class="reveal">
-      <p class="section-tag">Le cadre</p>
       <h2 class="section-title">Cinq financeurs,<br>une même convention</h2>
       <p class="section-sub">Le conventionnement passe par un organisme certifié. C'est lui qui porte la conformité administrative de l'action.</p>
     </div>
@@ -164,7 +166,6 @@
 <div class="section-wrap" id="limites">
   <div class="section-inner">
     <div class="reveal">
-      <p class="section-tag">Les limites</p>
       <h2 class="section-title">Ce que ce cadre<br>ne couvre pas</h2>
       <p class="section-sub">Autant le dire avant que vous montiez un dossier qui n'aboutira pas.</p>
     </div>
@@ -186,7 +187,6 @@
 <div class="section-wrap bg-off" id="deroulement">
   <div class="section-inner">
     <div class="reveal">
-      <p class="section-tag">Déroulement</p>
       <h2 class="section-title">De l'accord<br>à la formation</h2>
       <p class="section-sub">Cinq étapes. La quatrième est celle qui prend du temps, elle conditionne la date de l'intervention.</p>
     </div>
@@ -225,7 +225,6 @@
 <div class="section-wrap" id="pieces">
   <div class="section-inner">
     <div class="reveal">
-      <p class="section-tag">De votre côté</p>
       <h2 class="section-title">Ce qu'il faut<br>pour monter le dossier</h2>
       <p class="section-sub">Ce sont les éléments que demande le montage du dossier. Les avoir sous la main au premier échange évite un aller-retour.</p>
     </div>
@@ -257,7 +256,7 @@
 <div class="section-wrap bg-off cta-band">
   <div class="section-inner reveal">
     <h2 class="section-title">Un financement<br>à vérifier ?</h2>
-    <p class="section-sub" style="margin-left:auto;margin-right:auto;">Dites-moi quel financeur vous visez et à quelle échéance. Nous verrons si le calendrier tient.</p>
+    <p class="section-sub">Dites-moi quel financeur vous visez et à quelle échéance. Nous verrons si le calendrier tient.</p>
     <div class="cta-actions">
       <a href="/#contact" class="btn btn-fill">Écrire via le formulaire →</a>
       <a href="https://cal.com/rochane/echange-avec-rochane" target="_blank" rel="noopener" class="btn btn-outline">Réserver un échange</a>
@@ -270,7 +269,7 @@
 
 <footer>
   <div>© 2026 <strong>Rochane Kherbouche</strong> · Technopédagogue &amp; Ambassadeur IA</div>
-  <nav aria-label="Pied de page" style="display:flex;gap:1.2rem;flex-wrap:wrap;justify-content:center;">
+  <nav aria-label="Pied de page" class="footer-nav">
     <a href="/conferences">Conférences</a>
     <a href="/ateliers-formations">Ateliers &amp; formations</a>
     <a href="/accompagnement">Accompagnement</a>
@@ -283,7 +282,7 @@
   </nav>
 </footer>
 
-<script src="/site.js?v=12" defer></script>
+<script src="/site.js?v=21" defer></script>
 
 </body>
 </html>

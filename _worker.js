@@ -44,7 +44,7 @@ Rochane a été interviewé dans deux podcasts de plus de 30 minutes :
 Rochane a créé plusieurs outils IA gratuits pour la formation (Chat Bot Scenario Creator, VoxFolio, Argos Socratique, Compagnon de Route, FAQ Évaluer IA, Assistant de différenciation pédagogique, Déstabilisateur pédagogique, Générateur de transparence IA, Voix-atelier) ainsi que 15 infographies pédagogiques libres d'accès. Tout est listé sur la page Ressources : https://ia.rochane.fr/ressources
 
 === COMMUNAUTÉ ===
-Il anime une communauté WhatsApp de plus de 1 000 membres : partage de ressources et d'outils IA, bonnes pratiques pédagogiques, live mensuel.
+Il anime une communauté WhatsApp de plus de 1 200 membres : partage de ressources et d'outils IA, bonnes pratiques pédagogiques, live mensuel.
 
 === CE QUE ROCHANE NE FAIT PAS ===
 - Il ne fait pas de conférences en anglais.

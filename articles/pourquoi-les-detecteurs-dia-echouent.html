@@ -70,11 +70,13 @@
   ]
 }
 </script>
-<script>document.documentElement.classList.add('js');</script>
+<script>document.documentElement.classList.add('js');
+/* site.js absent ou bloqué : retour aux replis sans script */
+setTimeout(function(){if(window.__siteJs)return;document.documentElement.classList.remove('js');var f=document.querySelector('iframe[data-src]');if(f){f.src=f.getAttribute('data-src');f.removeAttribute('tabindex');}},2000);</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=13">
+<link rel="stylesheet" href="/styles.css?v=22">
 <script defer src="https://stats.rochane.fr/script.js"
   data-website-id="d6628a3f-0763-436a-9b70-88b17979457c"></script>
 </head>
@@ -84,7 +86,7 @@
 <a class="skip-link" href="#main">Aller au contenu</a>
 
 <!-- NAV -->
-<nav id="main-nav">
+<nav id="main-nav" aria-label="Navigation principale">
   <a class="nav-logo" href="/">Rochane Kherbouche<span></span></a>
   <button class="nav-burger" id="nav-burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-menu">
     <span></span><span></span><span></span>
@@ -95,6 +97,7 @@
     <li><a href="/accompagnement">Accompagnement</a></li>
     <li><a href="/evaluer-ia">Évaluer avec l'IA</a></li>
     <li><a href="/ressources" aria-current="page">Ressources</a></li>
+    <li><a href="/financement">Financement</a></li>
     <li><a href="/#livre">Livre</a></li>
     <li><a href="/#contact">Contact</a></li>
     <li><a href="https://cal.com/rochane/echange-avec-rochane" target="_blank" rel="noopener" class="nav-cta">Échanger sur votre projet</a></li>
@@ -104,9 +107,10 @@
 <main id="main">
 
 <article class="article-wrap">
-  <p class="article-eyebrow">Article · Évaluation &amp; IA</p>
+  <p class="article-back"><a href="/ressources#articles"><span aria-hidden="true">←</span> Tous les articles</a></p>
   <h1 class="article-h1">Pourquoi les détecteurs d'IA échouent, et que faire à la place</h1>
   <p class="article-deck">On croit qu'un meilleur détecteur réglera le problème. La course est déjà perdue, et pendant qu'on la mène, on se trompe de combat.</p>
+  <p class="article-eyebrow">Article · Évaluation &amp; IA</p>
   <p class="article-meta">Publié le 18 juillet 2026 · 4 min de lecture</p>
 
   <div class="article-prose">
@@ -134,6 +138,7 @@
     <p>Reste ce formateur, et ses douze heures. Rendues à la conception d'un travail qui donne envie, au retour qui fait progresser, à l'accompagnement de celles et ceux qui veulent apprendre, elles feraient enfin leur travail. C'est là, dans l'envie d'apprendre, que se gagne l'évaluation. C'est elle qui mérite nos douze heures.</p>
 
   </div>
+  <p class="article-back article-back-fin"><a href="/ressources#articles"><span aria-hidden="true">←</span> Tous les articles</a></p>
 </article>
 
 <!-- POUR ALLER PLUS LOIN -->
@@ -147,7 +152,7 @@
 <div class="section-wrap bg-off cta-band">
   <div class="section-inner reveal">
     <h2 class="section-title">Ce sujet vous parle ?</h2>
-    <p class="section-sub" style="margin-left:auto;margin-right:auto;">Ce texte prolonge le livre « Évaluer en formation à l'ère de l'IA générative ». Pour une conférence ou un atelier sur l'évaluation, parlons de votre contexte.</p>
+    <p class="section-sub">Ce texte prolonge le livre « Évaluer en formation à l'ère de l'IA générative ». Pour une conférence ou un atelier sur l'évaluation, parlons de votre contexte.</p>
     <div class="cta-actions">
       <a href="https://cal.com/rochane/echange-avec-rochane" target="_blank" rel="noopener" class="btn btn-fill">Échanger sur votre projet →</a>
       <a href="mailto:contact@rochane.fr" class="btn btn-outline">Écrire à contact@rochane.fr</a>
@@ -160,7 +165,7 @@
 
 <footer>
   <div>© 2026 <strong>Rochane Kherbouche</strong> · Technopédagogue &amp; Ambassadeur IA</div>
-  <nav aria-label="Pied de page" style="display:flex;gap:1.2rem;flex-wrap:wrap;justify-content:center;">
+  <nav aria-label="Pied de page" class="footer-nav">
     <a href="/conferences">Conférences</a>
     <a href="/ateliers-formations">Ateliers &amp; formations</a>
     <a href="/accompagnement">Accompagnement</a>
@@ -173,7 +178,7 @@
   </nav>
 </footer>
 
-<script src="/site.js?v=12" defer></script>
+<script src="/site.js?v=21" defer></script>
 
 </body>
 </html>
