@@ -18,3 +18,6 @@ docs/
 AUDIT-DESIGN.md
 PRODUCT.md
 .impeccable/
+
+# Archives de livraison deposees a la racine (hors site)
+*.zip
