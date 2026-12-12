@@ -176,7 +176,10 @@ La ligne Page: indique ou le contenu se trouve sur le site : elle peut etre cite
   URL: https://fr.linkedin.com/pulse/lia-pour-une-%C3%A9ducation-inclusive-r%C3%A9duire-la-fracture-kherbouche-jovde
   Page: https://ia.rochane.fr/ressources
 
-## Podcasts (2)
+## Podcasts (3)
+- Never Stop Learning · Épisode 113: Comment évaluer les compétences lorsque l'IA participe au travail ?. Un bon livrable ne prouve plus la maîtrise. Évaluer les décisions, les vérifications et les propositions écartées, l'intérêt d'un bref oral, et trois modifications simples pour une évaluation existante.
+  URL: https://podcast.ausha.co/never-stop-learning/episode-113-rochane-kherbouche-comment-evaluer-les-competences-lorsque-l-ia-participe-au-travail
+  Page: https://ia.rochane.fr/ressources
 - Rendez-vous en terre digitale: L'évaluation à l'heure de l'IA Générative. Les trois postures face à l'IA dans l'évaluation : résistante, collaborative, formative. Basé sur l'enquête du livre (67% des évaluations jugées vulnérables face à l'IA).
   URL: https://podcast.ausha.co/rendez-vous-en-terre-digitale/rochane
   Page: https://ia.rochane.fr/ressources
@@ -294,7 +297,7 @@ La ligne Page: indique ou le contenu se trouve sur le site : elle peut etre cite
   R: Oui : des conférences de 1 h à 2 h pour événements, journées d'étude et séminaires, en présentiel ou à distance. 16 conférences ont déjà été données dans 6 pays, sur l'évaluation à l'ère de l'IA générative, les usages pédagogiques de l'IA, l'esprit critique ou l'IA et l'emploi.
   Page: https://ia.rochane.fr/faq
 - Où trouver des ressources gratuites sur l'IA en formation ?
-  R: La bibliothèque du site rassemble 53 ressources en libre accès : 4 jeux et planches animées, 9 outils IA pour la formation, 6 guides pratiques, 19 infographies pédagogiques, 7 articles, 3 webinaires, 2 podcasts, 2 BD et 1 récit illustré. Chaque ressource prolonge une intervention ou un chapitre du livre.
+  R: La bibliothèque du site rassemble 54 ressources en libre accès : 4 jeux et planches animées, 9 outils IA pour la formation, 6 guides pratiques, 19 infographies pédagogiques, 7 articles, 3 webinaires, 3 podcasts, 2 BD et 1 récit illustré. Chaque ressource prolonge une intervention ou un chapitre du livre.
   Page: https://ia.rochane.fr/faq
 - Comment contacter Rochane Kherbouche ?
   R: Par email à contact@rochane.fr, ou en réservant directement un créneau d'échange de 30 minutes ou 1 heure. Les tarifs sont établis au cas par cas selon le contexte.
