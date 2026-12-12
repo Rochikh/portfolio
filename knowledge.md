@@ -194,7 +194,7 @@ La ligne Page: indique ou le contenu se trouve sur le site : elle peut etre cite
   Page: https://ia.rochane.fr/evaluer-ia
 
 ## Formations et ateliers (23)
-- Juger avec l'IA dans sa discipline (Forum-FCIERI 2026 · Tunis)
+- Juger avec l'IA dans sa discipline (Forum-FCIERI 2026 · Tunis · Formation de 2 jours, oct. 2026)
   Page: https://ia.rochane.fr/ateliers-formations
 - Initiation au protocole d'audit des évaluations (CoP LiteratIA · AQPC, Québec, à distance)
   Page: https://ia.rochane.fr/ateliers-formations
