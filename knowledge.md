@@ -162,6 +162,8 @@ La ligne Page: indique ou le contenu se trouve sur le site : elle peut etre cite
 ## Conferences (16)
 - Évaluer à l'université quand l'IA générative peut rédiger la copie, Semiweb Sorbonne Université (En ligne, France Évaluation & IA, Déc. 2026)
   Page: https://ia.rochane.fr/conferences
+- Évaluation en formation à l'ère de l'IA générative, webinaire AIPU section suisse (En ligne, Suisse Évaluation & IA, Oct. 2026)
+  Page: https://ia.rochane.fr/conferences
 - L'évaluation à l'ère de l'IA générative, Haute École Francisco Ferrer (Bruxelles Évaluation & IA, Mai 2026)
   Page: https://ia.rochane.fr/conferences
 - L'évaluation à l'ère de l'IA, Network Meeting AI-LANG (Graz, Autriche CELV, Avril 2026)
@@ -190,8 +192,6 @@ La ligne Page: indique ou le contenu se trouve sur le site : elle peut etre cite
   Page: https://ia.rochane.fr/conferences
 - Forum Citoyen de l'Innovation en Éducation, Sousse (Sousse Innovation)
   Page: https://ia.rochane.fr/conferences
-- Évaluation en formation à l'ère de l'IA générative, webinaire AIPU section suisse (En ligne, Suisse Évaluation & IA, Oct. 2026)
-  Page: https://ia.rochane.fr/evaluer-ia
 
 ## Formations et ateliers (23)
 - Juger avec l'IA dans sa discipline (Forum-FCIERI 2026 · Tunis · Formation de 2 jours, oct. 2026)
