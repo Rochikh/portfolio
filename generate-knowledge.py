@@ -72,7 +72,7 @@ EXPECTED = {
     "guides": 6,
     "jeux": 4,
     "articles": 7,
-    "podcasts": 2,
+    "podcasts": 3,
     "conferences": 16,
     "formations": 23,
     "webinaires": 3,
