@@ -66,7 +66,7 @@ PRIORITY = {
 # A bump a chaque ressource ajoutee ou retiree, comme les compteurs des pages HTML.
 # Tout ecart, par defaut comme par exces, abandonne la generation.
 EXPECTED = {
-    "infographies": 21,
+    "infographies": 19,
     "bd": 3,
     "projets": 9,
     "guides": 6,

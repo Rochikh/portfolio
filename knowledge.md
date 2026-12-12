@@ -20,33 +20,27 @@ La ligne Page: indique ou le contenu se trouve sur le site : elle peut etre cite
   Extrait gratuit et infos: https://livre.rochane.fr
   Page: https://ia.rochane.fr/
 
-## Infographies (21)
-- N°21 Philosophie centrale : évaluation et IA
+## Infographies (19)
+- N°19 Philosophie centrale : évaluation et IA
   URL: https://ia-evaluation.rochane.fr/
   Page: https://ia.rochane.fr/ressources
-- N°20 Comment parler à une IA ? Cadres cognitifs et machines à prédire
+- N°18 Comment parler à une IA ? Cadres cognitifs et machines à prédire
   URL: https://ia-lakoff.rochane.fr/
   Page: https://ia.rochane.fr/ressources
-- N°19 Comprendre l'IA : du dé au neurone
+- N°17 Comprendre l'IA : du dé au neurone
   URL: https://ia-bases.rochane.fr/
   Page: https://ia.rochane.fr/ressources
-- N°18 L'ère post-universitaire, d'après « Ne faites plus d'études ! »
-  URL: https://nefaitesplusdetudes.rochane.fr/
-  Page: https://ia.rochane.fr/ressources
-- N°17 L'IA à l'école, tour du monde de la rentrée 2026
+- N°16 L'IA à l'école, tour du monde de la rentrée 2026
   URL: /veille-ia-rentree-2026
   Page: https://ia.rochane.fr/ressources
-- N°16 Comment les machines ont appris à parler
+- N°15 Comment les machines ont appris à parler
   URL: https://ia-histoire.rochane.fr/
   Page: https://ia.rochane.fr/ressources
-- N°15 Quand l'IA aide trop, ce qui s'efface en silence
+- N°14 Quand l'IA aide trop, ce qui s'efface en silence
   URL: https://ia-persistance.rochane.fr/
   Page: https://ia.rochane.fr/ressources
-- N°14 IA et consommation énergétique
+- N°13 IA et consommation énergétique
   URL: https://ia-conso.rochane.fr/
-  Page: https://ia.rochane.fr/ressources
-- N°13 L'IA avec esprit critique
-  URL: https://ia-critique.rochane.fr/
   Page: https://ia.rochane.fr/ressources
 - N°12 Comprendre l'IA en 5 concepts
   URL: https://ia-demystifiee.rochane.fr/
@@ -300,7 +294,7 @@ La ligne Page: indique ou le contenu se trouve sur le site : elle peut etre cite
   R: Oui : des conférences de 1 h à 2 h pour événements, journées d'étude et séminaires, en présentiel ou à distance. 16 conférences ont déjà été données dans 6 pays, sur l'évaluation à l'ère de l'IA générative, les usages pédagogiques de l'IA, l'esprit critique ou l'IA et l'emploi.
   Page: https://ia.rochane.fr/faq
 - Où trouver des ressources gratuites sur l'IA en formation ?
-  R: La bibliothèque du site rassemble 55 ressources en libre accès : 4 jeux et planches animées, 9 outils IA pour la formation, 6 guides pratiques, 21 infographies pédagogiques, 7 articles, 3 webinaires, 2 podcasts, 2 BD et 1 récit illustré. Chaque ressource prolonge une intervention ou un chapitre du livre.
+  R: La bibliothèque du site rassemble 53 ressources en libre accès : 4 jeux et planches animées, 9 outils IA pour la formation, 6 guides pratiques, 19 infographies pédagogiques, 7 articles, 3 webinaires, 2 podcasts, 2 BD et 1 récit illustré. Chaque ressource prolonge une intervention ou un chapitre du livre.
   Page: https://ia.rochane.fr/faq
 - Comment contacter Rochane Kherbouche ?
   R: Par email à contact@rochane.fr, ou en réservant directement un créneau d'échange de 30 minutes ou 1 heure. Les tarifs sont établis au cas par cas selon le contexte.
