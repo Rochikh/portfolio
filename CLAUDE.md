@@ -16,7 +16,7 @@ Ce guide fait foi : s'il diverge du site, corriger le guide. Détails annexes : 
 
 - `index.html`, pages parcours (`conferences.html`, `ateliers-formations.html`,
   `accompagnement.html`, `evaluer-ia.html`), `ressources.html`, `faq.html`,
-  `financement.html` (référence pour toute mention de financement), `articles/<slug>.html`.
+  `articles/<slug>.html`. Plus de page `financement.html` (supprimée en décembre 2026).
 - `styles.css` et `site.js` partagés (le widget chatbot est injecté par `site.js`).
 - `knowledge.md` : dérivé des pages, **jamais édité à la main**. SYSTEM_PROMPT dans `_worker.js`.
 - Hors site, ignorés par `.gitignore` : `pedago-fiches/`, `_templates/`, `crfpa/`. Tout
@@ -41,7 +41,7 @@ push : `Bruxelles Formation`, `expert`, tiret cadratin, `soundcloud|numericast`.
 ## Règles de fond
 
 1. **Cache-busting** : toute modif de `styles.css` ou `site.js` incrémente `?v=N` sur
-   toutes les pages (état courant : `styles.css?v=23`, `site.js?v=21`).
+   toutes les pages (état courant : `styles.css?v=24`, `site.js?v=21`).
 2. **Compteurs** : recenser par `grep` du chiffre ET du mot sur toutes les pages. Connus :
    `.stats-card` et cartes offres de l'accueil, sous-titres des pages parcours, boutons
    de filtre, `Volume`, titres de section (en toutes lettres) et **4 copies** de la meta
@@ -56,11 +56,9 @@ push : `Bruxelles Formation`, `expert`, tiret cadratin, `soundcloud|numericast`.
 - Jamais « **expert IA** ». Titre : « Technopédagogue & Ambassadeur IA ».
 - Jamais l'organisme « **Bruxelles Formation** » (texte, logo, métadonnées, `knowledge.md`).
 - Basé en France près de Lille, actif à Bruxelles et à l'international. Jamais « basé à Bruxelles ».
-- Jamais « **Certifié Qualiopi** », ni logo Qualiopi, ni « organisme de formation » pour
-  Rochane. Seule formulation : interventions conventionnables par un organisme certifié
-  Qualiopi (**AUTONOMIA Formation**, NDA **42 68 02034 68**), Rochane **formateur porté**.
-- Jamais de promesse **CPF** ni de mention **EDOF**. Délai de trois à cinq semaines :
-  **OPCO uniquement**. Catégorie d'action de la certification : ne jamais l'écrire.
+- Aucun contrat avec AUTONOMIA Formation : jamais « **AUTONOMIA** », « **Qualiopi** »,
+  « formateur porté », conventionnement, **OPCO**, **CPF** ni **EDOF**, et aucune page ni
+  bloc de financement. Jamais « organisme de formation » pour Rochane. Tarifs : au cas par cas.
 - Rien d'inventé (chiffres, clients, citations, résultats). Aucun tiret cadratin.
 - Préserver le livre (Chronique Sociale, 2026), Ambassadeur IA France Num, les références
   institutionnelles, outils, articles, interventions internationales.

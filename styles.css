@@ -1781,21 +1781,7 @@ footer a:hover { color: var(--accent); }
 .page-list li strong { color: var(--text); font-weight: 600; }
 
 .cta-band { text-align: left; }
-/* Bloc financement de l'accueil : filet haut comme les cartes statiques */
-.fin-bloc {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-  gap: 0.75rem 2.5rem;
-  margin-top: 2.5rem;
-  padding-top: 1.25rem;
-  border-top: 2px solid var(--text);
-}
-.fin-title { font-family: var(--font-display); font-size: var(--fs-num); font-weight: 700; line-height: 1.2; }
-.fin-text { color: var(--text); max-width: 62ch; margin-bottom: 0.75rem; }
-.fin-bloc .link-arrow { color: var(--accent); font-size: var(--fs-body); font-weight: 600; }
-@media (max-width: 53.75em) { .fin-bloc { grid-template-columns: 1fr; } }
-
-/* Tarifs et conventionnement : texte de décision, à la taille du corps */
+/* Tarifs : texte de décision, à la taille du corps */
 .cta-band .hero-note { font-size: var(--fs-body); color: var(--text); }
 .hero-faits { font-size: var(--fs-body); color: var(--text); max-width: 62ch; }
 .hero-faits + .hero-faits { margin-top: 0.4rem; }
@@ -2082,10 +2068,9 @@ html:not(.js) #livre .book-visual:has(iframe[data-src]:not([src])) .book-polaroi
   #livre .book-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; margin: 1.1rem 0; }
 
   .section-sub { margin-bottom: 1.5rem; }
-  .fin-bloc { margin-top: 1.5rem; }
 
   /* Interlignes de lecture sur petit écran */
-  .hero-sub, .section-sub, .page-lead, #livre .book-text p, .fin-text, .offer-desc, .proj-desc { line-height: 1.5; }
+  .hero-sub, .section-sub, .page-lead, #livre .book-text p, .offer-desc, .proj-desc { line-height: 1.5; }
   .hero-sub { margin-bottom: 1.5rem; }
   .stats-card { padding: 0.9rem 0.5rem; }
   .logo-chip { font-size: var(--fs-small); line-height: 1.75rem; }
