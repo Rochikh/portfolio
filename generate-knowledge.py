@@ -41,7 +41,7 @@ PAGES_DESC = [
     (SITE + "/ateliers-formations", "ateliers et formations IA pour les equipes : deroulement, themes, historique des sessions"),
     (SITE + "/accompagnement", "accompagnement des organisations : demarche en quatre temps, perimetre, etudes de cas"),
     (SITE + "/evaluer-ia", "evaluer a l'ere de l'IA generative : le livre, les outils dedies, les publications"),
-    (SITE + "/ressources", "bibliotheque en libre acces : outils, guides pratiques, infographies, articles, webinaires, podcasts, BD, recit illustre"),
+    (SITE + "/ressources", "bibliotheque en libre acces : jeux et planches animees, outils, guides pratiques, infographies, articles, webinaires, podcasts, BD, recit illustre"),
     (SITE + "/faq", "questions frequentes : accompagnement IA pour organisme de formation, formation des formateurs, presence France-Belgique, contact"),
 ]
 
@@ -55,6 +55,7 @@ PRIORITY = {
     "bd": ["ressources.html", "index.html"],
     "projets": ["ressources.html", "evaluer-ia.html", "accompagnement.html", "index.html"],
     "guides": ["ressources.html"],
+    "jeux": ["ressources.html"],
     "articles": ["ressources.html", "evaluer-ia.html", "index.html"],
     "podcasts": ["ressources.html", "evaluer-ia.html", "index.html"],
     "webinaires": ["ressources.html", "index.html"],
@@ -65,10 +66,11 @@ PRIORITY = {
 # A bump a chaque ressource ajoutee ou retiree, comme les compteurs des pages HTML.
 # Tout ecart, par defaut comme par exces, abandonne la generation.
 EXPECTED = {
-    "infographies": 17,
+    "infographies": 19,
     "bd": 3,
-    "projets": 8,
-    "guides": 5,
+    "projets": 9,
+    "guides": 6,
+    "jeux": 4,
     "articles": 7,
     "podcasts": 2,
     "conferences": 16,
@@ -212,8 +214,22 @@ def main(src_dir, dst):
             return proj_re.findall(doc)
         return finder
 
+    # Jeux et planches animees : rubrique dediee de ressources.html. Leurs URL
+    # sont exclues des projets, car l'accueil met le jeu en avant parmi les
+    # outils phares et serait sinon compte deux fois.
+    jeux = check("jeux",
+                 collect(docs, "jeux", in_section("jeux"), key=lambda it: it[0]), dst)
+    jeux_urls = {url for (url, _, _), _ in jeux}
+    out.append(f"## Jeux et planches animees ({len(jeux)})")
+    for (url, name, desc), page in jeux:
+        if url.startswith('/'):
+            url = SITE + url
+        out += [f"- {clean(name)}: {clean(desc)}", f"  URL: {url}", f"  Page: {page}"]
+    out.append("")
+
     projs = check("projets",
-                  collect(docs, "projets", in_section("outils"), key=lambda it: it[0]), dst)
+                  [p for p in collect(docs, "projets", in_section("outils"), key=lambda it: it[0])
+                   if p[0][0] not in jeux_urls], dst)
     out.append(f"## Projets et outils ({len(projs)})")
     for (url, name, desc), page in projs:
         out += [f"- {clean(name)}: {clean(desc)}", f"  URL: {url}", f"  Page: {page}"]

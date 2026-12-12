@@ -11,7 +11,7 @@ La ligne Page: indique ou le contenu se trouve sur le site : elle peut etre cite
 - https://ia.rochane.fr/ateliers-formations : ateliers et formations IA pour les equipes : deroulement, themes, historique des sessions
 - https://ia.rochane.fr/accompagnement : accompagnement des organisations : demarche en quatre temps, perimetre, etudes de cas
 - https://ia.rochane.fr/evaluer-ia : evaluer a l'ere de l'IA generative : le livre, les outils dedies, les publications
-- https://ia.rochane.fr/ressources : bibliotheque en libre acces : outils, guides pratiques, infographies, articles, webinaires, podcasts, BD, recit illustre
+- https://ia.rochane.fr/ressources : bibliotheque en libre acces : jeux et planches animees, outils, guides pratiques, infographies, articles, webinaires, podcasts, BD, recit illustre
 - https://ia.rochane.fr/faq : questions frequentes : accompagnement IA pour organisme de formation, formation des formateurs, presence France-Belgique, contact
 
 ## Livre
@@ -20,21 +20,27 @@ La ligne Page: indique ou le contenu se trouve sur le site : elle peut etre cite
   Extrait gratuit et infos: https://livre.rochane.fr
   Page: https://ia.rochane.fr/
 
-## Infographies (17)
-- N°17 L'IA à l'école, tour du monde de la rentrée 2026
+## Infographies (19)
+- N°19 Philosophie centrale : évaluation et IA
+  URL: https://ia-evaluation.rochane.fr/
+  Page: https://ia.rochane.fr/ressources
+- N°18 Comment parler à une IA ? Cadres cognitifs et machines à prédire
+  URL: https://ia-lakoff.rochane.fr/
+  Page: https://ia.rochane.fr/ressources
+- N°17 Comprendre l'IA : du dé au neurone
+  URL: https://ia-bases.rochane.fr/
+  Page: https://ia.rochane.fr/ressources
+- N°16 L'IA à l'école, tour du monde de la rentrée 2026
   URL: /veille-ia-rentree-2026
   Page: https://ia.rochane.fr/ressources
-- N°16 Comment les machines ont appris à parler
+- N°15 Comment les machines ont appris à parler
   URL: https://ia-histoire.rochane.fr/
   Page: https://ia.rochane.fr/ressources
-- N°15 Quand l'IA aide trop, ce qui s'efface en silence
+- N°14 Quand l'IA aide trop, ce qui s'efface en silence
   URL: https://ia-persistance.rochane.fr/
   Page: https://ia.rochane.fr/ressources
-- N°14 IA et consommation énergétique
+- N°13 IA et consommation énergétique
   URL: https://ia-conso.rochane.fr/
-  Page: https://ia.rochane.fr/ressources
-- N°13 L'IA avec esprit critique
-  URL: https://ia-critique.rochane.fr/
   Page: https://ia.rochane.fr/ressources
 - N°12 Comprendre l'IA en 5 concepts
   URL: https://ia-demystifiee.rochane.fr/
@@ -84,7 +90,24 @@ La ligne Page: indique ou le contenu se trouve sur le site : elle peut etre cite
   URL: https://echafaudage.rochane.fr/
   Page: https://ia.rochane.fr/ressources
 
-## Projets et outils (8)
+## Jeux et planches animees (4)
+- Les 19 compétences de la culture de l'IA: Les 19 compétences du cadre OCDE / Commission européenne (2026), réparties en quatre domaines, avec un exemple simple pour chacune.
+  URL: https://ia.rochane.fr/19-competences/
+  Page: https://ia.rochane.fr/ressources
+- Le jeu des 19 compétences: Un jeu de sept minutes pour situer sa culture de l'IA : une situation par compétence, un score par domaine et le corrigé à la fin.
+  URL: https://ia.rochane.fr/19-competences/jeu/
+  Page: https://ia.rochane.fr/ressources
+- Esprit critique : de quoi parle-t-on ?: Sept planches animées pour comprendre ce que recouvre l'esprit critique et pourquoi il ne se transporte pas tout seul d'un domaine à l'autre. D'après la série vidéo d'EduKey.
+  URL: https://ia.rochane.fr/esprit-critique/
+  Page: https://ia.rochane.fr/ressources
+- Vidéo diffusée, vidéo apprise ? Le modèle ICAP: Sept planches animées sur le modèle ICAP appliqué à la vidéo : quatre façons de regarder la même vidéo, ce que chacune laisse, et les limites du modèle. D'après Chi et Wylie (2014).
+  URL: https://ia.rochane.fr/icap-video/
+  Page: https://ia.rochane.fr/ressources
+
+## Projets et outils (9)
+- Tableau de spécification: Vérifier l'alignement d'un test : objectifs en lignes, questions en colonnes, total par objectif, niveau visé, format et fonction de chaque question, puis diagnostic automatique. Les données restent dans votre navigateur.
+  URL: https://quizz.rochane.fr/
+  Page: https://ia.rochane.fr/ressources
 - Chat Bot Scenario Creator: Créer des scénarios conversationnels avec l'IA pour concevoir des formations interactives et engageantes.
   URL: https://scenariocreator.rochane.fr/
   Page: https://ia.rochane.fr/ressources
@@ -110,7 +133,7 @@ La ligne Page: indique ou le contenu se trouve sur le site : elle peut etre cite
   URL: https://ia-generateurtransparence.rochane.fr/
   Page: https://ia.rochane.fr/ressources
 
-## Guides pratiques (5)
+## Guides pratiques (6)
 - Voix-atelier: Protocole en quatre temps pour produire avec l'IA sans perdre sa voix. Alterne parole humaine brute (T1, T3) et traitement analytique (T2), puis assemble sous contrainte (T4). Skill Claude et prompts portables disponibles.
   URL: https://voix-atelier.rochane.fr/
   Page: https://ia.rochane.fr/ressources
@@ -125,6 +148,9 @@ La ligne Page: indique ou le contenu se trouve sur le site : elle peut etre cite
   Page: https://ia.rochane.fr/ressources
 - Analyser et renforcer une évaluation à l'ère de l'IA générative: Co-écrit avec le Pôle d'expertise interordres, ce scénario reprend la grille RCTM de mon livre. Il fait examiner une évaluation selon quatre dimensions (reproductibilité, contextualisation, tacitité, multimodalité), puis proposer une modification ciblée pour chacune. Il s'adresse au personnel enseignant, aux conseiller·ères pédagogiques et aux technopédagogues de tous les ordres d'enseignement. Le Pôle l'a classé « Incontournable ». Il prolonge l'atelier donné à la CoP LiteratIA (AQPC) en septembre 2026.
   URL: https://www.campus-expertise.gouv.qc.ca/ressources/analyser-renforcer-evaluation-iag-scenario/
+  Page: https://ia.rochane.fr/ressources
+- SimuLang : préparer un entretien d'embauche en langue cible avec l'IA: Scénario pédagogique conçu pour le groupe AI-LANG du CELV (Graz, 2026) : des demandeurs d'emploi adultes s'entraînent à l'entretien d'embauche en français ou en néerlandais professionnel, avec un LLM intégré à une séquence Moodle (progression A2 vers B1). Page en anglais.
+  URL: https://celv.rochane.fr/
   Page: https://ia.rochane.fr/ressources
 
 ## Articles (7)
@@ -268,7 +294,7 @@ La ligne Page: indique ou le contenu se trouve sur le site : elle peut etre cite
   R: Oui : des conférences de 1 h à 2 h pour événements, journées d'étude et séminaires, en présentiel ou à distance. 16 conférences ont déjà été données dans 6 pays, sur l'évaluation à l'ère de l'IA générative, les usages pédagogiques de l'IA, l'esprit critique ou l'IA et l'emploi.
   Page: https://ia.rochane.fr/faq
 - Où trouver des ressources gratuites sur l'IA en formation ?
-  R: La bibliothèque du site rassemble 45 ressources en libre accès : 8 outils IA pour la formation, 5 guides pratiques, 17 infographies pédagogiques, 7 articles, 3 webinaires, 2 podcasts, 2 BD et 1 récit illustré. Chaque ressource prolonge une intervention ou un chapitre du livre.
+  R: La bibliothèque du site rassemble 53 ressources en libre accès : 4 jeux et planches animées, 9 outils IA pour la formation, 6 guides pratiques, 19 infographies pédagogiques, 7 articles, 3 webinaires, 2 podcasts, 2 BD et 1 récit illustré. Chaque ressource prolonge une intervention ou un chapitre du livre.
   Page: https://ia.rochane.fr/faq
 - Comment contacter Rochane Kherbouche ?
   R: Par email à contact@rochane.fr, ou en réservant directement un créneau d'échange de 30 minutes ou 1 heure. Les tarifs sont établis au cas par cas selon le contexte.

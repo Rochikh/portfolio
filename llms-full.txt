@@ -46,9 +46,17 @@ Manuel pratique pour repenser l'évaluation des apprentissages, paru le 25 juin 
 
 ### Bibliothèque de ressources
 https://ia.rochane.fr/ressources
-45 ressources en libre accès : 8 outils IA pour la formation, 5 guides pratiques, 17 infographies pédagogiques, 7 articles, 3 webinaires, 2 podcasts, 2 BD et 1 récit illustré.
+53 ressources en libre accès : 4 jeux et planches animées, 9 outils IA pour la formation, 6 guides pratiques, 19 infographies pédagogiques, 7 articles, 3 webinaires, 2 podcasts, 2 BD et 1 récit illustré.
 
 ## Projets
+
+### Les 19 compétences de la culture de l'IA
+https://ia.rochane.fr/19-competences/
+Les 19 compétences du cadre OCDE / Commission européenne (2026), réparties en quatre domaines, avec un exemple simple pour chacune. Jeu de positionnement associé (sept minutes, une situation par compétence, score par domaine, corrigé) : https://ia.rochane.fr/19-competences/jeu/
+
+### Tableau de spécification
+https://quizz.rochane.fr/
+Vérifie l'alignement d'un test : objectifs en lignes, questions en colonnes, total par objectif, niveau visé, format et fonction de chaque question, diagnostic automatique. Les données restent dans le navigateur.
 
 ### Compagnon de Route
 https://ia-cr.rochane.fr/
@@ -100,6 +108,8 @@ Co-écrit avec le Pôle d'expertise interordres, ce scénario reprend la grille 
 
 ### Communauté IArena Educative
 1 200 membres francophones : partage de ressources et d'outils IA, bonnes pratiques pédagogiques, live mensuel.
+Bibliothèque des lives : https://lives.rochane.fr/
+Archive des échanges de la communauté : https://dialogue.rochane.fr/
 
 ## Contact
 
