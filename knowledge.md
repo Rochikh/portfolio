@@ -7,7 +7,7 @@ La ligne Page: indique ou le contenu se trouve sur le site : elle peut etre cite
 
 ## Pages du site
 - https://ia.rochane.fr/ : accueil : offres, livre, demarche, etudes de cas, contact et formulaire
-- https://ia.rochane.fr/conferences : conferences IA et pedagogie : formats, themes, historique des 15 conferences
+- https://ia.rochane.fr/conferences : conferences IA et pedagogie : formats, themes, historique des 16 conferences
 - https://ia.rochane.fr/ateliers-formations : ateliers et formations IA pour les equipes : deroulement, themes, historique des sessions
 - https://ia.rochane.fr/accompagnement : accompagnement des organisations : demarche en quatre temps, perimetre, etudes de cas
 - https://ia.rochane.fr/evaluer-ia : evaluer a l'ere de l'IA generative : le livre, les outils dedies, les publications
@@ -159,7 +159,9 @@ La ligne Page: indique ou le contenu se trouve sur le site : elle peut etre cite
   URL: https://open.spotify.com/episode/11kOrwC5NSaKwFfPxxuCk5
   Page: https://ia.rochane.fr/ressources
 
-## Conferences (15)
+## Conferences (16)
+- Évaluer à l'université quand l'IA générative peut rédiger la copie, Semiweb Sorbonne Université (En ligne, France Évaluation & IA, Déc. 2026)
+  Page: https://ia.rochane.fr/conferences
 - L'évaluation à l'ère de l'IA générative, Haute École Francisco Ferrer (Bruxelles Évaluation & IA, Mai 2026)
   Page: https://ia.rochane.fr/conferences
 - L'évaluation à l'ère de l'IA, Network Meeting AI-LANG (Graz, Autriche CELV, Avril 2026)
@@ -192,7 +194,7 @@ La ligne Page: indique ou le contenu se trouve sur le site : elle peut etre cite
   Page: https://ia.rochane.fr/evaluer-ia
 
 ## Formations et ateliers (23)
-- Juger avec l'IA dans sa discipline (Forum-FCIERI 2026 · Tunis)
+- Juger avec l'IA dans sa discipline (Forum-FCIERI 2026 · Tunis · Formation de 2 jours, oct. 2026)
   Page: https://ia.rochane.fr/ateliers-formations
 - Initiation au protocole d'audit des évaluations (CoP LiteratIA · AQPC, Québec, à distance)
   Page: https://ia.rochane.fr/ateliers-formations
@@ -252,7 +254,7 @@ La ligne Page: indique ou le contenu se trouve sur le site : elle peut etre cite
   R: Technopédagogue et ambassadeur IA basé près de Lille, Rochane Kherbouche accompagne les organismes de formation, l'enseignement supérieur, les entreprises et les acteurs de la santé dans l'intégration de l'IA. Il intervient par conférences, ateliers, formations et accompagnements, en France, en Belgique et à l'international.
   Page: https://ia.rochane.fr/faq
 - Quel accompagnement IA pour un organisme de formation ?
-  R: Rochane Kherbouche, technopédagogue basé près de Lille, est auteur de « Évaluer en formation à l'ère de l'IA générative » (Chronique Sociale, juin 2026), ambassadeur IA du plan français « Osez l'IA » et vacataire à l'Université de Lille (Master 2 Innovation et Service e-learning). Son terrain : 38 interventions dans 8 pays, de la Commission européenne au CELV (Conseil de l'Europe).
+  R: Rochane Kherbouche, technopédagogue basé près de Lille, est auteur de « Évaluer en formation à l'ère de l'IA générative » (Chronique Sociale, juin 2026), ambassadeur IA du plan français « Osez l'IA » et vacataire à l'Université de Lille (Master 2 Innovation et Service e-learning). Son terrain : 39 interventions dans 8 pays, de la Commission européenne au CELV (Conseil de l'Europe).
   Page: https://ia.rochane.fr/faq
 - Comment former mes formateurs à l'intelligence artificielle ?
   R: Par des ateliers et formations actifs où les outils sont manipulés en séance : scénario pédagogique transmis en amont, cas issus de vos pratiques réelles, banque de ressources IA remise ensuite. Rochane Kherbouche a animé 23 sessions de ce type, d'Alger à Amman, pour des publics de formateurs, d'enseignants, de professionnels de santé et d'agents publics.
@@ -264,7 +266,7 @@ La ligne Page: indique ou le contenu se trouve sur le site : elle peut etre cite
   R: En déplaçant l'évaluation du produit fini vers le processus documenté, méthode développée dans le livre « Évaluer en formation à l'ère de l'IA générative » (Chronique Sociale, 2026, ISBN 978-2-38548-104-9). Des outils en libre accès, comme le Compagnon de Route, mesurent la robustesse d'une évaluation face à l'IA.
   Page: https://ia.rochane.fr/faq
 - Proposez-vous des conférences sur l'IA en formation ?
-  R: Oui : des conférences de 1 h à 2 h pour événements, journées d'étude et séminaires, en présentiel ou à distance. 15 conférences ont déjà été données dans 6 pays, sur l'évaluation à l'ère de l'IA générative, les usages pédagogiques de l'IA, l'esprit critique ou l'IA et l'emploi.
+  R: Oui : des conférences de 1 h à 2 h pour événements, journées d'étude et séminaires, en présentiel ou à distance. 16 conférences ont déjà été données dans 6 pays, sur l'évaluation à l'ère de l'IA générative, les usages pédagogiques de l'IA, l'esprit critique ou l'IA et l'emploi.
   Page: https://ia.rochane.fr/faq
 - Où trouver des ressources gratuites sur l'IA en formation ?
   R: La bibliothèque du site rassemble 45 ressources en libre accès : 8 outils IA pour la formation, 5 guides pratiques, 17 infographies pédagogiques, 7 articles, 3 webinaires, 2 podcasts, 2 BD et 1 récit illustré. Chaque ressource prolonge une intervention ou un chapitre du livre.
