@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Friction d'abord : cinq étapes avant que l'IA écrive · Rochane Kherbouche</title>
+<meta name="description" content="Une méthode en cinq étapes pour produire avec un assistant IA en gardant la main : mon brouillon, mon contexte, ses pourquoi, sa proposition, ma validation. Consignes à récupérer, utilisables dans n'importe quel assistant.">
+<link rel="canonical" href="https://ia.rochane.fr/friction-d-abord/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta name="theme-color" content="#1d3db0">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ia.rochane.fr/friction-d-abord/">
+<meta property="og:title" content="Friction d'abord">
+<meta property="og:description" content="Cinq étapes pour produire avec un assistant IA en gardant la main sur le quoi et le pourquoi.">
+<meta property="og:locale" content="fr_FR">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script defer src="https://stats.rochane.fr/script.js"
+  data-website-id="d6628a3f-0763-436a-9b70-88b17979457c"></script>
+<style>
+:root{
+  --paper:#fdfdfb; --white:#ffffff; --off:#f1f3f7; --line:#dfe3ec; --line2:#c6cddc;
+  --text:#14151b; --muted:#5d6270;
+  --accent:#1d3db0; --accent-hover:#152e8a; --accent-light:#e9edfa;
+  --rouge:#cf2e2e;
+  --display:'Bricolage Grotesque',sans-serif; --font:'Instrument Sans',sans-serif; --mono:'Spline Sans Mono',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--text);font-family:var(--font);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 1.5rem}
+.top{padding:1.5rem 0;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:14px;font-weight:500}
+.top a{text-decoration:none;color:var(--text)}
+.top a b{color:var(--accent);font-weight:600}
+.hero{display:grid;grid-template-columns:1fr;gap:2.5rem;padding:3rem 0 4rem}
+.kicker{font-family:var(--mono);font-size:14px;font-weight:500;color:var(--accent);margin-bottom:1rem}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(44px,9vw,64px);line-height:1.07;letter-spacing:-.025em;margin-bottom:2rem}
+h1 em{font-style:normal;color:var(--accent);position:relative;display:inline-block}
+h1 em::before,h1 em::after{content:'';position:absolute;left:0;right:0;height:2px;background:var(--rouge)}
+h1 em::before{bottom:-4px}
+h1 em::after{bottom:-10px}
+.lead{font-size:18px;line-height:1.65;max-width:34rem}
+.lead + .lead{margin-top:1rem}
+.action{margin-top:2rem;display:flex;flex-wrap:wrap;align-items:center;gap:1rem}
+.btn{display:inline-block;background:var(--accent);color:#fff;font-family:var(--font);font-weight:600;font-size:16px;
+  padding:.85rem 1.4rem;border-radius:4px;text-decoration:none}
+.btn:hover,.btn:focus-visible{background:var(--accent-hover)}
+.meta{font-family:var(--mono);font-size:13px;color:var(--muted)}
+.planche{margin:0}
+.planche img{display:block;width:100%;max-width:440px;height:auto;margin:0 auto;border:1px solid var(--line2);border-radius:4px;background:var(--white)}
+section{padding:0 0 4rem}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(28px,5vw,38px);line-height:1.15;letter-spacing:-.015em;margin-bottom:1.5rem}
+.steps{list-style:none;display:grid;grid-template-columns:1fr;gap:1rem}
+.step{background:var(--white);border:1px solid var(--line2);border-radius:4px;padding:1.25rem 1.5rem}
+.step .n{font-family:var(--mono);font-size:13px;font-weight:500;color:var(--accent)}
+.step h3{font-family:var(--display);font-weight:700;font-size:20px;line-height:1.2;margin:.25rem 0 .5rem}
+.step p{font-size:16px;color:var(--text)}
+.prose p{max-width:40rem}
+.prose p + p{margin-top:1rem}
+.usage{background:var(--accent-light);border-radius:4px;padding:2rem 1.5rem}
+.usage h2{margin-bottom:1rem}
+.usage ol{margin:0 0 1.5rem 1.25rem;max-width:40rem}
+.usage li + li{margin-top:.5rem}
+footer{border-top:1px solid var(--line);padding:2rem 0 3rem;font-size:14px;color:var(--muted)}
+footer a{font-weight:600}
+@media (min-width:860px){
+  .wrap{padding:0 3rem}
+  .hero{grid-template-columns:1.1fr .9fr;align-items:center;gap:3rem;padding:4rem 0 5rem}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .usage{padding:2.5rem}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top"><a href="/"><b>Rochane Kherbouche</b> · ia.rochane.fr</a></div>
+
+  <main>
+    <div class="hero">
+      <div>
+        <p class="kicker">Guide pratique</p>
+        <h1>Friction <em>d'abord</em></h1>
+        <p class="lead">Ce guide s'adresse à ceux qui ont peur de voir l'IA atrophier leur cerveau et d'obéir à un algorithme sans aucune friction. Ils veulent garder les muscles de leur cerveau tout en profitant de l'outil.</p>
+        <p class="lead">J'ai donné une règle à mon assistant IA&nbsp;: friction d'abord. Quand je lui demande une production, il refuse de l'écrire à ma place.</p>
+        <div class="action">
+          <a class="btn" href="/friction-d-abord/friction-d-abord.md" download="friction-d-abord.md">Récupérer la méthode</a>
+          <span class="meta">Fichier texte .md, 2 Ko</span>
+        </div>
+      </div>
+      <figure class="planche">
+        <img src="/friction-d-abord/friction-d-abord.gif" width="1080" height="1350" alt="Planche animée sur une copie d'écolier : les cinq étapes de la méthode Friction d'abord apparaissent une à une (mon brouillon, mon contexte, ses pourquoi, sa proposition, ma validation), puis une annotation rouge : Je garde la main sur le quoi et le pourquoi.">
+      </figure>
+    </div>
+
+    <section>
+      <h2>Les cinq étapes</h2>
+      <ol class="steps">
+        <li class="step"><span class="n">Étape 1</span><h3>Mon brouillon</h3><p>Il me demande mon brouillon. Sans brouillon, il n'écrit rien. Je dicte mes idées ou je les note au crayon, puis je les réorganise moi-même au clavier.</p></li>
+        <li class="step"><span class="n">Étape 2</span><h3>Mon contexte</h3><p>Il me demande mon contexte&nbsp;: pour qui, pour quoi faire.</p></li>
+        <li class="step"><span class="n">Étape 3</span><h3>Ses pourquoi</h3><p>Il m'interroge sur mes choix. Pourquoi cette ouverture&nbsp;? Pourquoi cet exemple&nbsp;?</p></li>
+        <li class="step"><span class="n">Étape 4</span><h3>Sa proposition</h3><p>Il propose une version améliorée. Chaque modification est numérotée et justifiée.</p></li>
+        <li class="step"><span class="n">Étape 5</span><h3>Ma validation</h3><p>J'accepte ou je refuse chaque modification. Je valide la version finale.</p></li>
+      </ol>
+    </section>
+
+    <section class="prose">
+      <h2>Ce que j'y gagne</h2>
+      <p>L'outil fait ce qu'il sait faire&nbsp;: reformuler, montrer mes angles morts. Je garde la main ferme sur le quoi et le pourquoi. Son aide sert d'échafaudage. Mes muscles continuent de travailler.</p>
+      <p>À l'arrivée, le texte est le mien. Je le comprends, je peux le réexpliquer sans problème. La satisfaction d'avoir fait remplace la honte prométhéenne, ce malaise devant une machine qui fait mieux que soi.</p>
+    </section>
+
+    <section>
+      <div class="usage">
+        <h2>Pour l'utiliser</h2>
+        <ol>
+          <li>Récupère le fichier. La méthode tient en une page de consignes.</li>
+          <li>Copie le texte dans les instructions de ton assistant IA. Elle fonctionne avec n'importe quel outil.</li>
+          <li>Pour la suspendre sur une demande, écris «&nbsp;livraison directe&nbsp;».</li>
+        </ol>
+        <a href="/friction-d-abord/friction-d-abord.md" download="friction-d-abord.md">Récupérer la méthode</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Rochane Kherbouche, technopédagogue &amp; Ambassadeur IA. <a href="/ressources">Voir les autres ressources</a></p>
+  </footer>
+
+</div>
+</body>
+</html>

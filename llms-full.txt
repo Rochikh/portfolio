@@ -47,7 +47,7 @@ Manuel pratique pour repenser l'évaluation des apprentissages, paru le 25 juin 
 
 ### Bibliothèque de ressources
 https://ia.rochane.fr/ressources
-54 ressources en libre accès : 4 jeux et planches animées, 9 outils IA pour la formation, 6 guides pratiques, 19 infographies pédagogiques, 7 articles, 3 webinaires, 3 podcasts, 2 BD et 1 récit illustré.
+55 ressources en libre accès : 4 jeux et planches animées, 9 outils IA pour la formation, 7 guides pratiques, 19 infographies pédagogiques, 7 articles, 3 webinaires, 3 podcasts, 2 BD et 1 récit illustré.
 
 ## Projets
 
@@ -90,6 +90,10 @@ Dispositif de traçabilité des compétences critiques, système socratique augm
 ### Voix-atelier
 https://voix-atelier.rochane.fr/
 Protocole en quatre temps pour produire avec l'IA sans perdre sa voix : parole humaine brute, traitement analytique, reprise, assemblage sous contrainte.
+
+### Friction d'abord
+https://ia.rochane.fr/friction-d-abord/
+Méthode en cinq étapes pour produire avec un assistant IA en gardant la main sur le quoi et le pourquoi : mon brouillon, mon contexte, ses pourquoi, sa proposition, ma validation. Planche animée et consignes à récupérer, utilisables dans n'importe quel assistant.
 
 ### 286 fiches pour enseigner la culture de l'IA
 https://fiches-ia.rochane.fr/
