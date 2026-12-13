@@ -69,7 +69,7 @@ EXPECTED = {
     "infographies": 19,
     "bd": 3,
     "projets": 9,
-    "guides": 6,
+    "guides": 7,
     "jeux": 4,
     "articles": 7,
     "podcasts": 3,

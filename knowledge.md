@@ -133,9 +133,12 @@ La ligne Page: indique ou le contenu se trouve sur le site : elle peut etre cite
   URL: https://ia-generateurtransparence.rochane.fr/
   Page: https://ia.rochane.fr/ressources
 
-## Guides pratiques (6)
+## Guides pratiques (7)
 - Voix-atelier: Protocole en quatre temps pour produire avec l'IA sans perdre sa voix. Alterne parole humaine brute (T1, T3) et traitement analytique (T2), puis assemble sous contrainte (T4). Skill Claude et prompts portables disponibles.
   URL: https://voix-atelier.rochane.fr/
+  Page: https://ia.rochane.fr/ressources
+- Friction d'abord: Méthode en cinq étapes pour produire avec un assistant IA en gardant la main sur le quoi et le pourquoi : mon brouillon, mon contexte, ses pourquoi, sa proposition, ma validation. Planche animée et consignes à récupérer, utilisables dans n'importe quel assistant.
+  URL: https://ia.rochane.fr/friction-d-abord/
   Page: https://ia.rochane.fr/ressources
 - 286 fiches pour enseigner la culture de l'IA: Recueil Faktabaari EDU traduit en français : sept niveaux d'enseignement, de la petite enfance au supérieur, recherche dans tous les textes, licence CC BY 4.0. Traduction non officielle.
   URL: https://fiches-ia.rochane.fr/
@@ -297,7 +300,7 @@ La ligne Page: indique ou le contenu se trouve sur le site : elle peut etre cite
   R: Oui : des conférences de 1 h à 2 h pour événements, journées d'étude et séminaires, en présentiel ou à distance. 16 conférences ont déjà été données dans 6 pays, sur l'évaluation à l'ère de l'IA générative, les usages pédagogiques de l'IA, l'esprit critique ou l'IA et l'emploi.
   Page: https://ia.rochane.fr/faq
 - Où trouver des ressources gratuites sur l'IA en formation ?
-  R: La bibliothèque du site rassemble 54 ressources en libre accès : 4 jeux et planches animées, 9 outils IA pour la formation, 6 guides pratiques, 19 infographies pédagogiques, 7 articles, 3 webinaires, 3 podcasts, 2 BD et 1 récit illustré. Chaque ressource prolonge une intervention ou un chapitre du livre.
+  R: La bibliothèque du site rassemble 55 ressources en libre accès : 4 jeux et planches animées, 9 outils IA pour la formation, 7 guides pratiques, 19 infographies pédagogiques, 7 articles, 3 webinaires, 3 podcasts, 2 BD et 1 récit illustré. Chaque ressource prolonge une intervention ou un chapitre du livre.
   Page: https://ia.rochane.fr/faq
 - Comment contacter Rochane Kherbouche ?
   R: Par email à contact@rochane.fr, ou en réservant directement un créneau d'échange de 30 minutes ou 1 heure. Les tarifs sont établis au cas par cas selon le contexte.
