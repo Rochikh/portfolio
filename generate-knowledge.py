@@ -37,7 +37,7 @@ PAGE_URLS = {
 
 PAGES_DESC = [
     (SITE + "/", "accueil : offres, livre, demarche, etudes de cas, contact et formulaire"),
-    (SITE + "/conferences", "conferences IA et pedagogie : formats, themes, historique des 16 conferences"),
+    (SITE + "/conferences", "conferences IA et pedagogie : formats, themes, historique des 17 conferences"),
     (SITE + "/ateliers-formations", "ateliers et formations IA pour les equipes : deroulement, themes, historique des sessions"),
     (SITE + "/accompagnement", "accompagnement des organisations : demarche en quatre temps, perimetre, etudes de cas"),
     (SITE + "/evaluer-ia", "evaluer a l'ere de l'IA generative : le livre, les outils dedies, les publications"),
@@ -73,8 +73,8 @@ EXPECTED = {
     "jeux": 4,
     "articles": 7,
     "podcasts": 3,
-    "conferences": 16,
-    "formations": 23,
+    "conferences": 17,
+    "formations": 24,
     "webinaires": 3,
     "faq": 8,
 }
