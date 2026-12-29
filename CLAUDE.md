@@ -21,7 +21,8 @@ Ce guide fait foi : s'il diverge du site, corriger le guide. Détails annexes : 
   `accompagnement.html`, `evaluer-ia.html`), `ressources.html`, `faq.html`,
   `articles/<slug>.html`. Plus de page `financement.html` (supprimée en décembre 2026).
 - `styles.css` et `site.js` partagés (le widget chatbot est injecté par `site.js`).
-- `knowledge.md` : dérivé des pages, **jamais édité à la main**. SYSTEM_PROMPT dans `_worker.js`.
+- `knowledge.md` : dérivé des pages, **jamais édité à la main**. SYSTEM_PROMPT dans `_worker.js` :
+  il recopie les offres de `entreprises.html` et les effectifs podcasts et infographies.
 - Hors site, ignorés par `.gitignore` : `pedago-fiches/`, `_templates/`, `crfpa/`. Tout
   nouveau dossier hors site s'inscrit dans `.gitignore`.
 

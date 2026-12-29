@@ -261,7 +261,7 @@
   }
 
     // ── CHAT ──
-    var INITIAL_MSG = "Bonjour ! Je suis l'assistant virtuel de Rochane Kherbouche. Posez-moi vos questions sur ses interventions, ses outils et son livre.";
+    var INITIAL_MSG = "Bonjour ! Je suis l'assistant virtuel de Rochane Kherbouche. Posez-moi vos questions sur ses interventions en entreprise ou en formation, ses outils et son livre.";
     var history = [];
 
     function getElements() {
