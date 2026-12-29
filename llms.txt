@@ -4,6 +4,7 @@
 
 ## Services
 
+- [Offres pour les entreprises](https://ia.rochane.fr/entreprises) : initiation des équipes à l'IA, cadre d'usage, ateliers par métier, conférences et séminaires, pour les dirigeants de PME.
 - [Conférences IA et pédagogie](https://ia.rochane.fr/conferences) : conférences de 1 h à 2 h sur l'IA en formation (évaluation, usages, esprit critique), en présentiel ou à distance. 15 conférences données dans 6 pays.
 - [Ateliers et formations IA](https://ia.rochane.fr/ateliers-formations) : formation des formateurs, enseignants et équipes pédagogiques, avec manipulation des outils en séance. 24 sessions référencées, d'Alger à Amman.
 - [Accompagnement des organisations](https://ia.rochane.fr/accompagnement) : structurer une stratégie IA en quatre temps (diagnostic, conception, animation, suivi), en France, en Belgique et à l'international.

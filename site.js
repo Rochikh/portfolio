@@ -261,7 +261,7 @@
   }
 
     // ── CHAT ──
-    var INITIAL_MSG = "Bonjour ! Je suis l'assistant virtuel de Rochane Kherbouche. Posez-moi vos questions sur ses interventions, ses outils et son livre.";
+    var INITIAL_MSG = "Bonjour ! Je suis l'assistant virtuel de Rochane Kherbouche. Posez-moi vos questions sur ses interventions en entreprise ou en formation, ses outils et son livre.";
     var history = [];
 
     function getElements() {
@@ -773,7 +773,7 @@
   // Séries défilantes de l'accueil sur téléphone : la carte qui reçoit le focus
   // clavier est amenée entière dans la série
   function initSeries() {
-    var series = document.querySelectorAll('#offres .offers-grid, #demarche .steps-grid, #preuves .case-grid, #projets .projects-grid, #ressources-apercu .ressel-grid');
+    var series = document.querySelectorAll('#offres .offers-grid, #demarche .steps-grid, #preuves .case-grid');
     series.forEach(function (s) {
       // Série sans lien (les étapes) : la zone défilante devient atteignable au
       // clavier et prend le nom du titre de sa section
