@@ -3,9 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="robots" content="noindex">
-<!-- Gabarit de l'image de partage og-image.jpg (1200x630).
-     Régénération : capture d'écran 1200x630 de cette page, polices chargées,
-     enregistrée en og-image.jpg à la racine. -->
+<!-- Gabarit des images de partage (1200x630), une par ancre :
+     #formation   -> og-image.jpg (pages formation, ressources, FAQ)
+     #entreprises -> og-entreprises.jpg (accueil, /entreprises)
+     Régénération : capture d'écran 1200x630 de l'ancre voulue, polices chargées. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;500;600&family=Spline+Sans+Mono:wght@500;600&display=swap" rel="stylesheet">
@@ -54,6 +55,7 @@
     display: flex;
     flex-direction: column;
   }
+  .inner:not(:target) { display: none; }
   .copy-header {
     display: flex;
     gap: 56px;
@@ -90,6 +92,8 @@
     color: var(--muted);
     max-width: 880px;
   }
+  #entreprises h1 { font-size: 68px; line-height: 1.25; margin-top: 90px; }
+  #entreprises .sub { max-width: none; font-size: 27px; }
   .sub strong { color: var(--text); font-weight: 600; }
   .footer {
     margin-top: auto;
@@ -105,7 +109,7 @@
 </style>
 </head>
 <body>
-  <div class="inner">
+  <div class="inner" id="formation">
     <div class="copy-header">
       <div class="cf"><span class="k">Nom</span><span class="v">Kherbouche Rochane</span></div>
       <div class="cf"><span class="k">Matière</span><span class="v">IA &amp; formation</span></div>
@@ -114,6 +118,15 @@
     <h1>L'IA transforme la formation.<br><em>Reprenez la main.</em></h1>
     <p class="sub">Conférences, ateliers et accompagnements · Technopédagogue, auteur de
       <strong>« Évaluer en formation à l'ère de l'IA générative »</strong> (Chronique Sociale, 2026)</p>
+    <div class="footer">
+      <span class="name">Rochane Kherbouche<span class="dot"></span></span>
+      <span class="url">ia.rochane.fr</span>
+    </div>
+  </div>
+  <div class="inner" id="entreprises">
+    <h1>Vos équipes utilisent déjà l'IA.<br><em>Donnez-leur une méthode.</em></h1>
+    <p class="sub"><strong>Initiation des équipes, cadre d'usage, ateliers par métier, conférences.</strong><br>
+      Technopédagogue &amp; Ambassadeur IA</p>
     <div class="footer">
       <span class="name">Rochane Kherbouche<span class="dot"></span></span>
       <span class="url">ia.rochane.fr</span>

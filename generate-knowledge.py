@@ -37,7 +37,7 @@ PAGE_URLS = {
 
 PAGES_DESC = [
     (SITE + "/", "accueil : offres pour les entreprises, etudes de cas, demarche, livre, communaute, contact et formulaire"),
-    (SITE + "/entreprises", "offres pour les entreprises et les dirigeants de PME : initiation des equipes a l'IA (journee ou demi-journees), cadre d'usage IA (etat des lieux, regles ecrites, RGPD, transparence), ateliers par metier (RH, commercial, administratif, communication), conference ou seminaire de 1 h a 2 h"),
+    (SITE + "/entreprises", "offres pour les entreprises et les dirigeants de PME : initiation des equipes a l'IA (journee ou demi-journees), cadre d'usage IA (etat des lieux, donnees sensibles, regles ecrites, transparence), ateliers par metier (RH, commercial, administratif, communication), conference ou seminaire de 1 h a 2 h"),
     (SITE + "/conferences", "conferences IA et pedagogie : formats, themes, historique des 17 conferences"),
     (SITE + "/ateliers-formations", "ateliers et formations IA pour les equipes : deroulement, themes, historique des sessions"),
     (SITE + "/accompagnement", "accompagnement des organisations : demarche en quatre temps, perimetre, etudes de cas"),
