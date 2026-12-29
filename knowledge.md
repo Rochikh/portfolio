@@ -6,7 +6,8 @@ Si une ressource n'a pas d'URL, la decrire sans inventer de lien.
 La ligne Page: indique ou le contenu se trouve sur le site : elle peut etre citee comme lien interne.
 
 ## Pages du site
-- https://ia.rochane.fr/ : accueil : offres, livre, demarche, etudes de cas, contact et formulaire
+- https://ia.rochane.fr/ : accueil : offres pour les entreprises, etudes de cas, demarche, livre, communaute, contact et formulaire
+- https://ia.rochane.fr/entreprises : offres pour les entreprises et les dirigeants de PME : initiation des equipes a l'IA (journee ou demi-journees), cadre d'usage IA (etat des lieux, regles ecrites, RGPD, transparence), ateliers par metier (RH, commercial, administratif, communication), conference ou seminaire de 1 h a 2 h
 - https://ia.rochane.fr/conferences : conferences IA et pedagogie : formats, themes, historique des 17 conferences
 - https://ia.rochane.fr/ateliers-formations : ateliers et formations IA pour les equipes : deroulement, themes, historique des sessions
 - https://ia.rochane.fr/accompagnement : accompagnement des organisations : demarche en quatre temps, perimetre, etudes de cas
@@ -18,7 +19,7 @@ La ligne Page: indique ou le contenu se trouve sur le site : elle peut etre cite
 - Évaluer en formation à l'ère de l'IA générative (Manuel pratique pour repenser l'évaluation des apprentissages)
   Commande (paru le 25 juin 2026): https://www.chroniquesociale.com/pedagogie-formation/1519-evaluer-en-formation-a-lere-de-lia-generative.html
   Extrait gratuit et infos: https://livre.rochane.fr
-  Page: https://ia.rochane.fr/
+  Page: https://ia.rochane.fr/evaluer-ia
 
 ## Infographies (19)
 - N°19 Philosophie centrale : évaluation et IA

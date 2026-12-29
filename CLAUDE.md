@@ -14,7 +14,10 @@ Ce guide fait foi : s'il diverge du site, corriger le guide. Détails annexes : 
 
 ## Chemins clés
 
-- `index.html`, pages parcours (`conferences.html`, `ateliers-formations.html`,
+- `index.html` : accueil adressé d'abord aux dirigeants de PME, l'univers pédagogique tient
+  dans un seul bloc (`#livre`, `#community`). `entreprises.html` : quatre offres (`#initiation`,
+  `#cadre`, `#metiers`, `#conference`), liées depuis l'accueil. Livre 3D sur `/evaluer-ia#livre`.
+- Pages parcours (`conferences.html`, `ateliers-formations.html`,
   `accompagnement.html`, `evaluer-ia.html`), `ressources.html`, `faq.html`,
   `articles/<slug>.html`. Plus de page `financement.html` (supprimée en décembre 2026).
 - `styles.css` et `site.js` partagés (le widget chatbot est injecté par `site.js`).
@@ -41,9 +44,9 @@ push : `Bruxelles Formation`, `expert`, tiret cadratin, `soundcloud|numericast`.
 ## Règles de fond
 
 1. **Cache-busting** : toute modif de `styles.css` ou `site.js` incrémente `?v=N` sur
-   toutes les pages (état courant : `styles.css?v=24`, `site.js?v=21`).
+   toutes les pages (état courant : `styles.css?v=25`, `site.js?v=22`).
 2. **Compteurs** : recenser par `grep` du chiffre ET du mot sur toutes les pages. Connus :
-   `.stats-card` et cartes offres de l'accueil, sous-titres des pages parcours, boutons
+   `.stats-card` et carte offre « Conférence » de l'accueil, sous-titres des pages parcours, boutons
    de filtre, `Volume`, titres de section (en toutes lettres) et **4 copies** de la meta
    description de `ressources.html`, réponse ressources de `faq.html` (2 copies),
    `llms.txt`, `llms-full.txt`, `EXPECTED`.

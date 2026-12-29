@@ -11,8 +11,8 @@ l'évaluation. Auteur de « Évaluer en formation à l'ère de l'IA générative
 - `_worker.js` : Pages Function. Sert les fichiers statiques et l'endpoint
   `POST /api/chat` du chatbot (API Gemini, clé dans le secret d'environnement
   `GEMINI_API_KEY`, jamais exposée côté client).
-- Six pages : `index.html`, `conferences.html`, `ateliers-formations.html`,
-  `accompagnement.html`, `evaluer-ia.html`, `ressources.html`
+- Sept pages : `index.html`, `entreprises.html`, `conferences.html`,
+  `ateliers-formations.html`, `accompagnement.html`, `evaluer-ia.html`, `ressources.html`
   (plus `mentions-legales.html` et `livre3d.html`, toutes deux en noindex).
 - `styles.css` et `site.js` sont partagés par toutes les pages. Cache-busting
   par `?v=N` : incrémenter le numéro dans toutes les pages à chaque modification
@@ -31,7 +31,7 @@ du chatbot) en est dérivé :
 python3 generate-knowledge.py . knowledge.md
 ```
 
-À relancer après **toute** modification de contenu des six pages, puis
+À relancer après **toute** modification de contenu des sept pages, puis
 committer le `knowledge.md` produit. Le prompt système (ton, règles, tarifs,
 langues, démarche) vit dans `_worker.js`.
 
@@ -76,7 +76,6 @@ Publier (une fois le texte prêt) :
    `href="/articles/<slug>"` **sans** `target="_blank"`), et mettre à jour le
    compteur du filtre (`Articles · 7` → `8`), le compteur `Tout · N` et le
    titre « Sept articles publiés ».
-   Éventuellement l'ajouter aussi à la sélection Ressources de l'accueil.
 6. Ajouter l'URL `https://ia.rochane.fr/articles/<slug>` au `sitemap.xml`.
 7. Régénérer `knowledge.md` (l'article publié y apparaît automatiquement,
    sous « Articles du site ») et incrémenter `?v=` si `styles.css` a changé.
