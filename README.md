@@ -82,11 +82,12 @@ Publier (une fois le texte prêt) :
 
 ## Image de partage
 
-`og-image.jpg` (1200x630) se régénère en capturant `og-template.html`
-(polices chargées) en 1200x630, par exemple avec Playwright :
+Deux images (1200x630) se régénèrent en capturant `og-template.html` (polices
+chargées) : `og-image.jpg` par l'ancre `#formation`, `og-entreprises.jpg`
+(accueil et `/entreprises`) par l'ancre `#entreprises`. Exemple avec Playwright :
 
 ```bash
-npx playwright screenshot --viewport-size "1200,630" og-template.html og-image.jpg
+npx playwright screenshot --viewport-size "1200,630" "file://$PWD/og-template.html#entreprises" og-entreprises.jpg
 ```
 
 ## Notes
