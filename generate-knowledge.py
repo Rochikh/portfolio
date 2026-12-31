@@ -71,7 +71,7 @@ EXPECTED = {
     "bd": 3,
     "projets": 9,
     "guides": 7,
-    "jeux": 4,
+    "jeux": 5,
     "articles": 7,
     "podcasts": 3,
     "conferences": 17,
