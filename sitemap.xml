@@ -51,6 +51,11 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ia.rochane.fr/ia-piece-par-piece/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ia.rochane.fr/19-competences/</loc>
     <lastmod>2026-12-12</lastmod>
     <priority>0.6</priority>

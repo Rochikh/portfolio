@@ -700,6 +700,11 @@
           // fichier part en propriete, reutilisable pour les guides suivants.
           nom = 'telechargement-guide';
           props = { guide: href.slice(href.lastIndexOf('/') + 1).replace(/\.pdf$/, '') };
+        } else if (a.matches('.essai-lien, [data-ressource]')) {
+          // Ressources mises en avant : cartes a essayer, entree par besoin, offres
+          var r = a.querySelector('.essai-nom');
+          nom = 'clic-ressource';
+          props = { ressource: (r ? r.textContent : a.dataset.ressource).trim() };
         } else if (a.classList.contains('proj-card') && a.closest('#outils, #guides-pratiques')) {
           // Le nom de l'outil part en propriete, pas en evenement distinct :
           // un seul evenement quel que soit le nombre d'outils listes.

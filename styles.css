@@ -1814,6 +1814,104 @@ footer a:hover { color: var(--accent); }
   .facts-grid { grid-template-columns: 1fr; }
 }
 
+/* ─── RESSOURCES À ESSAYER (accueil, conférences, ateliers) ─── */
+.essais-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.2rem;
+  margin-top: 2.5rem;
+}
+
+.essai-card {
+  background: var(--white);
+  border: 1px solid var(--line2);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: border-color var(--transition), transform var(--transition);
+}
+
+.essai-card:hover { border-color: var(--accent); transform: translateY(-4px); }
+
+.essai-lien {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.essai-img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  display: block;
+  border-bottom: 1px solid var(--rouge);
+}
+
+.essai-body { flex: 1; padding: 1.4rem; display: flex; flex-direction: column; gap: 0.6rem; }
+
+.essai-cta { margin-top: auto; padding-top: 0.4rem; font-size: var(--fs-small); font-weight: 600; color: var(--accent); }
+
+.essai-offre {
+  padding: 0.9rem 1.4rem;
+  border-top: 1px solid var(--line);
+  font-size: var(--fs-small);
+  color: var(--muted);
+  text-underline-offset: 3px;
+}
+
+.essai-offre:hover { color: var(--accent); background: var(--accent-light); }
+
+.essai-lien-texte { color: var(--accent); font-weight: 600; text-underline-offset: 3px; }
+
+@media (max-width: 45em) {
+  .essais-grid { grid-template-columns: 1fr; }
+}
+
+/* ─── BIBLIOTHÈQUE : ENTRÉE PAR BESOIN ─── */
+.besoins-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(19rem, 100%), 1fr));
+  gap: 1.2rem;
+  margin-top: 2.5rem;
+}
+
+.besoin-card {
+  background: var(--paper);
+  border-top: 2px solid var(--text);
+  padding: 1.25rem 1.25rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.besoin-liste { list-style: none; margin: 0; padding: 0; }
+.besoin-liste a { display: block; padding: 0.4rem 0; color: var(--text); text-decoration-color: var(--line2); text-underline-offset: 3px; }
+.besoin-liste a:hover { color: var(--accent); text-decoration-color: currentColor; }
+
+.biblio-filtres { max-width: 75rem; margin: 0 auto; padding: var(--sp-section) var(--gutter) 0; }
+.biblio-filtres .filter-bar { margin-top: 1rem; }
+
+/* Infographies au second plan : liste compacte */
+.infog-grid--liste { grid-template-columns: repeat(auto-fill, minmax(min(20rem, 100%), 1fr)); gap: 0 1.5rem; }
+.infog-grid--liste .infog-card {
+  flex-direction: row;
+  align-items: baseline;
+  gap: 0.8rem;
+  padding: 0.7rem 0;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--line2);
+  border-radius: 0;
+}
+.infog-grid--liste .infog-card:hover { transform: none; }
+.infog-grid--liste .infog-card:hover .infog-name { color: var(--accent); }
+.infog-grid--liste .infog-name { font-size: var(--fs-small); }
+.infog-grid--liste .infog-open { display: none; }
+
 /* ─── BIBLIOTHÈQUE RESSOURCES : FILTRES ─── */
 .filter-bar {
   display: flex;

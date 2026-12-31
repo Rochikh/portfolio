@@ -15,7 +15,8 @@ Ce guide fait foi : s'il diverge du site, corriger le guide. Détails annexes : 
 ## Chemins clés
 
 - `index.html` : accueil adressé d'abord aux dirigeants de PME, l'univers pédagogique tient
-  dans un seul bloc (`#livre`, `#community`). `entreprises.html` : quatre offres (`#initiation`,
+  dans un seul bloc (`#livre`, `#community`). Section `#essayer` : une ressource par offre
+  (cartes `essai-card`, captures dans `essais/`), reprise sur conférences et ateliers. `entreprises.html` : quatre offres (`#initiation`,
   `#cadre`, `#metiers`, `#conference`), liées depuis l'accueil. Livre 3D sur `/evaluer-ia#livre`.
 - Pages parcours (`conferences.html`, `ateliers-formations.html`,
   `accompagnement.html`, `evaluer-ia.html`), `ressources.html`, `faq.html`,
@@ -45,13 +46,15 @@ push : `Bruxelles Formation`, `expert`, tiret cadratin, `soundcloud|numericast`.
 ## Règles de fond
 
 1. **Cache-busting** : toute modif de `styles.css` ou `site.js` incrémente `?v=N` sur
-   toutes les pages (état courant : `styles.css?v=25`, `site.js?v=22`).
+   toutes les pages (état courant : `styles.css?v=26`, `site.js?v=23`).
 2. **Compteurs** : recenser par `grep` du chiffre ET du mot sur toutes les pages. Connus :
    `.stats-card` et carte offre « Conférence » de l'accueil, sous-titres des pages parcours, boutons
    de filtre, `Volume`, titres de section (en toutes lettres) et **4 copies** de la meta
    description de `ressources.html`, réponse ressources de `faq.html` (2 copies),
    `llms.txt`, `llms-full.txt`, `EXPECTED`.
 3. Incohérences hors périmètre : signalées en fin de réponse, jamais corrigées d'office.
+   Les ressources servent de preuve de méthode : chaque ressource mise en avant mène à une
+   offre. Les infographies restent au second plan, en fin de `ressources.html`.
 4. Changement visuel ou multi-fichiers : plan d'abord. Correction mono-fichier : direct.
 5. Commits sans accents ni tirets cadratins, sans identifiant de modèle.
 

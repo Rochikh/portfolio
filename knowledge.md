@@ -91,7 +91,10 @@ La ligne Page: indique ou le contenu se trouve sur le site : elle peut etre cite
   URL: https://echafaudage.rochane.fr/
   Page: https://ia.rochane.fr/ressources
 
-## Jeux et planches animees (4)
+## Jeux et planches animees (5)
+- L'IA, pièce par pièce: Treize mots de l'IA expliqués par une voiture en 3D : visite guidée de deux minutes, exploration libre et une panne à trouver.
+  URL: https://ia.rochane.fr/ia-piece-par-piece/
+  Page: https://ia.rochane.fr/ressources
 - Les 19 compétences de la culture de l'IA: Les 19 compétences du cadre OCDE / Commission européenne (2026), réparties en quatre domaines, avec un exemple simple pour chacune.
   URL: https://ia.rochane.fr/19-competences/
   Page: https://ia.rochane.fr/ressources
@@ -305,7 +308,7 @@ La ligne Page: indique ou le contenu se trouve sur le site : elle peut etre cite
   R: Oui : des conférences de 1 h à 2 h pour événements, journées d'étude et séminaires, en présentiel ou à distance. 17 conférences ont déjà été données dans 6 pays, sur l'évaluation à l'ère de l'IA générative, les usages pédagogiques de l'IA, l'esprit critique ou l'IA et l'emploi.
   Page: https://ia.rochane.fr/faq
 - Où trouver des ressources gratuites sur l'IA en formation ?
-  R: La bibliothèque du site rassemble 55 ressources en libre accès : 4 jeux et planches animées, 9 outils IA pour la formation, 7 guides pratiques, 19 infographies pédagogiques, 7 articles, 3 webinaires, 3 podcasts, 2 BD et 1 récit illustré. Chaque ressource prolonge une intervention ou un chapitre du livre.
+  R: La bibliothèque du site rassemble 56 ressources en libre accès : 5 jeux et planches animées, 9 outils IA pour la formation, 7 guides pratiques, 19 infographies pédagogiques, 7 articles, 3 webinaires, 3 podcasts, 2 BD et 1 récit illustré. Chaque ressource prolonge une intervention ou un chapitre du livre.
   Page: https://ia.rochane.fr/faq
 - Comment contacter Rochane Kherbouche ?
   R: Par email à contact@rochane.fr, ou en réservant directement un créneau d'échange de 30 minutes ou 1 heure. Les tarifs sont établis au cas par cas selon le contexte.

@@ -51,9 +51,13 @@ Manuel pratique pour repenser l'évaluation des apprentissages, paru le 25 juin 
 
 ### Bibliothèque de ressources
 https://ia.rochane.fr/ressources
-55 ressources en libre accès : 4 jeux et planches animées, 9 outils IA pour la formation, 7 guides pratiques, 19 infographies pédagogiques, 7 articles, 3 webinaires, 3 podcasts, 2 BD et 1 récit illustré.
+56 ressources en libre accès : 5 jeux et planches animées, 9 outils IA pour la formation, 7 guides pratiques, 19 infographies pédagogiques, 7 articles, 3 webinaires, 3 podcasts, 2 BD et 1 récit illustré.
 
 ## Projets
+
+### L'IA, pièce par pièce
+https://ia.rochane.fr/ia-piece-par-piece/
+Treize mots de l'IA expliqués par une voiture en 3D : visite guidée de deux minutes, exploration libre et une panne à trouver.
 
 ### Les 19 compétences de la culture de l'IA
 https://ia.rochane.fr/19-competences/
